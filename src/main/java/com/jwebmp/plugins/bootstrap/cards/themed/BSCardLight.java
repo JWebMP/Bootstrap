@@ -13,20 +13,15 @@ import com.jwebmp.plugins.bootstrap.options.BSBackgroundOptions;
  * @version 1.0
  * @since 01 Jan 2017
  */
-public class BSCardLight
-		extends BSCard<BSCardLight>
-{
+public class BSCardLight extends BSCard<BSCardLight> {
 
-
-	/**
-	 * Background variants
-	 * <p>
-	 * Cards include their own variant classes for quickly changing the background-color and border-color of a card. Darker colors require
-	 * the use of .card-inverse.
-	 */
-	public BSCardLight()
-	{
-		addClass(BSBackgroundOptions.Bg_Light);
-	}
-
+    /**
+     * Background variants
+     * <p>
+     * Cards include their own variant classes for quickly changing the background-color and border-color of a card. Darker colors require
+     * the use of .card-inverse.
+     */
+    public BSCardLight() {
+        addClass(BSBackgroundOptions.Bg_Light);
+    }
 }

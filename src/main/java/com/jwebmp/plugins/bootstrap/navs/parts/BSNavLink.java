@@ -21,12 +21,9 @@ import java.util.Set;
 @NgImportReference(value = "NgbNavLink", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportModule("NgbNavLink")
 @NgComponentReference(RouterModuleConfig.class)
-public class BSNavLink<J extends BSNavLink<J>>
-        extends Link<J>
-        implements BSNavsChildren, ListItemChildren, INgComponent<J>
-{
-    public BSNavLink()
-    {
+public class BSNavLink<J extends BSNavLink<J>> extends Link<J>
+        implements BSNavsChildren, ListItemChildren, INgComponent<J> {
+    public BSNavLink() {
         this(null);
     }
 
@@ -38,60 +35,50 @@ public class BSNavLink<J extends BSNavLink<J>>
      *
      * @param name
      */
-    public BSNavLink(String name)
-    {
+    public BSNavLink(String name) {
         this.name = name;
         setTag("a");
         addAttribute("ngbNavLink", "");
     }
 
     @Override
-    protected void init()
-    {
-        if (name != null)
-        {
+    protected void init() {
+        if (name != null) {
             setText(name);
         }
-        if (!Strings.isNullOrEmpty(routerLink))
-        {
+        if (!Strings.isNullOrEmpty(routerLink)) {
             addAttribute("routerLink", routerLink);
         }
         super.init();
     }
 
     @Override
-    public String getName()
-    {
+    public String getName() {
         return name;
     }
 
     @Override
-    public J setName(String name)
-    {
+    public J setName(String name) {
         this.name = name;
         return (J) this;
     }
 
-    public String getRouterLink()
-    {
+    public String getRouterLink() {
         return routerLink;
     }
 
-    public J setRouterLink(String routerLink)
-    {
+    public J setRouterLink(String routerLink) {
         this.routerLink = routerLink;
         return (J) this;
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 }

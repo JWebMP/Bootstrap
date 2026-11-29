@@ -6,10 +6,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 import static com.jwebmp.plugins.bootstrap.options.BSFloatOptions.*;
 import static com.jwebmp.plugins.bootstrap.options.BSImageOptions.*;
 
-public class BSImage<J extends BSImage<J>>
-        extends Image<J>
-        implements IBSImage<J>
-{
+public class BSImage<J extends BSImage<J>> extends Image<J> implements IBSImage<J> {
     /**
      * If the image is responsive
      */
@@ -26,8 +23,7 @@ public class BSImage<J extends BSImage<J>>
     /**
      * The BS Image with a # img
      */
-    public BSImage()
-    {
+    public BSImage() {
         this(STRING_HASH);
     }
 
@@ -36,34 +32,27 @@ public class BSImage<J extends BSImage<J>>
      *
      * @param image the url of image
      */
-    public BSImage(String image)
-    {
+    public BSImage(String image) {
         super(image);
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
-            if (responsive)
-            {
+    protected void preConfigure() {
+        if (!isConfigured()) {
+            if (responsive) {
                 addClass(Img_Fluid);
             }
-            if (rounded)
-            {
+            if (rounded) {
                 addClass(Img_Rounded);
             }
-            if (thumbnail)
-            {
+            if (thumbnail) {
                 addClass(Img_Thumbnail);
             }
         }
         super.preConfigure();
     }
 
-    public IBSImage<J> asMe()
-    {
+    public IBSImage<J> asMe() {
         return this;
     }
 
@@ -73,8 +62,7 @@ public class BSImage<J extends BSImage<J>>
      * @return Value for property 'responsive'.
      */
     @Override
-    public boolean isResponsive()
-    {
+    public boolean isResponsive() {
         return responsive;
     }
 
@@ -85,8 +73,7 @@ public class BSImage<J extends BSImage<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setResponsive(boolean responsive)
-    {
+    public J setResponsive(boolean responsive) {
         this.responsive = responsive;
         return (J) this;
     }
@@ -97,8 +84,7 @@ public class BSImage<J extends BSImage<J>>
      * @return Value for property 'rounded'.
      */
     @Override
-    public boolean isRounded()
-    {
+    public boolean isRounded() {
         return rounded;
     }
 
@@ -109,8 +95,7 @@ public class BSImage<J extends BSImage<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setRounded(boolean rounded)
-    {
+    public J setRounded(boolean rounded) {
         this.rounded = rounded;
         return (J) this;
     }
@@ -121,8 +106,7 @@ public class BSImage<J extends BSImage<J>>
      * @return Value for property 'thumbnail'.
      */
     @Override
-    public boolean isThumbnail()
-    {
+    public boolean isThumbnail() {
         return thumbnail;
     }
 
@@ -133,8 +117,7 @@ public class BSImage<J extends BSImage<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setThumbnail(boolean thumbnail)
-    {
+    public J setThumbnail(boolean thumbnail) {
         this.thumbnail = thumbnail;
         return (J) this;
     }
@@ -147,14 +130,10 @@ public class BSImage<J extends BSImage<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setAlignLeft(boolean floatLeft)
-    {
-        if (floatLeft)
-        {
+    public J setAlignLeft(boolean floatLeft) {
+        if (floatLeft) {
             addClass(Float_xs_Left);
-        }
-        else
-        {
+        } else {
             removeClass(Float_xs_Left);
         }
         return (J) this;
@@ -168,14 +147,10 @@ public class BSImage<J extends BSImage<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setAlignRight(boolean floatRight)
-    {
-        if (floatRight)
-        {
+    public J setAlignRight(boolean floatRight) {
+        if (floatRight) {
             addClass(Float_xs_Left);
-        }
-        else
-        {
+        } else {
             removeClass(Float_xs_Left);
         }
         return (J) this;
@@ -189,14 +164,10 @@ public class BSImage<J extends BSImage<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setAlignCenter(boolean alignCenter)
-    {
-        if (alignCenter)
-        {
+    public J setAlignCenter(boolean alignCenter) {
+        if (alignCenter) {
             addClass("mx-auto d-block");
-        }
-        else
-        {
+        } else {
             removeClass("mx-auto d-block");
         }
         return (J) this;
@@ -210,18 +181,12 @@ public class BSImage<J extends BSImage<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setTextCenter(boolean textCenter)
-    {
-        if (textCenter)
-        {
+    public J setTextCenter(boolean textCenter) {
+        if (textCenter) {
             addClass("text-center");
-        }
-        else
-        {
+        } else {
             removeClass("text-center");
         }
         return (J) this;
     }
-
-
 }

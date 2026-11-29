@@ -20,85 +20,100 @@ import jakarta.validation.constraints.NotNull;
  * @version 1.0
  * @since 29 Aug 2015
  */
-@ComponentInformation(name = "Bootstrap Collapse",
-		description = "The Bootstrap collapse plugin allows you to toggle content on your pages with a few classes thanks to some helpful " +
-		              "JavaScript.",
-		url = "https://v4-alpha.getbootstrap.com/components/collapse/",
-		wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
-public class BSCollapse
-{
-	private static final String Collapse = "collapse";
+@ComponentInformation(
+        name = "Bootstrap Collapse",
+        description =
+                "The Bootstrap collapse plugin allows you to toggle content on your pages with a few classes thanks to some helpful "
+                        + "JavaScript.",
+        url = "https://v4-alpha.getbootstrap.com/components/collapse/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
+public class BSCollapse {
+    private static final String Collapse = "collapse";
 
-	private BSCollapse()
-	{
-	}
+    private BSCollapse() {}
 
-	/**
-	 * Apply a collapse to given components
-	 *
-	 * @param linkController
-	 * @param display
-	 * @param hideOnStart
-	 */
-	public static void link(Link<?> linkController, IComponentHierarchyBase<?,?> display, boolean hideOnStart)
-	{
-		if (display != null)
-		{
-			display.addClass(Collapse);
-			if (!hideOnStart)
-			{
-				display.addClass(BSDefaultOptions.Show);
-			}
-			linkController.addAttribute(GlobalAttributes.Aria_Controls.toString(), display.asBase().getID());
-			linkController.addAttribute(LinkAttributes.Data_Target.toString(), display.asBase().getID(true));
-		}
+    /**
+     * Apply a collapse to given components
+     *
+     * @param linkController
+     * @param display
+     * @param hideOnStart
+     */
+    public static void link(Link<?> linkController, IComponentHierarchyBase<?, ?> display, boolean hideOnStart) {
+        if (display != null) {
+            display.addClass(Collapse);
+            if (!hideOnStart) {
+                display.addClass(BSDefaultOptions.Show);
+            }
+            linkController.addAttribute(
+                    GlobalAttributes.Aria_Controls.toString(), display.asBase().getID());
+            linkController.addAttribute(
+                    LinkAttributes.Data_Target.toString(), display.asBase().getID(true));
+        }
 
-		linkController.addAttribute(LinkAttributes.Data_Toggle, Collapse);
-		linkController.addAttribute(GlobalAttributes.Aria_Expanded, Boolean.toString(!hideOnStart));
-	}
+        linkController.addAttribute(LinkAttributes.Data_Toggle, Collapse);
+        linkController.addAttribute(GlobalAttributes.Aria_Expanded, Boolean.toString(!hideOnStart));
+    }
 
-	/**
-	 * Apply a collapse to given components
-	 *
-	 * @param buttonController
-	 * @param display
-	 * @param hideOnStart
-	 */
-	public static void link(Button<?,?,?,?,?> buttonController, @NotNull IComponentHierarchyBase<?,?> display, boolean hideOnStart)
-	{
-		display.addClass(Collapse);
-		if (!hideOnStart)
-		{
-			display.addClass(BSDefaultOptions.Show);
-			display.asAttributeBase().addAttribute(GlobalAttributes.Aria_LabelledBy, buttonController.getID());
+    /**
+     * Apply a collapse to given components
+     *
+     * @param buttonController
+     * @param display
+     * @param hideOnStart
+     */
+    public static void link(
+            Button<?, ?, ?, ?, ?> buttonController,
+            @NotNull IComponentHierarchyBase<?, ?> display,
+            boolean hideOnStart) {
+        display.addClass(Collapse);
+        if (!hideOnStart) {
+            display.addClass(BSDefaultOptions.Show);
+            display.asAttributeBase().addAttribute(GlobalAttributes.Aria_LabelledBy, buttonController.getID());
 
-			buttonController.addAttribute(GlobalAttributes.Aria_Expanded.toString(), "true");
-		}
-		buttonController.addAttribute(GlobalAttributes.Aria_Controls.toString(), display.asBase().getID());
-		buttonController.addAttribute(BSToggleAttributes.Data_Toggle.toString(), Collapse);
-		buttonController.addAttribute(BSToggleAttributes.Data_Target.toString(), display.asBase().getID(true));
-		buttonController.addAttribute(GlobalAttributes.Aria_Expanded.toString(), Boolean.toString(!hideOnStart));
-	}
+            buttonController.addAttribute(GlobalAttributes.Aria_Expanded.toString(), "true");
+        }
+        buttonController.addAttribute(
+                GlobalAttributes.Aria_Controls.toString(), display.asBase().getID());
+        buttonController.addAttribute(BSToggleAttributes.Data_Toggle.toString(), Collapse);
+        buttonController.addAttribute(
+                BSToggleAttributes.Data_Target.toString(), display.asBase().getID(true));
+        buttonController.addAttribute(GlobalAttributes.Aria_Expanded.toString(), Boolean.toString(!hideOnStart));
+    }
 
-	/**
-	 * Attempts to link any component
-	 *
-	 * @param anyComponent
-	 * @param display
-	 * @param hideOnStart
-	 */
-	public static void link(IComponentHierarchyBase<?,?> anyComponent, @NotNull IComponentHierarchyBase<?,?> display, boolean hideOnStart)
-	{
-		display.addClass(Collapse);
-		if (!hideOnStart)
-		{
-			display.addClass(BSDefaultOptions.Show);
-			display.asAttributeBase().addAttribute(GlobalAttributes.Aria_LabelledBy, anyComponent.asBase().getID());
-			anyComponent.asAttributeBase().addAttribute(GlobalAttributes.Aria_Expanded.toString(), "true");
-		}
-		anyComponent.asAttributeBase().addAttribute(GlobalAttributes.Aria_Controls.toString(), display.asBase().getID());
-		anyComponent.asAttributeBase().addAttribute(BSToggleAttributes.Data_Toggle.toString(), Collapse);
-		anyComponent.asAttributeBase().addAttribute(BSToggleAttributes.Data_Target.toString(), display.asBase().getID(true));
-		anyComponent.asAttributeBase().addAttribute(GlobalAttributes.Aria_Expanded.toString(), Boolean.toString(!hideOnStart));
-	}
+    /**
+     * Attempts to link any component
+     *
+     * @param anyComponent
+     * @param display
+     * @param hideOnStart
+     */
+    public static void link(
+            IComponentHierarchyBase<?, ?> anyComponent,
+            @NotNull IComponentHierarchyBase<?, ?> display,
+            boolean hideOnStart) {
+        display.addClass(Collapse);
+        if (!hideOnStart) {
+            display.addClass(BSDefaultOptions.Show);
+            display.asAttributeBase()
+                    .addAttribute(
+                            GlobalAttributes.Aria_LabelledBy,
+                            anyComponent.asBase().getID());
+            anyComponent.asAttributeBase().addAttribute(GlobalAttributes.Aria_Expanded.toString(), "true");
+        }
+        anyComponent
+                .asAttributeBase()
+                .addAttribute(
+                        GlobalAttributes.Aria_Controls.toString(),
+                        display.asBase().getID());
+        anyComponent.asAttributeBase().addAttribute(BSToggleAttributes.Data_Toggle.toString(), Collapse);
+        anyComponent
+                .asAttributeBase()
+                .addAttribute(
+                        BSToggleAttributes.Data_Target.toString(),
+                        display.asBase().getID(true));
+        anyComponent
+                .asAttributeBase()
+                .addAttribute(GlobalAttributes.Aria_Expanded.toString(), Boolean.toString(!hideOnStart));
+    }
 }

@@ -12,62 +12,53 @@ import com.jwebmp.plugins.bootstrap.carousel.options.BSCarouselOptions;
  * @version 1.0
  * @since 2013/01/16
  */
-public class BSCarouselFeature<J extends BSCarouselFeature<J>>
-		extends Feature<GlobalFeatures, BSCarouselOptions, J>
-{
+public class BSCarouselFeature<J extends BSCarouselFeature<J>> extends Feature<GlobalFeatures, BSCarouselOptions, J> {
 
+    /**
+     * Any Carousel options provided by JavaSript
+     */
+    private com.jwebmp.plugins.bootstrap.carousel.options.BSCarouselOptions options;
 
-	/**
-	 * Any Carousel options provided by JavaSript
-	 */
-	private com.jwebmp.plugins.bootstrap.carousel.options.BSCarouselOptions options;
+    /**
+     * Constructs a new Tooltip ComponentFeatureBase for a component. Adds the tooltip text as the Title attribute to the component
+     * <p>
+     *
+     * @param forComponent
+     */
+    public BSCarouselFeature(IComponentHierarchyBase<?, ?> forComponent) {
+        super("BSCarouselFeature");
+        setComponent(forComponent);
+    }
 
-	/**
-	 * Constructs a new Tooltip ComponentFeatureBase for a component. Adds the tooltip text as the Title attribute to the component
-	 * <p>
-	 *
-	 * @param forComponent
-	 */
-	public BSCarouselFeature(IComponentHierarchyBase<?,?> forComponent)
-	{
-		super("BSCarouselFeature");
-		setComponent(forComponent);
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    /**
+     * Returns all the tooltip options
+     * <p>
+     *
+     * @return
+     */
+    @Override
+    public com.jwebmp.plugins.bootstrap.carousel.options.BSCarouselOptions getOptions() {
+        if (options == null) {
+            options = new com.jwebmp.plugins.bootstrap.carousel.options.BSCarouselOptions();
+        }
+        return options;
+    }
 
-	/**
-	 * Returns all the tooltip options
-	 * <p>
-	 *
-	 * @return
-	 */
-	@Override
-	public com.jwebmp.plugins.bootstrap.carousel.options.BSCarouselOptions getOptions()
-	{
-		if (options == null)
-		{
-			options = new com.jwebmp.plugins.bootstrap.carousel.options.BSCarouselOptions();
-		}
-		return options;
-	}
-
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		String requiredString = getComponent().asBase().getJQueryID() + "carousel(";
-		requiredString += getOptions().toString();
-		requiredString += ");" + getNewLine();
-		addQuery(requiredString);
-	}
+    @Override
+    public void assignFunctionsToComponent() {
+        String requiredString = getComponent().asBase().getJQueryID() + "carousel(";
+        requiredString += getOptions().toString();
+        requiredString += ");" + getNewLine();
+        addQuery(requiredString);
+    }
 }

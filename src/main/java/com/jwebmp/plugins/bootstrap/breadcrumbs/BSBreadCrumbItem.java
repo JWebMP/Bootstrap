@@ -15,131 +15,114 @@ import jakarta.validation.constraints.NotNull;
  * @version 1.0
  * @since 31 Dec 2016
  */
-public class BSBreadCrumbItem<J extends BSBreadCrumbItem<J>>
-		extends ListItem<J>
-		implements BSBreadcrumbsChildren, IBSBreadCrumbItem<J>
-{
-	/**
-	 * The actual link for the crumb
-	 */
-	private Link<?> crumbLink;
+public class BSBreadCrumbItem<J extends BSBreadCrumbItem<J>> extends ListItem<J>
+        implements BSBreadcrumbsChildren, IBSBreadCrumbItem<J> {
+    /**
+     * The actual link for the crumb
+     */
+    private Link<?> crumbLink;
 
-	/**
-	 * Construct with a link and text to show
-	 *
-	 * @param crumbLink
-	 */
-	@SuppressWarnings("")
-	public BSBreadCrumbItem(Link<?> crumbLink)
-	{
-		this();
-		setCrumbLink(crumbLink);
-	}
+    /**
+     * Construct with a link and text to show
+     *
+     * @param crumbLink
+     */
+    @SuppressWarnings("")
+    public BSBreadCrumbItem(Link<?> crumbLink) {
+        this();
+        setCrumbLink(crumbLink);
+    }
 
-	/**
-	 * Constructs a particular crumb
-	 */
-	public BSBreadCrumbItem()
-	{
-		addClass(BSComponentBreadcrumbOptions.Breadcrumb_Item);
-	}
+    /**
+     * Constructs a particular crumb
+     */
+    public BSBreadCrumbItem() {
+        addClass(BSComponentBreadcrumbOptions.Breadcrumb_Item);
+    }
 
-	/**
-	 * Adds a link to the Breadcrumb Link
-	 *
-	 * @param link
-	 *
-	 * @return
-	 */
-	@Override
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J addLink(BSBreadCrumbLink<?> link)
-	{
-		add(link);
-		return (J) this;
-	}
+    /**
+     * Adds a link to the Breadcrumb Link
+     *
+     * @param link
+     *
+     * @return
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J addLink(BSBreadCrumbLink<?> link) {
+        add(link);
+        return (J) this;
+    }
 
-	/**
-	 * Returns the crumb link, never null
-	 *
-	 * @return
-	 */
-	@Override
-	public Link<?> getCrumbLink()
-	{
-		if (crumbLink == null)
-		{
-			setCrumbLink(new Link<>(StaticStrings.STRING_HASH));
-		}
-		return crumbLink;
-	}
+    /**
+     * Returns the crumb link, never null
+     *
+     * @return
+     */
+    @Override
+    public Link<?> getCrumbLink() {
+        if (crumbLink == null) {
+            setCrumbLink(new Link<>(StaticStrings.STRING_HASH));
+        }
+        return crumbLink;
+    }
 
-	/**
-	 * Sets the given crumb link
-	 *
-	 * @param crumbLink
-	 */
-	@Override
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setCrumbLink(Link<?> crumbLink)
-	{
-		if (this.crumbLink != null)
-		{
-			remove(this.crumbLink);
-			this.crumbLink = null;
-		}
-		this.crumbLink = crumbLink;
-		if (this.crumbLink != null)
-		{
-			add(this.crumbLink);
-		}
-		return (J) this;
-	}
+    /**
+     * Sets the given crumb link
+     *
+     * @param crumbLink
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setCrumbLink(Link<?> crumbLink) {
+        if (this.crumbLink != null) {
+            remove(this.crumbLink);
+            this.crumbLink = null;
+        }
+        this.crumbLink = crumbLink;
+        if (this.crumbLink != null) {
+            add(this.crumbLink);
+        }
+        return (J) this;
+    }
 
-	/**
-	 * Sets this crumb to display as active
-	 *
-	 * @param active
-	 *
-	 * @return
-	 */
-	@Override
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setActive(boolean active)
-	{
-		if (active)
-		{
-			addClass(BSDefaultOptions.Active);
-		}
-		else
-		{
-			removeClass(BSDefaultOptions.Active);
-		}
-		return (J) this;
-	}
+    /**
+     * Sets this crumb to display as active
+     *
+     * @param active
+     *
+     * @return
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setActive(boolean active) {
+        if (active) {
+            addClass(BSDefaultOptions.Active);
+        } else {
+            removeClass(BSDefaultOptions.Active);
+        }
+        return (J) this;
+    }
 
-	/**
-	 * Neater display
-	 *
-	 * @return
-	 */
-	public IBSBreadCrumbItem<J> asMe()
-	{
-		return this;
-	}
+    /**
+     * Neater display
+     *
+     * @return
+     */
+    public IBSBreadCrumbItem<J> asMe() {
+        return this;
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public boolean equals(Object obj)
-	{
-		return super.equals(obj);
-	}
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
 }

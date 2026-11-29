@@ -23,29 +23,23 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 /**
  * @author GedMarc
  */
-public class BSBreadcrumbContainerItemTest
-{
+public class BSBreadcrumbContainerItemTest {
 
-	public BSBreadcrumbContainerItemTest()
-	{
-	}
+    public BSBreadcrumbContainerItemTest() {}
 
-	@Test
-	public void testGetCrumbLink()
-	{
-		BSBreadCrumbItem crumbs = new BSBreadCrumbItem();
-		System.out.println(crumbs.toString(true));
-	}
+    @Test
+    public void testGetCrumbLink() {
+        BSBreadCrumbItem crumbs = new BSBreadCrumbItem();
+        System.out.println(crumbs.toString(true));
+    }
 
-	@Test
-	public void testSetCrumbLink()
-	{
-		BSBreadCrumbItem crumbs = new BSBreadCrumbItem(new BSBreadCrumbLink(STRING_HASH));
-		System.out.println(crumbs.toString(true));
+    @Test
+    public void testSetCrumbLink() {
+        BSBreadCrumbItem crumbs = new BSBreadCrumbItem(new BSBreadCrumbLink(STRING_HASH));
+        System.out.println(crumbs.toString(true));
 
-		crumbs.setActive(true);
+        crumbs.setActive(true);
 
-		System.out.println(crumbs.toString(true));
-	}
-
+        System.out.println(crumbs.toString(true));
+    }
 }

@@ -21,19 +21,14 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class BSJumbotronTest
-{
+public class BSJumbotronTest {
 
-	public BSJumbotronTest()
-	{
-	}
+    public BSJumbotronTest() {}
 
-	@Test
-	public void testSomeMethod()
-	{
-		BSJumbotron jumbo = new BSJumbotron(BSJumbotronOptions.Jumbotron);
+    @Test
+    public void testSomeMethod() {
+        BSJumbotron jumbo = new BSJumbotron(BSJumbotronOptions.Jumbotron);
 
-		System.out.println(jumbo.toString(true));
-	}
-
+        System.out.println(jumbo.toString(true));
+    }
 }

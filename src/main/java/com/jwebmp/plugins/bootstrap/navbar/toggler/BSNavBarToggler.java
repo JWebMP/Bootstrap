@@ -15,12 +15,13 @@ import jakarta.validation.constraints.NotNull;
  * @author GedMarc
  * @since 21 Jan 2017
  */
-public class BSNavBarToggler<C extends GlobalChildren,
-        A extends Enum<?> & AttributeDefinitions, F extends GlobalFeatures, E extends GlobalEvents, J extends Button<C, A, F, E, J>>
-        extends Button<C, A, F, E, J>
-        implements BSNavBarChildren,
-                   IBSNavBarToggler<C, A, F, E, J>
-{
+public class BSNavBarToggler<
+                C extends GlobalChildren,
+                A extends Enum<?> & AttributeDefinitions,
+                F extends GlobalFeatures,
+                E extends GlobalEvents,
+                J extends Button<C, A, F, E, J>>
+        extends Button<C, A, F, E, J> implements BSNavBarChildren, IBSNavBarToggler<C, A, F, E, J> {
     /**
      * The specified screen reader aria label to apply when creating the div
      */
@@ -32,13 +33,11 @@ public class BSNavBarToggler<C extends GlobalChildren,
     /**
      * Creates 2 new accessible objects for the nav bar
      */
-    public BSNavBarToggler()
-    {
+    public BSNavBarToggler() {
         addClass("navbar-toggler");
     }
 
-    public IBSNavBarToggler<?, ?, ?, ?, ?> asMe()
-    {
+    public IBSNavBarToggler<?, ?, ?, ?, ?> asMe() {
         return this;
     }
 
@@ -48,8 +47,7 @@ public class BSNavBarToggler<C extends GlobalChildren,
      * @return
      */
     @Override
-    public String getAriaLabel()
-    {
+    public String getAriaLabel() {
         return ariaLabel;
     }
 
@@ -59,8 +57,7 @@ public class BSNavBarToggler<C extends GlobalChildren,
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public J setAriaLabel(String ariaLabel)
-    {
+    public J setAriaLabel(String ariaLabel) {
         this.ariaLabel = ariaLabel;
         return (J) this;
     }
@@ -71,13 +68,10 @@ public class BSNavBarToggler<C extends GlobalChildren,
      * @return
      */
     @Override
-    public Span<?, ?, ?> getIconSpan()
-    {
-        if (iconSpan == null)
-        {
+    public Span<?, ?, ?> getIconSpan() {
+        if (iconSpan == null) {
             iconSpan = new Span<>();
-            if (iconClass != null)
-            {
+            if (iconClass != null) {
                 iconSpan.addClass(iconClass);
             }
         }
@@ -90,8 +84,7 @@ public class BSNavBarToggler<C extends GlobalChildren,
      * @return
      */
     @Override
-    public String getIconClass()
-    {
+    public String getIconClass() {
         return iconClass;
     }
 
@@ -103,8 +96,7 @@ public class BSNavBarToggler<C extends GlobalChildren,
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public J setIconClass(String iconClass)
-    {
+    public J setIconClass(String iconClass) {
         this.iconClass = iconClass;
         return (J) this;
     }
@@ -118,32 +110,27 @@ public class BSNavBarToggler<C extends GlobalChildren,
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public J setIconSpan(Span<?, ?, ?> iconSpan)
-    {
+    public J setIconSpan(Span<?, ?, ?> iconSpan) {
         this.iconSpan = iconSpan;
         return (J) this;
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             add((C) getIconSpan());
         }
         super.preConfigure();
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 }

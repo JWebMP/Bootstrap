@@ -25,22 +25,22 @@ import java.util.Set;
  * @version 1.0
  * @since 31 Dec 2016
  */
-@ComponentInformation(name = "Bootstrap Alert",
-        description = "Provide contextual feedback messages for typical user actions with the handful of available and flexible alert " + "messages.",
+@ComponentInformation(
+        name = "Bootstrap Alert",
+        description =
+                "Provide contextual feedback messages for typical user actions with the handful of available and flexible alert "
+                        + "messages.",
         url = "https://v4-alpha.getbootstrap.com/components/alerts/",
         wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
-
 @NgImportReference(value = "NgbAlert", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportModule("NgbAlert")
-public class BSAlert<J extends BSAlert<J>>
-        extends Div<GlobalChildren, NoAttributes, GlobalFeatures, BSAlertEvents, J> implements INgComponent<J>
-{
+public class BSAlert<J extends BSAlert<J>> extends Div<GlobalChildren, NoAttributes, GlobalFeatures, BSAlertEvents, J>
+        implements INgComponent<J> {
     private boolean dismissible;
     private BSColourTypes type;
 
     @Override
-    public @NotNull J bind(@NotNull String variableName)
-    {
+    public @NotNull J bind(@NotNull String variableName) {
         setText("{{" + variableName + "}}");
         return (J) this;
     }
@@ -50,8 +50,7 @@ public class BSAlert<J extends BSAlert<J>>
      * <p>
      * Provide contextual feedback messages for typical user actions with the handful of available and flexible alert messages.
      */
-    public BSAlert()
-    {
+    public BSAlert() {
         setTag("ngb-alert");
     }
 
@@ -60,8 +59,7 @@ public class BSAlert<J extends BSAlert<J>>
      * <p>
      * Provide contextual feedback messages for typical user actions with the handful of available and flexible alert messages.
      */
-    public BSAlert(String paragraph)
-    {
+    public BSAlert(String paragraph) {
         this();
         setText(paragraph);
     }
@@ -71,60 +69,43 @@ public class BSAlert<J extends BSAlert<J>>
      * <p>
      * Provide contextual feedback messages for typical user actions with the handful of available and flexible alert messages.
      */
-    public BSAlert(IComponentHierarchyBase<?, ?> component)
-    {
+    public BSAlert(IComponentHierarchyBase<?, ?> component) {
         this();
         add(component);
     }
 
-
-    public boolean isDismissible()
-    {
+    public boolean isDismissible() {
         return dismissible;
     }
 
     @SuppressWarnings("unchecked")
-
-    public J setDismissible(boolean dismissible)
-    {
+    public J setDismissible(boolean dismissible) {
         this.dismissible = dismissible;
         return (J) this;
     }
 
-
-    public BSColourTypes getType()
-    {
+    public BSColourTypes getType() {
         return type;
     }
 
-
     @SuppressWarnings("unchecked")
-    public J setType(BSColourTypes type)
-    {
+    public J setType(BSColourTypes type) {
         this.type = type;
         return (J) this;
     }
 
-
-    protected void init()
-    {
-        if (!isInitialized())
-        {
-            if (type == null)
-            {
+    protected void init() {
+        if (!isInitialized()) {
+            if (type == null) {
                 type = BSColourTypes.Info;
             }
 
-            if (type == BSColourTypes.AlertsType)
-            {
+            if (type == BSColourTypes.AlertsType) {
                 addAttribute("[type]", "" + type.toString() + "");
-            }
-            else
-            {
+            } else {
                 addAttribute("[type]", "'" + type.toString() + "'");
             }
             addAttribute("[dismissible]", "" + dismissible + "");
         }
     }
-
 }

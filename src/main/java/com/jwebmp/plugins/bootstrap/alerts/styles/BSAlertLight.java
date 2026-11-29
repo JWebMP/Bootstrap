@@ -13,31 +13,24 @@ import com.jwebmp.plugins.bootstrap.alerts.*;
  * @version 1.0
  * @since 31 Dec 2016
  */
-public class BSAlertLight<J extends BSAlertLight<J>>
-		extends BSAlert<J>
-{
+public class BSAlertLight<J extends BSAlertLight<J>> extends BSAlert<J> {
 
+    /**
+     * Alerts
+     * <p>
+     * Provide contextual feedback messages for typical user actions with the handful of available and flexible alert messages.
+     */
+    public BSAlertLight() {
+        setType(BSColourTypes.Light);
+    }
 
-	/**
-	 * Alerts
-	 * <p>
-	 * Provide contextual feedback messages for typical user actions with the handful of available and flexible alert messages.
-	 */
-	public BSAlertLight()
-	{
-		setType(BSColourTypes.Light);
-	}
-	
-	public BSAlertLight(String paragraph)
-	{
-		super(paragraph);
-		setType(BSColourTypes.Light);
-	}
-	
-	public BSAlertLight(IComponentHierarchyBase<?, ?> component)
-	{
-		super(component);
-		setType(BSColourTypes.Light);
-	}
-	
+    public BSAlertLight(String paragraph) {
+        super(paragraph);
+        setType(BSColourTypes.Light);
+    }
+
+    public BSAlertLight(IComponentHierarchyBase<?, ?> component) {
+        super(component);
+        setType(BSColourTypes.Light);
+    }
 }

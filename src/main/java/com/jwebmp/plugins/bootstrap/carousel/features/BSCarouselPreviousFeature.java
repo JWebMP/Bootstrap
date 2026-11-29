@@ -13,45 +13,39 @@ import com.jwebmp.plugins.bootstrap.carousel.options.BSCarouselOptions;
  * @since 2013/01/16
  */
 public class BSCarouselPreviousFeature<J extends BSCarouselPreviousFeature<J>>
-		extends Feature<GlobalFeatures, BSCarouselOptions, J>
-{
+        extends Feature<GlobalFeatures, BSCarouselOptions, J> {
 
+    /**
+     * The method name to call
+     */
+    private static final String methodName = "prev";
 
-	/**
-	 * The method name to call
-	 */
-	private static final String methodName = "prev";
+    /**
+     * Cycles to the previous item.
+     * <p>
+     *
+     * @param forComponent
+     */
+    public BSCarouselPreviousFeature(BSCarousel<?> forComponent) {
+        super("BSCarouselPreviousFeature");
+        setComponent(forComponent);
+    }
 
-	/**
-	 * Cycles to the previous item.
-	 * <p>
-	 *
-	 * @param forComponent
-	 */
-	public BSCarouselPreviousFeature(BSCarousel<?> forComponent)
-	{
-		super("BSCarouselPreviousFeature");
-		setComponent(forComponent);
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
-
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		String requiredString = getComponent().asBase().getJQueryID() + "carousel('";
-		requiredString += BSCarouselPreviousFeature.methodName;
-		requiredString += "');" + getNewLine();
-		addQuery(requiredString);
-	}
+    @Override
+    public void assignFunctionsToComponent() {
+        String requiredString = getComponent().asBase().getJQueryID() + "carousel('";
+        requiredString += BSCarouselPreviousFeature.methodName;
+        requiredString += "');" + getNewLine();
+        addQuery(requiredString);
+    }
 }

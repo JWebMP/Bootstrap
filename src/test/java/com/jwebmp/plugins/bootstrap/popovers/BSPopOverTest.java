@@ -22,28 +22,21 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class BSPopOverTest
+public class BSPopOverTest {
 
-{
+    public BSPopOverTest() {}
 
-	public BSPopOverTest()
-	{
-	}
+    @Test
+    public void testSomeMethod() {
+        BSPopOver popOver = new BSPopOver<>();
 
-	@Test
-	public void testSomeMethod()
-	{
-		BSPopOver popOver = new BSPopOver<>();
+        System.out.println(popOver.toString(true));
+        System.out.println(popOver.renderJavascript());
 
-		System.out.println(popOver.toString(true));
-		System.out.println(popOver.renderJavascript());
+        Page<?> p = new Page();
+        // p.getOptions().setBootstrapEnabled(true);
+        p.getBody().add(popOver);
 
-		Page<?> p = new Page();
-		//p.getOptions().setBootstrapEnabled(true);
-		p.getBody()
-		 .add(popOver);
-
-		System.out.println(p.toString(true));
-	}
-
+        System.out.println(p.toString(true));
+    }
 }

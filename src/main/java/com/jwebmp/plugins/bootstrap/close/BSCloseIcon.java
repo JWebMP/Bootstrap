@@ -23,152 +23,139 @@ import jakarta.validation.constraints.NotNull;
  * @version 1.0
  * @since 31 Dec 2016
  */
-@ComponentInformation(name = "Bootstrap Dismiss Buttons",
-		description = "Use a generic close icon for dismissing content like modals and alerts. Be sure to include text for screen " + "readers, as we’ve done with  aria-label.",
-		url = "https://v4-alpha.getbootstrap.com/utilities/close-icon/",
-		wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
+@ComponentInformation(
+        name = "Bootstrap Dismiss Buttons",
+        description =
+                "Use a generic close icon for dismissing content like modals and alerts. Be sure to include text for screen "
+                        + "readers, as we’ve done with  aria-label.",
+        url = "https://v4-alpha.getbootstrap.com/utilities/close-icon/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
 public class BSCloseIcon<J extends BSCloseIcon<J>>
-		extends Button<GlobalChildren, ButtonAttributes, GlobalFeatures, GlobalEvents, J>
-{
-	/**
-	 * The actual close icon
-	 */
-	private Span<?, ?, ?> closeIcon;
-	/**
-	 * The actual text for the close icon
-	 */
-	private String closeIconText = "&times;";
+        extends Button<GlobalChildren, ButtonAttributes, GlobalFeatures, GlobalEvents, J> {
+    /**
+     * The actual close icon
+     */
+    private Span<?, ?, ?> closeIcon;
+    /**
+     * The actual text for the close icon
+     */
+    private String closeIconText = "&times;";
 
-	/**
-	 * Constructs a new instance of the close icon
-	 * <p>
-	 */
-	public BSCloseIcon()
-	{
-		setAriaLabel("Close");
-		addClass(BSCloseIconOptions.Close);
-		addAttribute(GlobalAttributes.Type, ComponentTypes.Button.getComponentTag());
-		getCloseIcon();
-	}
+    /**
+     * Constructs a new instance of the close icon
+     * <p>
+     */
+    public BSCloseIcon() {
+        setAriaLabel("Close");
+        addClass(BSCloseIconOptions.Close);
+        addAttribute(GlobalAttributes.Type, ComponentTypes.Button.getComponentTag());
+        getCloseIcon();
+    }
 
-	/**
-	 * Sets the label to be shown on screen readers
-	 *
-	 * @param label
-	 *
-	 * @return
-	 */
-	public J setAriaLabel(String label)
-	{
-		addAttribute(GlobalAttributes.Aria_Label, label);
-		return (J) this;
-	}
+    /**
+     * Sets the label to be shown on screen readers
+     *
+     * @param label
+     *
+     * @return
+     */
+    public J setAriaLabel(String label) {
+        addAttribute(GlobalAttributes.Aria_Label, label);
+        return (J) this;
+    }
 
-	/**
-	 * The physical close icon span display
-	 *
-	 * @return
-	 */
-	public Span<?, ?, ?> getCloseIcon()
-	{
-		if (closeIcon == null)
-		{
-			setCloseIcon(new Span(closeIconText));
-		}
-		return closeIcon;
-	}
+    /**
+     * The physical close icon span display
+     *
+     * @return
+     */
+    public Span<?, ?, ?> getCloseIcon() {
+        if (closeIcon == null) {
+            setCloseIcon(new Span(closeIconText));
+        }
+        return closeIcon;
+    }
 
-	/**
-	 * The physical close icon span
-	 *
-	 * @param closeIcon
-	 *
-	 * @return
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setCloseIcon(Span<?, ?, ?> closeIcon)
-	{
-		if (this.closeIcon != null)
-		{
-			remove(this.closeIcon);
-			this.closeIcon = null;
-		}
-		this.closeIcon = closeIcon;
-		if (this.closeIcon != null)
-		{
-			add(this.closeIcon);
-			this.closeIcon.addAttribute(GlobalAttributes.Aria_Hidden, Boolean.toString(true));
-		}
-		return (J) this;
-	}
+    /**
+     * The physical close icon span
+     *
+     * @param closeIcon
+     *
+     * @return
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setCloseIcon(Span<?, ?, ?> closeIcon) {
+        if (this.closeIcon != null) {
+            remove(this.closeIcon);
+            this.closeIcon = null;
+        }
+        this.closeIcon = closeIcon;
+        if (this.closeIcon != null) {
+            add(this.closeIcon);
+            this.closeIcon.addAttribute(GlobalAttributes.Aria_Hidden, Boolean.toString(true));
+        }
+        return (J) this;
+    }
 
-	/**
-	 * Sets the close icon as a data dismissable
-	 *
-	 * @param dismiss
-	 *
-	 * @return
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setDataDismiss(String dismiss)
-	{
-		addAttribute(ButtonAttributes.Data_Dismiss.toString(), dismiss);
-		return (J) this;
-	}
+    /**
+     * Sets the close icon as a data dismissable
+     *
+     * @param dismiss
+     *
+     * @return
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setDataDismiss(String dismiss) {
+        addAttribute(ButtonAttributes.Data_Dismiss.toString(), dismiss);
+        return (J) this;
+    }
 
-	/**
-	 * Sets the close icon as a data dismissable
-	 * *
-	 *
-	 * @return
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setDismissModel()
-	{
-		addAttribute(ButtonAttributes.Data_Dismiss.toString(), "modal");
-		return (J) this;
-	}
+    /**
+     * Sets the close icon as a data dismissable
+     * *
+     *
+     * @return
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setDismissModel() {
+        addAttribute(ButtonAttributes.Data_Dismiss.toString(), "modal");
+        return (J) this;
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	/**
-	 * Return the text used for the close icon
-	 *
-	 * @return
-	 */
-	public String getCloseIconText()
-	{
-		return closeIconText;
-	}
+    /**
+     * Return the text used for the close icon
+     *
+     * @return
+     */
+    public String getCloseIconText() {
+        return closeIconText;
+    }
 
-	/**
-	 * Sets the close icon text for the span
-	 *
-	 * @param closeIconText
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setCloseIconText(String closeIconText)
-	{
-		this.closeIconText = closeIconText;
-		if (this.closeIconText != null)
-		{
-			getCloseIcon().setText(closeIconText);
-		}
-		return (J) this;
-	}
-
+    /**
+     * Sets the close icon text for the span
+     *
+     * @param closeIconText
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setCloseIconText(String closeIconText) {
+        this.closeIconText = closeIconText;
+        if (this.closeIconText != null) {
+            getCloseIcon().setText(closeIconText);
+        }
+        return (J) this;
+    }
 }

@@ -7,14 +7,11 @@ import com.jwebmp.plugins.bootstrap.options.BSTableOptions;
  *
  * @param <J>
  */
-public abstract class BSTableRowSecondary<J extends BSTableRowSecondary<J>>
-		extends BSTableRow<J>
-{
-	/**
-	 * Creates a table row class with the given context
-	 */
-	public BSTableRowSecondary()
-	{
-		super(BSTableOptions.Table_Secondary);
-	}
+public abstract class BSTableRowSecondary<J extends BSTableRowSecondary<J>> extends BSTableRow<J> {
+    /**
+     * Creates a table row class with the given context
+     */
+    public BSTableRowSecondary() {
+        super(BSTableOptions.Table_Secondary);
+    }
 }

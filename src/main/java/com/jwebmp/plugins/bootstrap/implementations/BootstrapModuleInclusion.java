@@ -4,11 +4,9 @@ import com.guicedee.client.services.config.IGuiceScanModuleInclusions;
 
 import java.util.Set;
 
-public class BootstrapModuleInclusion implements IGuiceScanModuleInclusions<BootstrapModuleInclusion>
-{
+public class BootstrapModuleInclusion implements IGuiceScanModuleInclusions<BootstrapModuleInclusion> {
     @Override
-    public Set<String> includeModules()
-    {
+    public Set<String> includeModules() {
         return Set.of("com.jwebmp.plugins.bootstrap");
     }
 }

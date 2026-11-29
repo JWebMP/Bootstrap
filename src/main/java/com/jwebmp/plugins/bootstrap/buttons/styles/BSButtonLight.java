@@ -13,22 +13,18 @@ import com.jwebmp.plugins.bootstrap.buttons.BSButtonOptions;
  * @version 1.0
  * @since 01 Jan 2017
  */
-public class BSButtonLight<J extends BSButtonLight<J>>
-		extends BSButton<J>
-{
-	/**
-	 * Provides extra visual weight and identifies the primary action in a set of buttons
-	 */
-	public BSButtonLight()
-	{
-		this(null);
-	}
-	/**
-	 * Provides extra visual weight and identifies the primary action in a set of buttons
-	 */
-	public BSButtonLight(String text)
-	{
-		super(text);
-		addClass(BSButtonOptions.Btn_Light);
-	}
+public class BSButtonLight<J extends BSButtonLight<J>> extends BSButton<J> {
+    /**
+     * Provides extra visual weight and identifies the primary action in a set of buttons
+     */
+    public BSButtonLight() {
+        this(null);
+    }
+    /**
+     * Provides extra visual weight and identifies the primary action in a set of buttons
+     */
+    public BSButtonLight(String text) {
+        super(text);
+        addClass(BSButtonOptions.Btn_Light);
+    }
 }

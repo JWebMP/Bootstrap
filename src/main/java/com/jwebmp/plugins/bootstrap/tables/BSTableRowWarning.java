@@ -7,14 +7,11 @@ import com.jwebmp.plugins.bootstrap.options.BSTableOptions;
  *
  * @param <J>
  */
-public abstract class BSTableRowWarning<J extends BSTableRowWarning<J>>
-		extends BSTableRow<J>
-{
-	/**
-	 * Creates a table row class with the given context
-	 */
-	public BSTableRowWarning()
-	{
-		super(BSTableOptions.Table_Warning);
-	}
+public abstract class BSTableRowWarning<J extends BSTableRowWarning<J>> extends BSTableRow<J> {
+    /**
+     * Creates a table row class with the given context
+     */
+    public BSTableRowWarning() {
+        super(BSTableOptions.Table_Warning);
+    }
 }

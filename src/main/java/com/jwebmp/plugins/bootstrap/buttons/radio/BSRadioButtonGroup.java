@@ -17,127 +17,110 @@ import static com.jwebmp.plugins.bootstrap.forms.groups.enumerations.BSFormGroup
  * @author GedMarc
  * @since 18 Jan 2017
  */
-public class BSRadioButtonGroup<J extends BSRadioButtonGroup<J>>
-		extends BSFormGroup<J, InputRadioType<?>>
-{
+public class BSRadioButtonGroup<J extends BSRadioButtonGroup<J>> extends BSFormGroup<J, InputRadioType<?>> {
 
+    /**
+     * Constructs a new instance of a group of items that denote a single radio button.
+     * <p>
+     * Place inside a BS Form Set
+     */
+    public BSRadioButtonGroup() {
+        removeClass(Form_Group);
+        addClass(Form_Check);
+    }
 
-	/**
-	 * Constructs a new instance of a group of items that denote a single radio button.
-	 * <p>
-	 * Place inside a BS Form Set
-	 */
-	public BSRadioButtonGroup()
-	{
-		removeClass(Form_Group);
-		addClass(Form_Check);
-	}
+    /**
+     * Adds the label and replaces the classses with the checkbox specific classes
+     *
+     * @param text
+     *
+     * @return
+     */
+    @Override
+    public BSFormLabel<?> addLabel(String text) {
+        BSFormLabel<?> label = super.addLabel(text);
+        label.addClass(Form_Check_Label);
+        return label;
+    }
 
-	/**
-	 * Adds the label and replaces the classses with the checkbox specific classes
-	 *
-	 * @param text
-	 *
-	 * @return
-	 */
-	@Override
-	public BSFormLabel<?> addLabel(String text)
-	{
-		BSFormLabel<?> label = super.addLabel(text);
-		label.addClass(Form_Check_Label);
-		return label;
-	}
-	
-	/**
-	 * Returns the input component associated
-	 *
-	 * @return
-	 */
-	@Override
-	@NotNull
-	public InputRadioType<?> getInput()
-	{
-		if (getInputRaw() == null)
-		{
-			setInput(new InputRadioType<>());
-		}
-		return super.getInput();
-	}
-	
-	/**
-	 * Adds the input with the additional settings for checkboxes
-	 *
-	 * @param inputComponent
-	 *
-	 * @return
-	 */
-	@Override
-	public InputRadioType<?> setInput(InputRadioType<?> inputComponent)
-	{
-		InputRadioType<?> radioCheckBoxType = super.setInput(inputComponent);
-		radioCheckBoxType.removeClass(Form_Control);
-		radioCheckBoxType.addClass(Form_Check_Input);
-		//radioCheckBoxType.addClass(Form_Check_Inline);
-		if (getLabel() != null)
-		{
-			remove(getLabel());
-			add(getLabel());
-		}
-		return radioCheckBoxType;
-	}
+    /**
+     * Returns the input component associated
+     *
+     * @return
+     */
+    @Override
+    @NotNull
+    public InputRadioType<?> getInput() {
+        if (getInputRaw() == null) {
+            setInput(new InputRadioType<>());
+        }
+        return super.getInput();
+    }
 
-	/**
-	 * @return
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setCustomControl(boolean inline)
-	{
-		removeClass(Form_Group);
-		removeClass(Form_Check);
-		removeClass(Form_Check_Inline);
+    /**
+     * Adds the input with the additional settings for checkboxes
+     *
+     * @param inputComponent
+     *
+     * @return
+     */
+    @Override
+    public InputRadioType<?> setInput(InputRadioType<?> inputComponent) {
+        InputRadioType<?> radioCheckBoxType = super.setInput(inputComponent);
+        radioCheckBoxType.removeClass(Form_Control);
+        radioCheckBoxType.addClass(Form_Check_Input);
+        // radioCheckBoxType.addClass(Form_Check_Inline);
+        if (getLabel() != null) {
+            remove(getLabel());
+            add(getLabel());
+        }
+        return radioCheckBoxType;
+    }
 
-		addClass(Custom_Control);
-		addClass(Custom_Radio);
+    /**
+     * @return
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setCustomControl(boolean inline) {
+        removeClass(Form_Group);
+        removeClass(Form_Check);
+        removeClass(Form_Check_Inline);
 
-		if (inline)
-		{
-			addClass(Custom_Control_Inline);
-		}
+        addClass(Custom_Control);
+        addClass(Custom_Radio);
 
-		if (getLabel() != null)
-		{
-			getLabel().addClass(Custom_Control_Label);
-			getLabel().addClass(Form_Check_Label);
-		}
-		if (getInput() != null)
-		{
-		//	getInput().removeClass(Form_Control);
-			getInput().removeClass(Form_Check_Input);
-			getInput().addClass(Custom_Control_Input);
-		}
-		return (J) this;
-	}
+        if (inline) {
+            addClass(Custom_Control_Inline);
+        }
 
-	/**
-	 * Group checkboxes or radios on the same horizontal row by adding .form-check-inline to any .form-check.
-	 *
-	 * @param inline
-	 *
-	 * @return
-	 */
-	@SuppressWarnings("all")
-	@NotNull
-	public J setInline(boolean inline)
-	{
-		if (inline)
-		{
-			addClass(Form_Check_Inline);
-		}
-		else
-		{
-			removeClass(Form_Check_Inline);
-		}
-		return (J) this;
-	}
+        if (getLabel() != null) {
+            getLabel().addClass(Custom_Control_Label);
+            getLabel().addClass(Form_Check_Label);
+        }
+        if (getInput() != null) {
+            //	getInput().removeClass(Form_Control);
+            getInput().removeClass(Form_Check_Input);
+            getInput().addClass(Custom_Control_Input);
+        }
+        return (J) this;
+    }
+
+    /**
+     * Group checkboxes or radios on the same horizontal row by adding .form-check-inline to any .form-check.
+     *
+     * @param inline
+     *
+     * @return
+     */
+    @SuppressWarnings("all")
+    @NotNull
+    public J setInline(boolean inline) {
+        if (inline) {
+            addClass(Form_Check_Inline);
+        } else {
+            removeClass(Form_Check_Inline);
+        }
+        return (J) this;
+    }
 }

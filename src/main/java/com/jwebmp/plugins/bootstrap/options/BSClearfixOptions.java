@@ -10,14 +10,11 @@ package com.jwebmp.plugins.bootstrap.options;
  * @version 1.0
  * @since 31 Dec 2016
  */
-public enum BSClearfixOptions
-		implements IBSComponentOptions
-{
-	Clearfix;
+public enum BSClearfixOptions implements IBSComponentOptions {
+    Clearfix;
 
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

@@ -27,9 +27,7 @@ import static com.jwebmp.plugins.bootstrap.toggle.BSToggleAttributes.*;
  *
  * @param <J>
  */
-public class BSCheckBox<J extends BSCheckBox<J>>
-        extends DivSimple<J>
-{
+public class BSCheckBox<J extends BSCheckBox<J>> extends DivSimple<J> {
     /**
      * The label component
      */
@@ -57,8 +55,7 @@ public class BSCheckBox<J extends BSCheckBox<J>>
      * &lt;pgt;
      * Note that pre-checked buttons require you to manually add the .active class to the input’s &lt;labelgt;.
      */
-    public BSCheckBox()
-    {
+    public BSCheckBox() {
         addClass(BSButtonOptions.Btn_Group);
         addClass(BSButtonOptions.Btn_Group_Toggle);
         addAttribute(Data_Toggle.toString(), "buttons");
@@ -80,26 +77,20 @@ public class BSCheckBox<J extends BSCheckBox<J>>
      * &lt;pgt;
      * Note that pre-checked buttons require you to manually add the .active class to the input’s &lt;labelgt;.
      */
-    public BSCheckBox(String text)
-    {
+    public BSCheckBox(String text) {
         this();
         labelText = text;
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
-            if (label != null)
-            {
+    protected void preConfigure() {
+        if (!isConfigured()) {
+            if (label != null) {
                 add(label);
             }
-            if (input != null)
-            {
+            if (input != null) {
                 input.setText(labelText);
-                if (label != null)
-                {
+                if (label != null) {
                     label.add(input);
                 }
             }
@@ -115,14 +106,10 @@ public class BSCheckBox<J extends BSCheckBox<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setActive(boolean active)
-    {
-        if (active)
-        {
+    public J setActive(boolean active) {
+        if (active) {
             addClass(BSDefaultOptions.Active);
-        }
-        else
-        {
+        } else {
             removeClass(BSDefaultOptions.Active);
         }
         return (J) this;
@@ -134,8 +121,7 @@ public class BSCheckBox<J extends BSCheckBox<J>>
      * @return
      */
     @NotNull
-    public Label<?> getLabel()
-    {
+    public Label<?> getLabel() {
         return label;
     }
 
@@ -147,8 +133,7 @@ public class BSCheckBox<J extends BSCheckBox<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setLabel(@NotNull Label<?> label)
-    {
+    public J setLabel(@NotNull Label<?> label) {
         this.label = label;
         label.addClass(BSButtonOptions.Btn);
         return (J) this;
@@ -160,8 +145,7 @@ public class BSCheckBox<J extends BSCheckBox<J>>
      * @return
      */
     @NotNull
-    public InputCheckBoxType<?> getInput()
-    {
+    public InputCheckBoxType<?> getInput() {
         return input;
     }
 
@@ -173,8 +157,7 @@ public class BSCheckBox<J extends BSCheckBox<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setInput(@NotNull InputCheckBoxType<?> input)
-    {
+    public J setInput(@NotNull InputCheckBoxType<?> input) {
         this.input = input;
         input.addAttribute(AutoComplete, "off");
         return (J) this;
@@ -185,8 +168,7 @@ public class BSCheckBox<J extends BSCheckBox<J>>
      *
      * @return Value for property 'labelText'.
      */
-    public String getLabelText()
-    {
+    public String getLabelText() {
         return labelText;
     }
 
@@ -196,21 +178,18 @@ public class BSCheckBox<J extends BSCheckBox<J>>
      * @param labelText Value to set for property 'labelText'.
      */
     @SuppressWarnings("unchecked")
-    public J setLabelText(String labelText)
-    {
+    public J setLabelText(String labelText) {
         this.labelText = labelText;
         return (J) this;
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 }

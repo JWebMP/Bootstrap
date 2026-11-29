@@ -22,11 +22,8 @@ import com.jwebmp.core.base.angular.client.annotations.references.NgComponentRef
  * @author GedMarc
  */
 @NgComponentReference(AlertDataServiceTest.class)
-public class BSAlertsTest extends BSAlerts<BSAlertsTest>
-{
-    public BSAlertsTest()
-    {
+public class BSAlertsTest extends BSAlerts<BSAlertsTest> {
+    public BSAlertsTest() {
         super(new AlertDataServiceTest());
     }
-
 }

@@ -13,24 +13,18 @@ import com.jwebmp.plugins.bootstrap.options.BSDisplayOptions;
  * @author GedMarc
  * @since 21 Jan 2017
  */
-public class BSNavBarBrandImage<J extends BSNavBarBrandImage<J>>
-		extends DivSimple<J>
-		implements BSNavBarChildren
-{
+public class BSNavBarBrandImage<J extends BSNavBarBrandImage<J>> extends DivSimple<J> implements BSNavBarChildren {
 
-
-	/**
-	 * Adding images to the .navbar-brand will likely always require custom styles or utilities to properly size. Here are some examples to
-	 * demonstrate.
-	 *
-	 * @param image
-	 */
-	public BSNavBarBrandImage(Image<?> image)
-	{
-		addClass(BSDisplayOptions.Inline_Block);
-		addClass(BSAlignmentVerticalOptions.Align_Top);
-		addAttribute("alt", "...");
-		add(image);
-	}
-
+    /**
+     * Adding images to the .navbar-brand will likely always require custom styles or utilities to properly size. Here are some examples to
+     * demonstrate.
+     *
+     * @param image
+     */
+    public BSNavBarBrandImage(Image<?> image) {
+        addClass(BSDisplayOptions.Inline_Block);
+        addClass(BSAlignmentVerticalOptions.Align_Top);
+        addAttribute("alt", "...");
+        add(image);
+    }
 }

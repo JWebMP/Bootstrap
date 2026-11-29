@@ -14,17 +14,14 @@ import java.util.Set;
  */
 @NgImportReference(value = "NgbDropdownMenu", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportModule("NgbDropdownMenu")
-public class BSDropDownMenu<J extends BSDropDownMenu<J>>
-        extends DivSimple<J> implements INgComponent<J>
-{
+public class BSDropDownMenu<J extends BSDropDownMenu<J>> extends DivSimple<J> implements INgComponent<J> {
     /**
      * Identifies a drop down menu
      *
      * @author GedMarc
      * @since 13 Jan 2017
      */
-    public BSDropDownMenu()
-    {
+    public BSDropDownMenu() {
         addAttribute("ngbDropdownMenu", "");
     }
 
@@ -34,8 +31,7 @@ public class BSDropDownMenu<J extends BSDropDownMenu<J>>
      * @param text
      * @return
      */
-    public BSDropDownItem<?> addItem(String text)
-    {
+    public BSDropDownItem<?> addItem(String text) {
         BSDropDownItem<?> link = new BSDropDownItem<>();
         link.setText(text);
         add(link);
@@ -48,8 +44,7 @@ public class BSDropDownMenu<J extends BSDropDownMenu<J>>
      * @param text
      * @return
      */
-    public BSNavDropDownItem<?> addNavItem(String text)
-    {
+    public BSNavDropDownItem<?> addNavItem(String text) {
         return addNavItem().setText(text);
     }
 
@@ -58,8 +53,7 @@ public class BSDropDownMenu<J extends BSDropDownMenu<J>>
      *
      * @return
      */
-    public BSNavDropDownItem<?> addNavItem()
-    {
+    public BSNavDropDownItem<?> addNavItem() {
         BSNavDropDownItem<?> link = new BSNavDropDownItem<>();
         add(link);
         return link;
@@ -70,8 +64,7 @@ public class BSDropDownMenu<J extends BSDropDownMenu<J>>
      *
      * @return
      */
-    public J addDivider()
-    {
+    public J addDivider() {
         BSDropDownDivider<?> divider = new BSDropDownDivider<>();
         add(divider);
         return (J) this;
@@ -83,8 +76,7 @@ public class BSDropDownMenu<J extends BSDropDownMenu<J>>
      * @param text
      * @return
      */
-    public J addHeader(String text)
-    {
+    public J addHeader(String text) {
         BSDropDownHeader<?> menu = new BSDropDownHeader<>();
         menu.setText(text);
         add(menu);
@@ -97,8 +89,7 @@ public class BSDropDownMenu<J extends BSDropDownMenu<J>>
      * @param header
      * @return
      */
-    public J addHeader(IComponentHierarchyBase<?, ?> header)
-    {
+    public J addHeader(IComponentHierarchyBase<?, ?> header) {
         BSDropDownHeader<?> menu = new BSDropDownHeader<>();
         menu.add(header);
         add(menu);

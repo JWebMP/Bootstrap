@@ -21,20 +21,16 @@ import com.jwebmp.core.Page;
 /**
  * @author GedMarc
  */
-public class BootstrapPageConfiguratorTest
+public class BootstrapPageConfiguratorTest {
 
-{
-	public BootstrapPageConfiguratorTest()
-	{
-	}
+    public BootstrapPageConfiguratorTest() {}
 
-	@org.junit.jupiter.api.Test
-	public void testPageConfigurationBS4()
-	{
-		Page<?> p = new Page();
-	
-		BootstrapPageConfigurator bpc = new BootstrapPageConfigurator();
-		bpc.configure(p);
-		System.out.println(p.toString(true));
-	}
+    @org.junit.jupiter.api.Test
+    public void testPageConfigurationBS4() {
+        Page<?> p = new Page();
+
+        BootstrapPageConfigurator bpc = new BootstrapPageConfigurator();
+        bpc.configure(p);
+        System.out.println(p.toString(true));
+    }
 }

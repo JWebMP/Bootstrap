@@ -11,59 +11,47 @@ import static com.jwebmp.plugins.bootstrap.options.BSBorderOptions.*;
 import static com.jwebmp.plugins.bootstrap.options.BSSpacingOptions.*;
 import static com.jwebmp.plugins.bootstrap.toasts.BSToastClasses.*;
 
-public class BSToastHeader<J extends BSToastHeader<J>>
-        extends DivSimple<J>
-{
+public class BSToastHeader<J extends BSToastHeader<J>> extends DivSimple<J> {
     private BSImage<?> image;
     private IIcon<?, ?> imageIcon;
     private Strong<?> title;
     private SmallText<?> subtitle;
     private BSCloseIcon<?> closeIcon;
 
-    public BSToastHeader()
-    {
+    public BSToastHeader() {
         addClass(Toast_Header);
     }
 
     @SuppressWarnings("unchecked")
-    public J setShowCloseIcon(boolean showCloseIcon)
-    {
-        if (showCloseIcon)
-        {
+    public J setShowCloseIcon(boolean showCloseIcon) {
+        if (showCloseIcon) {
             setCloseIcon(new BSCloseIcon<>());
-        }
-        else
-        {
+        } else {
             setCloseIcon(null);
         }
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setHeaderImage(String image)
-    {
+    public J setHeaderImage(String image) {
         this.imageIcon = null;
-        this.image = new BSImage<>(image).addClass(Rounded)
-                                         .addClass(Margin_Right_2);
+        this.image = new BSImage<>(image).addClass(Rounded).addClass(Margin_Right_2);
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setHeaderImage(IIcon<?, ?> image)
-    {
+    public J setHeaderImage(IIcon<?, ?> image) {
         this.image = null;
         this.imageIcon = image;
         return (J) this;
     }
-
 
     /**
      * Getter for property 'image'.
      *
      * @return Value for property 'image'.
      */
-    public BSImage<?> getImage()
-    {
+    public BSImage<?> getImage() {
         return image;
     }
 
@@ -73,8 +61,7 @@ public class BSToastHeader<J extends BSToastHeader<J>>
      * @param image Value to set for property 'image'.
      */
     @SuppressWarnings("unchecked")
-    public J setImage(BSImage<?> image)
-    {
+    public J setImage(BSImage<?> image) {
         this.image = image;
         return (J) this;
     }
@@ -84,8 +71,7 @@ public class BSToastHeader<J extends BSToastHeader<J>>
      *
      * @return Value for property 'imageIcon'.
      */
-    public IIcon<?, ?> getImageIcon()
-    {
+    public IIcon<?, ?> getImageIcon() {
         return imageIcon;
     }
 
@@ -95,8 +81,7 @@ public class BSToastHeader<J extends BSToastHeader<J>>
      * @param imageIcon Value to set for property 'imageIcon'.
      */
     @SuppressWarnings("unchecked")
-    public J setImageIcon(IIcon<?, ?> imageIcon)
-    {
+    public J setImageIcon(IIcon<?, ?> imageIcon) {
         this.imageIcon = imageIcon;
         return (J) this;
     }
@@ -106,8 +91,7 @@ public class BSToastHeader<J extends BSToastHeader<J>>
      *
      * @return Value for property 'title'.
      */
-    public Strong<?> getTitle()
-    {
+    public Strong<?> getTitle() {
         return title;
     }
 
@@ -117,8 +101,7 @@ public class BSToastHeader<J extends BSToastHeader<J>>
      * @param title Value to set for property 'title'.
      */
     @SuppressWarnings("unchecked")
-    public J setTitle(Strong<?> title)
-    {
+    public J setTitle(Strong<?> title) {
         this.title = title;
         return (J) this;
     }
@@ -128,8 +111,7 @@ public class BSToastHeader<J extends BSToastHeader<J>>
      *
      * @return Value for property 'subtitle'.
      */
-    public SmallText<?> getSubtitle()
-    {
+    public SmallText<?> getSubtitle() {
         return subtitle;
     }
 
@@ -139,8 +121,7 @@ public class BSToastHeader<J extends BSToastHeader<J>>
      * @param subtitle Value to set for property 'subtitle'.
      */
     @SuppressWarnings("unchecked")
-    public J setSubtitle(SmallText<?> subtitle)
-    {
+    public J setSubtitle(SmallText<?> subtitle) {
         this.subtitle = subtitle;
         return (J) this;
     }
@@ -150,8 +131,7 @@ public class BSToastHeader<J extends BSToastHeader<J>>
      *
      * @return Value for property 'closeIcon'.
      */
-    public BSCloseIcon<?> getCloseIcon()
-    {
+    public BSCloseIcon<?> getCloseIcon() {
         return closeIcon;
     }
 
@@ -161,47 +141,38 @@ public class BSToastHeader<J extends BSToastHeader<J>>
      * @param closeIcon Value to set for property 'closeIcon'.
      */
     @SuppressWarnings("unchecked")
-    public J setCloseIcon(BSCloseIcon<?> closeIcon)
-    {
-        if (this.closeIcon != null)
-        {
+    public J setCloseIcon(BSCloseIcon<?> closeIcon) {
+        if (this.closeIcon != null) {
             remove(this.closeIcon);
         }
 
         this.closeIcon = closeIcon;
-        if (this.closeIcon != null)
-        {
-            this.closeIcon.setDataDismiss(Toast.toString())
-                          .setAriaLabel("Close")
-                          .addClass(Margin_Left_2)
-                          .addClass(Margin_Bottom_1);
+        if (this.closeIcon != null) {
+            this.closeIcon
+                    .setDataDismiss(Toast.toString())
+                    .setAriaLabel("Close")
+                    .addClass(Margin_Left_2)
+                    .addClass(Margin_Bottom_1);
         }
         return (J) this;
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
-            if (image != null)
-            {
+    protected void init() {
+        if (!isInitialized()) {
+            if (image != null) {
                 add(image);
             }
-            if (imageIcon != null)
-            {
+            if (imageIcon != null) {
                 add(imageIcon.getIconComponent());
             }
-            if (title != null)
-            {
+            if (title != null) {
                 add((title));
             }
-            if (subtitle != null)
-            {
+            if (subtitle != null) {
                 add(subtitle);
             }
-            if (closeIcon != null)
-            {
+            if (closeIcon != null) {
                 add(closeIcon);
             }
         }

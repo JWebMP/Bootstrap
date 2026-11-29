@@ -5,9 +5,7 @@ import com.jwebmp.plugins.bootstrap.accordion.*;
 
 import java.util.*;
 
-public interface IBSAccordion<J extends BSAccordion<J>>
-        extends Comparator<J>, Comparable<J>, ICssStructure<J>
-{
+public interface IBSAccordion<J extends BSAccordion<J>> extends Comparator<J>, Comparable<J>, ICssStructure<J> {
 
     J addPanel(String panelId, BSAccordionPanelHeader<?> header, BSAccordionPanelContent<?> content, boolean active);
 

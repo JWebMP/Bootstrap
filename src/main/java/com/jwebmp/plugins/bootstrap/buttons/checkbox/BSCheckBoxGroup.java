@@ -16,18 +16,14 @@ import static com.jwebmp.plugins.bootstrap.options.BSDefaultOptions.Disabled;
  * @author GedMarc
  * @since 18 Jan 2017
  */
-public class BSCheckBoxGroup<J extends BSCheckBoxGroup<J>>
-        extends BSFormGroup<J, InputCheckBoxType<?>>
-{
-
+public class BSCheckBoxGroup<J extends BSCheckBoxGroup<J>> extends BSFormGroup<J, InputCheckBoxType<?>> {
 
     /**
      * Constructs a new instance of a group of items that denote a single radio button.
      * <p>
      * Place inside a BS Form Set
      */
-    public BSCheckBoxGroup()
-    {
+    public BSCheckBoxGroup() {
         removeClass(Form_Group);
         addClass(Form_Check);
     }
@@ -39,8 +35,7 @@ public class BSCheckBoxGroup<J extends BSCheckBoxGroup<J>>
      * @return
      */
     @Override
-    public BSFormLabel<?> addLabel(String text)
-    {
+    public BSFormLabel<?> addLabel(String text) {
         BSFormLabel<?> label = super.addLabel(text);
         label.addClass(Form_Check_Label);
         return label;
@@ -53,13 +48,11 @@ public class BSCheckBoxGroup<J extends BSCheckBoxGroup<J>>
      * @return
      */
     @Override
-    public InputCheckBoxType<?> setInput(InputCheckBoxType<?> inputComponent)
-    {
+    public InputCheckBoxType<?> setInput(InputCheckBoxType<?> inputComponent) {
         InputCheckBoxType<?> checkBoxType = super.setInput(inputComponent);
         checkBoxType.removeClass(Form_Control);
         checkBoxType.addClass(Form_Check_Input);
-        if (getLabel() != null)
-        {
+        if (getLabel() != null) {
             remove(getLabel());
             add(getLabel());
         }
@@ -67,13 +60,10 @@ public class BSCheckBoxGroup<J extends BSCheckBoxGroup<J>>
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
+    protected void init() {
+        if (!isInitialized()) {
             add(getInput());
-            if (getLabel() != null)
-            {
+            if (getLabel() != null) {
                 add(getLabel());
             }
         }
@@ -85,8 +75,7 @@ public class BSCheckBoxGroup<J extends BSCheckBoxGroup<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setCustomControl(boolean inline)
-    {
+    public J setCustomControl(boolean inline) {
         removeClass(Form_Group);
         removeClass(Form_Check);
         removeClass(Form_Check_Inline);
@@ -94,18 +83,15 @@ public class BSCheckBoxGroup<J extends BSCheckBoxGroup<J>>
         addClass(Custom_Control);
         addClass(Custom_CheckBox);
 
-        if (inline)
-        {
+        if (inline) {
             addClass(Custom_Control_Inline);
         }
 
-        if (getLabel() != null)
-        {
+        if (getLabel() != null) {
             getLabel().addClass(Custom_Control_Label);
             getLabel().addClass(Form_Check_Label);
         }
-        if (getInput() != null)
-        {
+        if (getInput() != null) {
             getInput().removeClass(Form_Control);
             getInput().removeClass(Form_Check_Input);
             getInput().addClass(Custom_Control_Input);
@@ -121,14 +107,10 @@ public class BSCheckBoxGroup<J extends BSCheckBoxGroup<J>>
      */
     @SuppressWarnings("all")
     @NotNull
-    public J setInline(boolean inline)
-    {
-        if (inline)
-        {
+    public J setInline(boolean inline) {
+        if (inline) {
             addClass(Form_Check_Inline);
-        }
-        else
-        {
+        } else {
             removeClass(Form_Check_Inline);
         }
         return (J) this;
@@ -142,17 +124,12 @@ public class BSCheckBoxGroup<J extends BSCheckBoxGroup<J>>
      */
     @SuppressWarnings("all")
     @NotNull
-    public J setDisabled(boolean disabled)
-    {
-        if (disabled)
-        {
+    public J setDisabled(boolean disabled) {
+        if (disabled) {
             getInput().addClass(Disabled);
-        }
-        else
-        {
+        } else {
             getInput().removeClass(Disabled);
         }
         return (J) this;
     }
-
 }

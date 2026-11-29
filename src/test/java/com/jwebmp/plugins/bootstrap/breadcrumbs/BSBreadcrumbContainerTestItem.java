@@ -28,27 +28,22 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class BSBreadcrumbContainerTestItem
-{
+public class BSBreadcrumbContainerTestItem {
 
-	public BSBreadcrumbContainerTestItem()
-	{
-	}
+    public BSBreadcrumbContainerTestItem() {}
 
-	@Test
-	public void testPreConfigure()
-	{
-		BSBreadcrumbContainer crumbs = new BSBreadcrumbContainer<>();
-		BSBreadCrumbItem crumb = new BSBreadCrumbItem();
+    @Test
+    public void testPreConfigure() {
+        BSBreadcrumbContainer crumbs = new BSBreadcrumbContainer<>();
+        BSBreadCrumbItem crumb = new BSBreadCrumbItem();
 
-		crumbs.add(crumb);
+        crumbs.add(crumb);
 
-		System.out.println(crumbs.toString(true));
+        System.out.println(crumbs.toString(true));
 
-		BSBreadCrumb crumby = new BSBreadCrumb<>();
-		crumby.addBreadCrumb(crumb);
+        BSBreadCrumb crumby = new BSBreadCrumb<>();
+        crumby.addBreadCrumb(crumb);
 
-		System.out.println(crumby.toString(0));
-	}
-
+        System.out.println(crumby.toString(0));
+    }
 }

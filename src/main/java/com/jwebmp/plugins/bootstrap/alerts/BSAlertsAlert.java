@@ -4,21 +4,17 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 
 import static com.jwebmp.plugins.bootstrap.BSColourTypes.AlertsType;
 
-public class BSAlertsAlert extends BSAlert<BSAlertsAlert>
-{
-    public BSAlertsAlert()
-    {
+public class BSAlertsAlert extends BSAlert<BSAlertsAlert> {
+    public BSAlertsAlert() {
         setType(AlertsType);
     }
 
-    public BSAlertsAlert(String paragraph)
-    {
+    public BSAlertsAlert(String paragraph) {
         super(paragraph);
         setType(AlertsType);
     }
 
-    public BSAlertsAlert(IComponentHierarchyBase<?, ?> component)
-    {
+    public BSAlertsAlert(IComponentHierarchyBase<?, ?> component) {
         super(component);
         setType(AlertsType);
     }

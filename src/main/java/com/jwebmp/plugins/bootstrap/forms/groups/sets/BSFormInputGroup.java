@@ -28,10 +28,8 @@ import static com.jwebmp.plugins.bootstrap.options.BSTypographyOptions.Text_Mute
  * @author GedMarc
  * @since 18 Jan 2017
  */
-public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<?, ?>>
-        extends BSFormGroup<J, I>
-        implements BSFormGroupChildren, IBSFormInputGroup<J, I>
-{
+public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<?, ?>> extends BSFormGroup<J, I>
+        implements BSFormGroupChildren, IBSFormInputGroup<J, I> {
     private IComponentHierarchyBase<?, ?> helpText;
 
     private boolean styleInputGroupTextWithValidation;
@@ -41,8 +39,7 @@ public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<
      * <p>
      * Easily extend form controls by adding text, buttons, or button groups on either side of textual inputs.
      */
-    public BSFormInputGroup()
-    {
+    public BSFormInputGroup() {
         this(null);
     }
 
@@ -51,32 +48,25 @@ public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<
      * <p>
      * Easily extend form controls by adding text, buttons, or button groups on either side of textual inputs.
      */
-    public BSFormInputGroup(Boolean largeOrSmall)
-    {
+    public BSFormInputGroup(Boolean largeOrSmall) {
         getClasses().clear();
         addClass(Input_Group);
-        if (largeOrSmall != null)
-        {
-            if (largeOrSmall)
-            {
+        if (largeOrSmall != null) {
+            if (largeOrSmall) {
                 setLarge();
-            }
-            else
-            {
+            } else {
                 setSmall();
             }
         }
     }
 
-    public J setLarge()
-    {
+    public J setLarge() {
         removeClass(Input_Group_Sm);
         addClass(Input_Group_Lg);
         return (J) this;
     }
 
-    public J setSmall()
-    {
+    public J setSmall() {
         removeClass(Input_Group_Lg);
         addClass(Input_Group_Sm);
         return (J) this;
@@ -90,8 +80,7 @@ public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J prepend(String text)
-    {
+    public J prepend(String text) {
         Span<?, ?, ?> span = new Span<>();
         span.addClass(Input_Group_Text);
         span.setText(text);
@@ -108,10 +97,9 @@ public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J prepend(IComponentHierarchyBase<?, ?> component)
-    {
-        if (!(BSButton.class.isAssignableFrom(component.getClass()) || BSDropDown.class.isAssignableFrom(component.getClass())))
-        {
+    public J prepend(IComponentHierarchyBase<?, ?> component) {
+        if (!(BSButton.class.isAssignableFrom(component.getClass())
+                || BSDropDown.class.isAssignableFrom(component.getClass()))) {
             component.addClass(Input_Group_Text);
         }
 
@@ -128,8 +116,7 @@ public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J append(String text)
-    {
+    public J append(String text) {
         Span<?, ?, ?> span = new Span<>();
         span.setText(text);
         span.addClass(Input_Group_Text);
@@ -146,10 +133,9 @@ public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J append(IComponentHierarchyBase<?, ?> component)
-    {
-        if (!(BSButton.class.isAssignableFrom(component.getClass()) || BSDropDown.class.isAssignableFrom(component.getClass())))
-        {
+    public J append(IComponentHierarchyBase<?, ?> component) {
+        if (!(BSButton.class.isAssignableFrom(component.getClass())
+                || BSDropDown.class.isAssignableFrom(component.getClass()))) {
             component.addClass(Input_Group_Text);
         }
         return (J) this;
@@ -164,17 +150,13 @@ public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<
     @SuppressWarnings("unchecked")
     @NotNull
     @Override
-    public J append(IComponentHierarchyBase<?, ?> component, boolean renderInSpan)
-    {
-        if (renderInSpan)
-        {
+    public J append(IComponentHierarchyBase<?, ?> component, boolean renderInSpan) {
+        if (renderInSpan) {
             Span<?, ?, ?> span = new Span<>();
             span.setText(component.toString(0));
             span.addClass(Input_Group_Text);
             add(span);
-        }
-        else
-        {
+        } else {
             add(component);
         }
         return (J) this;
@@ -186,8 +168,7 @@ public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<
      * @return
      */
     @Override
-    public boolean isStyleInputGroupTextWithValidation()
-    {
+    public boolean isStyleInputGroupTextWithValidation() {
         return styleInputGroupTextWithValidation;
     }
 
@@ -199,8 +180,7 @@ public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setStyleInputGroupTextWithValidation(boolean styleInputGroupTextWithValidation)
-    {
+    public J setStyleInputGroupTextWithValidation(boolean styleInputGroupTextWithValidation) {
         this.styleInputGroupTextWithValidation = styleInputGroupTextWithValidation;
         return (J) this;
     }
@@ -210,72 +190,62 @@ public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<
      *
      * @return
      */
-
     @Override
-    protected StringBuilder renderBeforeTag()
-    {
+    protected StringBuilder renderBeforeTag() {
         StringBuilder output = new StringBuilder();
-        if (getMessages() != null)
-        {
+        if (getMessages() != null) {
             getMessages().toString(0);
         }
-        if (getMessagePlacement() == CompassPoints.N && getMessages() != null && !getMessages().getChildren()
-                                                                                               .isEmpty())
-        {
+        if (getMessagePlacement() == CompassPoints.N
+                && getMessages() != null
+                && !getMessages().getChildren().isEmpty()) {
             output.append(getMessages().toString(0));
         }
 
-        if (getLabel() != null && getLabel().getText() != null)
-        {
+        if (getLabel() != null && getLabel().getText() != null) {
             output.append(getCurrentTabIndentString())
-                  .append(getLabel().toString(0))
-                  .append(getNewLine());
+                    .append(getLabel().toString(0))
+                    .append(getNewLine());
         }
-        if (helpText != null)
-        {
+        if (helpText != null) {
             output.append(getCurrentTabIndentString())
-                  .append(helpText.toString(0))
-                  .append(getNewLine());
+                    .append(helpText.toString(0))
+                    .append(getNewLine());
         }
         return output;
     }
 
     @Override
-    protected StringBuilder renderAfterTag()
-    {
+    protected StringBuilder renderAfterTag() {
         StringBuilder output = new StringBuilder();
-        if (getMessages() != null)
-        {
+        if (getMessages() != null) {
             getMessages().toString(0);
         }
-        if (getMessagePlacement() == CompassPoints.S && getMessages() != null && !getMessages().getChildren()
-                                                                                               .isEmpty())
-        {
+        if (getMessagePlacement() == CompassPoints.S
+                && getMessages() != null
+                && !getMessages().getChildren().isEmpty()) {
             output.append(getMessages().toString(0));
         }
         return output;
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
+    protected void init() {
+        if (!isInitialized()) {
             getChildren().removeIf(a -> a.equals(getLabel()));
             List<GlobalChildren> newOrder = new ArrayList<>();
-            if (getMessages() != null)
-            {
+            if (getMessages() != null) {
                 getMessages().toString(0);
             }
-            if (getMessagePlacement() == CompassPoints.E && getMessages() != null && !getMessages().getChildren()
-                                                                                                   .isEmpty())
-            {
+            if (getMessagePlacement() == CompassPoints.E
+                    && getMessages() != null
+                    && !getMessages().getChildren().isEmpty()) {
                 newOrder.add(getMessages());
             }
             newOrder.addAll(getChildren());
-            if (getMessagePlacement() == CompassPoints.W && getMessages() != null && !getMessages().getChildren()
-                                                                                                   .isEmpty())
-            {
+            if (getMessagePlacement() == CompassPoints.W
+                    && getMessages() != null
+                    && !getMessages().getChildren().isEmpty()) {
                 newOrder.add(getMessages());
             }
             // noinspection  rawtypes
@@ -285,8 +255,7 @@ public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<
     }
 
     @Override
-    public IBSFormInputGroup<J, I> asMe()
-    {
+    public IBSFormInputGroup<J, I> asMe() {
         return this;
     }
 
@@ -298,8 +267,7 @@ public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J addHelpText(IComponentHierarchyBase<?, ?> text)
-    {
+    public J addHelpText(IComponentHierarchyBase<?, ?> text) {
         text.addClass(Form_Text, Text_Muted);
         add(text);
         return (J) this;
@@ -313,24 +281,20 @@ public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J addHelpText(String text)
-    {
-        SmallText<?> sm = new SmallText<>().addClass(Form_Text, Text_Muted)
-                                           .setText(text);
+    public J addHelpText(String text) {
+        SmallText<?> sm = new SmallText<>().addClass(Form_Text, Text_Muted).setText(text);
         add(sm);
         helpText = sm;
         return (J) this;
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 }

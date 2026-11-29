@@ -19,44 +19,39 @@ import com.jwebmp.plugins.bootstrap.navs.interfaces.*;
  * @version 1.0
  * @since 17 Jan 2017
  */
-@ComponentInformation(name = "Bootstrap Navs",
-                      description = "Navigation available in Bootstrap share general markup and styles, from the base .nav class to the active and " +
-                              "disabled states. Swap modifier classes to switch between each style.",
-                      url = "https://v4-alpha.getbootstrap.com/components/navs/",
-                      wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
+@ComponentInformation(
+        name = "Bootstrap Navs",
+        description =
+                "Navigation available in Bootstrap share general markup and styles, from the base .nav class to the active and "
+                        + "disabled states. Swap modifier classes to switch between each style.",
+        url = "https://v4-alpha.getbootstrap.com/components/navs/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
 public class BSNavBarNavs<J extends BSNavBarNavs<J>>
         extends Div<BSNavsChildren, BSNavsAttributes, GlobalFeatures, GlobalEvents, J>
-        implements BSNavBarChildren, INgComponent<J>
-{
+        implements BSNavBarChildren, INgComponent<J> {
     /**
      * Navs Navigation available in Bootstrap share general markup and styles, from the base .nav class to the active and disabled states.
      * Swap modifier classes to switch between each style.
      */
-    public BSNavBarNavs()
-    {
+    public BSNavBarNavs() {
         setTag("ul");
         addClass("navbar-nav");
     }
 
-    public J addNav(BSNavBarItem<?> navBarItem)
-    {
+    public J addNav(BSNavBarItem<?> navBarItem) {
         return addNav(navBarItem, false);
     }
 
-    public J addNav(BSNavBarItem<?> navBarItem, boolean active)
-    {
+    public J addNav(BSNavBarItem<?> navBarItem, boolean active) {
         add(navBarItem);
-        if (active)
-        {
+        if (active) {
             navBarItem.addClass("active");
         }
         return (J) this;
     }
 
     @Override
-    protected void init()
-    {
+    protected void init() {
         super.init();
     }
-
 }

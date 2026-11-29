@@ -7,15 +7,13 @@ import com.jwebmp.plugins.bootstrap.cards.layout.BSCardDeck;
 
 import java.util.Comparator;
 
-public interface IBSCardDeck<J extends BSCardDeck<J>>
-		extends Comparator<J>, Comparable<J>, ICssStructure<J>
-{
-	/**
-	 * Returns the neater version
-	 *
-	 * @return
-	 */
-	BSCard<?> addCard();
+public interface IBSCardDeck<J extends BSCardDeck<J>> extends Comparator<J>, Comparable<J>, ICssStructure<J> {
+    /**
+     * Returns the neater version
+     *
+     * @return
+     */
+    BSCard<?> addCard();
 
-	BSCardColumns<?> addColumnLayout();
+    BSCardColumns<?> addColumnLayout();
 }

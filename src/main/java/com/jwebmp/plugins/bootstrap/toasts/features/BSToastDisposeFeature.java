@@ -5,19 +5,14 @@ import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
 import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
-public class BSToastDisposeFeature
-		extends Feature<GlobalFeatures, JavaScriptPart<?>,BSToastDisposeFeature>
-{
+public class BSToastDisposeFeature extends Feature<GlobalFeatures, JavaScriptPart<?>, BSToastDisposeFeature> {
 
-	public BSToastDisposeFeature(IComponentHierarchyBase<?,?> component)
-	{
-		super("BSToastDisposeFeature", component);
-	}
+    public BSToastDisposeFeature(IComponentHierarchyBase<?, ?> component) {
+        super("BSToastDisposeFeature", component);
+    }
 
-	@Override
-	protected void assignFunctionsToComponent()
-	{
-		addQuery(getComponent().asBase().getJQueryID() + "toast('dispose');");
-	}
-
+    @Override
+    protected void assignFunctionsToComponent() {
+        addQuery(getComponent().asBase().getJQueryID() + "toast('dispose');");
+    }
 }

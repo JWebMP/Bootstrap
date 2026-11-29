@@ -23,11 +23,9 @@ import com.jwebmp.plugins.bootstrap.carousel.parts.*;
  * @author GedMarc
  */
 @NgComponent("carousel-test")
-public class BSCarouselTest extends BSCarousel<BSCarouselTest>
-{
+public class BSCarouselTest extends BSCarousel<BSCarouselTest> {
     @Override
-    protected void init()
-    {
+    protected void init() {
         addSlide(new BSCarouselSlide<>().add("Slide 1"));
         addSlide(new BSCarouselSlide<>().add("Slide 2"));
 

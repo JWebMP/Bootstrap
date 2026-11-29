@@ -17,45 +17,37 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @version 1.0
  * @since 31 Dec 2016
  */
-public enum BSPaginationOptions
-		implements IBSComponentOptions
-{
-	/**
-	 * Pagination
-	 * <p>
-	 * Pagination links indicate a series of related content exists across multiple pages. Typically these are used where a multi-page
-	 * approach to long lists of content improves general performance,
-	 * such as in search results or inboxes.
-	 */
-	Pagination,
-	/**
-	 * Pagination
-	 * <p>
-	 * Pagination links indicate a series of related content exists across multiple pages. Typically these are used where a multi-page
-	 * approach to long lists of content improves general performance,
-	 * such as in search results or inboxes.
-	 */
-	Page_Item,
-	/**
-	 * Pagination
-	 * <p>
-	 * Pagination links indicate a series of related content exists across multiple pages. Typically these are used where a multi-page
-	 * approach to long lists of content improves general performance,
-	 * such as in search results or inboxes.
-	 */
-	Page_Link,
-	;
+public enum BSPaginationOptions implements IBSComponentOptions {
+    /**
+     * Pagination
+     * <p>
+     * Pagination links indicate a series of related content exists across multiple pages. Typically these are used where a multi-page
+     * approach to long lists of content improves general performance,
+     * such as in search results or inboxes.
+     */
+    Pagination,
+    /**
+     * Pagination
+     * <p>
+     * Pagination links indicate a series of related content exists across multiple pages. Typically these are used where a multi-page
+     * approach to long lists of content improves general performance,
+     * such as in search results or inboxes.
+     */
+    Page_Item,
+    /**
+     * Pagination
+     * <p>
+     * Pagination links indicate a series of related content exists across multiple pages. Typically these are used where a multi-page
+     * approach to long lists of content improves general performance,
+     * such as in search results or inboxes.
+     */
+    Page_Link,
+    ;
 
-	BSPaginationOptions()
-	{
+    BSPaginationOptions() {}
 
-	}
-
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
-	}
-
+    @Override
+    public String toString() {
+        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+    }
 }

@@ -20,83 +20,75 @@ import jakarta.validation.constraints.NotNull;
  * @since 01 Jan 2017
  */
 public class BSCardBlockQuoteFooter<J extends BSCardBlockQuoteFooter<J>>
-		extends Div<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements BSCardChildren, IBSLayout<J>
-{
+        extends Div<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements BSCardChildren, IBSLayout<J> {
 
+    /**
+     * Block quote format for inside a bootstrap card
+     */
+    public BSCardBlockQuoteFooter() {
+        setTag("footer");
+        addClass(BSCardOptions.BlockQuote_Footer);
+    }
 
-	/**
-	 * Block quote format for inside a bootstrap card
-	 */
-	public BSCardBlockQuoteFooter()
-	{
-		setTag("footer");
-		addClass(BSCardOptions.BlockQuote_Footer);
-	}
+    @Override
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J addBackground(BSBackgroundOptions backgroundOptions) {
+        addClass(backgroundOptions);
+        return (J) this;
+    }
 
-	@Override
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J addBackground(BSBackgroundOptions backgroundOptions)
-	{
-		addClass(backgroundOptions);
-		return (J) this;
-	}
+    @Override
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J addForeground(BSColoursOptions coloursOptions) {
+        addClass(coloursOptions);
+        return (J) this;
+    }
 
-	@Override
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J addForeground(BSColoursOptions coloursOptions)
-	{
-		addClass(coloursOptions);
-		return (J) this;
-	}
+    /**
+     * Sets the margins (without checking for previous applied)
+     *
+     * @param margin
+     *
+     * @return
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J addMargin(BSMarginOptions margin) {
+        addClass(margin);
+        return (J) this;
+    }
 
-	/**
-	 * Sets the margins (without checking for previous applied)
-	 *
-	 * @param margin
-	 *
-	 * @return
-	 */
-	@Override
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J addMargin(BSMarginOptions margin)
-	{
-		addClass(margin);
-		return (J) this;
-	}
+    /**
+     * Applies the padding to the card
+     *
+     * @param padding
+     *
+     * @return
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J addPadding(BSPaddingOptions padding) {
+        addClass(padding);
+        return (J) this;
+    }
 
-	/**
-	 * Applies the padding to the card
-	 *
-	 * @param padding
-	 *
-	 * @return
-	 */
-	@Override
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J addPadding(BSPaddingOptions padding)
-	{
-		addClass(padding);
-		return (J) this;
-	}
-
-	/**
-	 * Sets the border to the correct structure
-	 *
-	 * @param border
-	 *
-	 * @return
-	 */
-	@Override
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J addBorder(BSBorderOptions border)
-	{
-		addClass(border);
-		return (J) this;
-	}
+    /**
+     * Sets the border to the correct structure
+     *
+     * @param border
+     *
+     * @return
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J addBorder(BSBorderOptions border) {
+        addClass(border);
+        return (J) this;
+    }
 }

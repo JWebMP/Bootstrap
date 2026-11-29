@@ -25,24 +25,21 @@ import org.junit.jupiter.api.*;
 /**
  * @author GedMarc
  */
-public class BSAccordionTest
+public class BSAccordionTest {
 
-{
-
-    public BSAccordionTest()
-    {
-    }
+    public BSAccordionTest() {}
 
     @Test
-    public void testHtml()
-    {
+    public void testHtml() {
         BSAccordion accordion = new BSAccordion<>();
         accordion.setID("test");
 
-        accordion.addPanel("static-1", new BSAccordionPanelHeader<>().addTitle(new Button<>("Title 1")),
-                new BSAccordionPanelContent<>().add("Content 1"), true);
+        accordion.addPanel(
+                "static-1",
+                new BSAccordionPanelHeader<>().addTitle(new Button<>("Title 1")),
+                new BSAccordionPanelContent<>().add("Content 1"),
+                true);
 
         System.out.println(accordion.toString(true));
     }
-
 }

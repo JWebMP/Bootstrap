@@ -24,90 +24,83 @@ import jakarta.validation.constraints.NotNull;
  * @version 1.0
  * @since 01 Jan 2017
  */
-@ComponentInformation(name = "Bootstrap Button Groups",
-		description = "Group a series of buttons together on a single line with the button group. Add on optional JavaScript radio and " +
-		              "checkbox style behavior with our buttons plugin.",
-		url = "https://v4-alpha.getbootstrap.com/components/button-group/",
-		wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
+@ComponentInformation(
+        name = "Bootstrap Button Groups",
+        description =
+                "Group a series of buttons together on a single line with the button group. Add on optional JavaScript radio and "
+                        + "checkbox style behavior with our buttons plugin.",
+        url = "https://v4-alpha.getbootstrap.com/components/button-group/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
 public class BSButtonGroup<J extends BSButtonGroup<J>>
-		extends Div<BSButtonGroupChildren, BSButtonGroupAttributes, GlobalFeatures, BSButtonGroupEvents, J>
-		implements BSButtonToolbarChildren, IBSButtonGroup
-{
+        extends Div<BSButtonGroupChildren, BSButtonGroupAttributes, GlobalFeatures, BSButtonGroupEvents, J>
+        implements BSButtonToolbarChildren, IBSButtonGroup {
 
+    /**
+     * Button group
+     * <p>
+     * Group a series of buttons together on a single line with the button group. Add on optional JavaScript radio and checkbox style
+     * behavior with our buttons plugin.
+     */
+    public BSButtonGroup() {
+        this(null);
+    }
 
-	/**
-	 * Button group
-	 * <p>
-	 * Group a series of buttons together on a single line with the button group. Add on optional JavaScript radio and checkbox style
-	 * behavior with our buttons plugin.
-	 */
-	public BSButtonGroup()
-	{
-		this(null);
-	}
+    /**
+     * Button group
+     * <p>
+     * Group a series of buttons together on a single line with the button group. Add on optional JavaScript radio and checkbox style
+     * behavior with our buttons plugin.
+     */
+    public BSButtonGroup(String optionalArialLabel) {
+        if (optionalArialLabel != null) {
+            setAriaLabel(optionalArialLabel);
+        }
+        addClass(BSButtonGroupOptions.Btn_Group);
+        addAttribute(BSButtonGroupAttributes.Data_Toggle, "buttons");
+        addAttribute(BSButtonGroupAttributes.Role, "group");
+    }
 
-	/**
-	 * Button group
-	 * <p>
-	 * Group a series of buttons together on a single line with the button group. Add on optional JavaScript radio and checkbox style
-	 * behavior with our buttons plugin.
-	 */
-	public BSButtonGroup(String optionalArialLabel)
-	{
-		if (optionalArialLabel != null)
-		{
-			setAriaLabel(optionalArialLabel);
-		}
-		addClass(BSButtonGroupOptions.Btn_Group);
-		addAttribute(BSButtonGroupAttributes.Data_Toggle, "buttons");
-		addAttribute(BSButtonGroupAttributes.Role, "group");
-	}
+    /**
+     * Sets the screen reader label for this group
+     *
+     * @param label
+     *
+     * @return
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public final J setAriaLabel(String label) {
+        addAttribute(GlobalAttributes.Aria_Label, label);
+        return (J) this;
+    }
 
-	/**
-	 * Sets the screen reader label for this group
-	 *
-	 * @param label
-	 *
-	 * @return
-	 */
-	@Override
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public final J setAriaLabel(String label)
-	{
-		addAttribute(GlobalAttributes.Aria_Label, label);
-		return (J) this;
-	}
+    /**
+     * Sizes
+     * <p>
+     * Fancy larger or smaller buttons? Add .btn-lg or .btn-sm for additional sizes.
+     *
+     * @param size
+     *
+     * @return
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setSize(BSButtonGroupSizeOptions size) {
+        for (BSButtonGroupSizeOptions value : BSButtonGroupSizeOptions.values()) {
+            removeClass(value.toString());
+        }
+        addClass(size);
+        return (J) this;
+    }
 
-	/**
-	 * Sizes
-	 * <p>
-	 * Fancy larger or smaller buttons? Add .btn-lg or .btn-sm for additional sizes.
-	 *
-	 * @param size
-	 *
-	 * @return
-	 */
-	@Override
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setSize(BSButtonGroupSizeOptions size)
-	{
-		for (BSButtonGroupSizeOptions value : BSButtonGroupSizeOptions.values())
-		{
-			removeClass(value.toString());
-		}
-		addClass(size);
-		return (J) this;
-	}
-
-	/**
-	 * Neater view
-	 *
-	 * @return
-	 */
-	public IBSButtonGroup asMe()
-	{
-		return this;
-	}
+    /**
+     * Neater view
+     *
+     * @return
+     */
+    public IBSButtonGroup asMe() {
+        return this;
+    }
 }

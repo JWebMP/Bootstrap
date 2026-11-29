@@ -16,34 +16,30 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
  * @since 4th Jan 2017
  */
 public class BSCarouselCaption<J extends BSCarouselCaption<J>>
-		extends Div<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-{
+        extends Div<ParagraphChildren, NoAttributes, GlobalFeatures, GlobalEvents, J> {
 
-	/**
-	 * Optional captions
-	 * <p>
-	 * Add captions to your slides easily with the .carousel-caption element within any .carousel-item. Place just about any optional HTML
-	 * within there and it will be automatically aligned and
-	 * formatted.
-	 */
-	public BSCarouselCaption()
-	{
-		this(null);
-	}
+    /**
+     * Optional captions
+     * <p>
+     * Add captions to your slides easily with the .carousel-caption element within any .carousel-item. Place just about any optional HTML
+     * within there and it will be automatically aligned and
+     * formatted.
+     */
+    public BSCarouselCaption() {
+        this(null);
+    }
 
-	/**
-	 * Optional captions
-	 * <p>
-	 * Add captions to your slides easily with the .carousel-caption element within any .carousel-item. Place just about any optional HTML
-	 * within there and it will be automatically aligned and
-	 * formatted.
-	 *
-	 * @param text
-	 */
-	public BSCarouselCaption(String text)
-	{
-		super(text);
-		addClass("carousel-caption");
-	}
-
+    /**
+     * Optional captions
+     * <p>
+     * Add captions to your slides easily with the .carousel-caption element within any .carousel-item. Place just about any optional HTML
+     * within there and it will be automatically aligned and
+     * formatted.
+     *
+     * @param text
+     */
+    public BSCarouselCaption(String text) {
+        super(text);
+        addClass("carousel-caption");
+    }
 }

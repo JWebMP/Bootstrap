@@ -13,23 +13,19 @@ import com.jwebmp.plugins.bootstrap.buttons.BSButtonOptions;
  * @version 1.0
  * @since 01 Jan 2017
  */
-public class BSButtonPrimaryOutline<J extends BSButtonPrimaryOutline<J>>
-		extends BSButton<J>
-{
-	/**
-	 * Provides extra visual weight and identifies the primary action in a set of buttons
-	 */
-	public BSButtonPrimaryOutline()
-	{
-		this(null);
-	}
-	
-	/**
-	 * Provides extra visual weight and identifies the primary action in a set of buttons
-	 */
-	public BSButtonPrimaryOutline(String text)
-	{
-		super(text);
-		addClass(BSButtonOptions.Btn_Outline_Primary);
-	}
+public class BSButtonPrimaryOutline<J extends BSButtonPrimaryOutline<J>> extends BSButton<J> {
+    /**
+     * Provides extra visual weight and identifies the primary action in a set of buttons
+     */
+    public BSButtonPrimaryOutline() {
+        this(null);
+    }
+
+    /**
+     * Provides extra visual weight and identifies the primary action in a set of buttons
+     */
+    public BSButtonPrimaryOutline(String text) {
+        super(text);
+        addClass(BSButtonOptions.Btn_Outline_Primary);
+    }
 }

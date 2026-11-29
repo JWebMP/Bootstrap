@@ -27,36 +27,27 @@ import static com.jwebmp.plugins.bootstrap.options.BSContainerOptions.*;
 /**
  * @author GedMarc
  */
-public class BSContainerTest
+public class BSContainerTest {
 
-{
+    public BSContainerTest() {}
 
-	public BSContainerTest()
-	{
+    @Test
+    public void testNewInstance() {
+        BSContainer.newInstance(Container);
+    }
 
-	}
+    @Test
+    public void testContainer() {
+        BSContainer b = new BSContainer<>();
+        b.setID("id");
+        System.out.println(b.toString(true));
+        Assertions.assertEquals("<div class=\"container-fluid\" id=\"id\"></div>", b.toString(true));
 
-	@Test
-	public void testNewInstance()
-	{
-		BSContainer.newInstance(Container);
-	}
+        b.setContainerType(Container);
+        System.out.println(b.toString(true));
+        Assertions.assertEquals("<div class=\"container\" id=\"id\"></div>", b.toString(true));
 
-	@Test
-	public void testContainer()
-	{
-		BSContainer b = new BSContainer<>();
-		b.setID("id");
-		System.out.println(b.toString(true));
-		Assertions.assertEquals("<div class=\"container-fluid\" id=\"id\"></div>", b.toString(true));
-
-		b.setContainerType(Container);
-		System.out.println(b.toString(true));
-		Assertions.assertEquals("<div class=\"container\" id=\"id\"></div>", b.toString(true));
-
-		b.add(BSRow.newInstance()
-		           .add(BSColumn.newInstance()));
-		System.out.println(b.toString(0));
-	}
-
+        b.add(BSRow.newInstance().add(BSColumn.newInstance()));
+        System.out.println(b.toString(0));
+    }
 }

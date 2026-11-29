@@ -20,8 +20,7 @@ import jakarta.validation.constraints.NotNull;
 @SuppressWarnings("unused")
 public class BSDropDownToggle<J extends BSDropDownToggle<J>>
         extends Div<BSToggleChildren, BSToggleAttributes, BSToggleFeatures, BSToggleEvents, J>
-        implements IBSDropDownToggle<J>
-{
+        implements IBSDropDownToggle<J> {
 
     public static final String ToggleString = "dropdown";
 
@@ -42,8 +41,7 @@ public class BSDropDownToggle<J extends BSDropDownToggle<J>>
      */
     @SuppressWarnings("unused")
     @NotNull
-    public BSDropDownToggle(BSDropDownToggleTitleLink<?> titleItem, List<?, ?, ?, ?> contents)
-    {
+    public BSDropDownToggle(BSDropDownToggleTitleLink<?> titleItem, List<?, ?, ?, ?> contents) {
         setTag(titleItem.getTag());
         setTitle(titleItem);
         setContents(contents);
@@ -60,8 +58,7 @@ public class BSDropDownToggle<J extends BSDropDownToggle<J>>
      */
     @SuppressWarnings("unused")
     @NotNull
-    public BSDropDownToggle(BSDropDownToggleTitleButton<?> titleItem, List<?, ?, ?, ?> contents)
-    {
+    public BSDropDownToggle(BSDropDownToggleTitleButton<?> titleItem, List<?, ?, ?, ?> contents) {
         setTag(titleItem.getTag());
         setTitle(titleItem);
         setContents(contents);
@@ -75,15 +72,12 @@ public class BSDropDownToggle<J extends BSDropDownToggle<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public final J setTitle(BSDropDownToggleTitleButton<?> title)
-    {
+    public final J setTitle(BSDropDownToggleTitleButton<?> title) {
         remove(this.title);
         this.title = title;
-        if (title != null)
-        {
+        if (title != null) {
             getChildren().addFirst(this.title);
-            if (contents != null)
-            {
+            if (contents != null) {
                 title.addAttribute(String.valueOf(ButtonAttributes.Data_Target), contents.getID(true));
             }
         }
@@ -97,8 +91,7 @@ public class BSDropDownToggle<J extends BSDropDownToggle<J>>
      */
     @Override
     @NotNull
-    public BSToggleChildren getTitle()
-    {
+    public BSToggleChildren getTitle() {
         return title;
     }
 
@@ -110,17 +103,14 @@ public class BSDropDownToggle<J extends BSDropDownToggle<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public final J setTitle(BSDropDownToggleTitleLink<?> title)
-    {
+    public final J setTitle(BSDropDownToggleTitleLink<?> title) {
         remove(this.title);
         this.title = title;
-        if (title != null)
-        {
-            //java.util.List tempList = new ArrayList<>(getChildren());
+        if (title != null) {
+            // java.util.List tempList = new ArrayList<>(getChildren());
             getChildren().addFirst(this.title);
-            //setChildren(new LinkedHashSet<>(tempList));
-            if (contents != null)
-            {
+            // setChildren(new LinkedHashSet<>(tempList));
+            if (contents != null) {
                 title.addAttribute(LinkAttributes.Data_Target, contents.getID(true));
             }
         }
@@ -134,8 +124,7 @@ public class BSDropDownToggle<J extends BSDropDownToggle<J>>
      */
     @Override
     @NotNull
-    public List<?, ?, ?, ?> getContents()
-    {
+    public List<?, ?, ?, ?> getContents() {
         return contents;
     }
 
@@ -147,16 +136,12 @@ public class BSDropDownToggle<J extends BSDropDownToggle<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public final J setContents(List<?, ?, ?, ?> contents)
-    {
+    public final J setContents(List<?, ?, ?, ?> contents) {
         this.contents = contents;
 
-        if (contents != null)
-        {
+        if (contents != null) {
             contents.addClass(BSDropDownOptions.Dropdown_Menu);
-            title.cast()
-                 .asAttributeBase()
-                 .addAttribute(ButtonAttributes.Data_Target.toString(), contents.getID(true));
+            title.cast().asAttributeBase().addAttribute(ButtonAttributes.Data_Target.toString(), contents.getID(true));
         }
         return (J) this;
     }
@@ -166,21 +151,17 @@ public class BSDropDownToggle<J extends BSDropDownToggle<J>>
      *
      * @return
      */
-    public IBSDropDownToggle<J> asMe()
-    {
+    public IBSDropDownToggle<J> asMe() {
         return this;
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
-
 }

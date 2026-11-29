@@ -17,28 +17,23 @@ import java.util.Set;
  */
 @NgImportReference(value = "NgbNavContent", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportModule("NgbNavContent")
-public class BSNavContent<J extends BSNavContent<J>>
-        extends Link<J>
-        implements BSNavsChildren, ListItemChildren, INgComponent<J>
-{
+public class BSNavContent<J extends BSNavContent<J>> extends Link<J>
+        implements BSNavsChildren, ListItemChildren, INgComponent<J> {
     /**
      * A navigation link contents
      */
-    public BSNavContent()
-    {
+    public BSNavContent() {
         setTag("ng-template");
         addAttribute("ngbNavContent", "");
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 }

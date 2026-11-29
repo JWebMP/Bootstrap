@@ -9,17 +9,13 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
  * @param <J>
  */
 public class BSCollapseHideFeature<J extends BSCollapseHideFeature<J>>
-		extends Feature<GlobalFeatures, JavaScriptPart<?>, J>
-{
-	public BSCollapseHideFeature(ComponentHierarchyBase component)
-	{
-		super("BSCollapseHideFeature", component);
-	}
+        extends Feature<GlobalFeatures, JavaScriptPart<?>, J> {
+    public BSCollapseHideFeature(ComponentHierarchyBase component) {
+        super("BSCollapseHideFeature", component);
+    }
 
-	@Override
-	protected void assignFunctionsToComponent()
-	{
-		addQuery(getComponent().asBase().getJQueryID() + "collapse('hide');" + getNewLine());
-	}
-
+    @Override
+    protected void assignFunctionsToComponent() {
+        addQuery(getComponent().asBase().getJQueryID() + "collapse('hide');" + getNewLine());
+    }
 }

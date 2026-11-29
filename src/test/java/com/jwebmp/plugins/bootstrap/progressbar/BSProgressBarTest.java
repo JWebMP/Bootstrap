@@ -29,11 +29,7 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class BSProgressBarTest
-{
+public class BSProgressBarTest {
 
-	public BSProgressBarTest()
-	{
-	}
-	
+    public BSProgressBarTest() {}
 }

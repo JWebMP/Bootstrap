@@ -28,17 +28,16 @@ import java.util.Set;
  * @version 1.0
  * @since 29 Aug 2015
  */
-@ComponentInformation(name = "Bootstrap Progress Bars",
+@ComponentInformation(
+        name = "Bootstrap Progress Bars",
         description = "Use our custom progress component for displaying simple or complex progress bars.",
         url = "https://v4-alpha.getbootstrap.com/components/progress/",
         wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
-
 @NgImportReference(value = "NgbProgressbar", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportModule("NgbProgressbar")
 public class BSProgressBar<J extends BSProgressBar<J>>
-        extends Div<BSProgressBarChildren, NoAttributes, BSProgressBarFeatures, BSProgressBarEvents, J> implements
-        INgComponent<J>
-{
+        extends Div<BSProgressBarChildren, NoAttributes, BSProgressBarFeatures, BSProgressBarEvents, J>
+        implements INgComponent<J> {
     private Double percent;
 
     /**
@@ -60,8 +59,7 @@ public class BSProgressBar<J extends BSProgressBar<J>>
     /**
      * Use our custom progress component for displaying simple or complex progress bars.
      */
-    public BSProgressBar()
-    {
+    public BSProgressBar() {
         this(false);
     }
 
@@ -70,55 +68,42 @@ public class BSProgressBar<J extends BSProgressBar<J>>
      *
      * @param striped If the progress bar is striped or not
      */
-    public BSProgressBar(boolean striped)
-    {
+    public BSProgressBar(boolean striped) {
         setTag("ngb-progressbar");
         setStriped(striped);
     }
 
     @Override
-    protected void init()
-    {
-        if (this.percent != null)
-        {
+    protected void init() {
+        if (this.percent != null) {
             addAttribute("[value]", percent + "");
         }
-        if (type != null)
-        {
+        if (type != null) {
             addAttribute("type", type.toString());
         }
-        if (textType != null)
-        {
+        if (textType != null) {
             addAttribute("textType", textType.toString());
         }
-        if (showValue != null)
-        {
+        if (showValue != null) {
             addAttribute("[showValue]", showValue + "");
         }
-        if (max != null)
-        {
+        if (max != null) {
             addAttribute("[max]", max + "");
         }
 
-        if (getAttribute("[striped]") == null)
-        {
-            if (striped != null)
-            {
+        if (getAttribute("[striped]") == null) {
+            if (striped != null) {
                 addAttribute("[striped]", striped + "");
             }
         }
-        if (height != null)
-        {
+        if (height != null) {
             addAttribute("height", height + "");
         }
-        if (getAttribute("[animated]") == null)
-        {
-            if (animated != null)
-            {
+        if (getAttribute("[animated]") == null) {
+            if (animated != null) {
                 addAttribute("[animated]", animated + "");
             }
         }
-
 
         super.init();
     }
@@ -128,9 +113,7 @@ public class BSProgressBar<J extends BSProgressBar<J>>
      *
      * @return
      */
-
-    public boolean isAnimated()
-    {
+    public boolean isAnimated() {
         return animated;
     }
 
@@ -141,8 +124,7 @@ public class BSProgressBar<J extends BSProgressBar<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setAnimated(boolean animated)
-    {
+    public J setAnimated(boolean animated) {
         this.animated = animated;
         return (J) this;
     }
@@ -152,9 +134,7 @@ public class BSProgressBar<J extends BSProgressBar<J>>
      *
      * @return
      */
-
-    public boolean isStriped()
-    {
+    public boolean isStriped() {
         return striped;
     }
 
@@ -165,8 +145,7 @@ public class BSProgressBar<J extends BSProgressBar<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public final J setStriped(boolean striped)
-    {
+    public final J setStriped(boolean striped) {
         this.striped = striped;
         return (J) this;
     }
@@ -177,81 +156,66 @@ public class BSProgressBar<J extends BSProgressBar<J>>
      * @param percent
      * @return
      */
-
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setPercentage(double percent)
-    {
+    public J setPercentage(double percent) {
         this.percent = percent;
         return (J) this;
     }
 
-    public double getPercent()
-    {
+    public double getPercent() {
         return percent;
     }
 
-    public Boolean getStriped()
-    {
+    public Boolean getStriped() {
         return striped;
     }
 
-    public Boolean getAnimated()
-    {
+    public Boolean getAnimated() {
         return animated;
     }
 
-    public Integer getMax()
-    {
+    public Integer getMax() {
         return max;
     }
 
-    public J setMax(Integer max)
-    {
+    public J setMax(Integer max) {
         this.max = max;
         return (J) this;
     }
 
-    public BSColourTypes getType()
-    {
+    public BSColourTypes getType() {
         return type;
     }
 
-    public J setType(BSColourTypes type)
-    {
+    public J setType(BSColourTypes type) {
         this.type = type;
         return (J) this;
     }
 
-    public Boolean getShowValue()
-    {
+    public Boolean getShowValue() {
         return showValue;
     }
 
-    public J setShowValue(Boolean showValue)
-    {
+    public J setShowValue(Boolean showValue) {
         this.showValue = showValue;
         return (J) this;
     }
 
-    public MeasurementCSSImpl getHeight()
-    {
+    public MeasurementCSSImpl getHeight() {
         return height;
     }
 
-    public J setHeight(MeasurementCSSImpl height)
-    {
+    public J setHeight(MeasurementCSSImpl height) {
         this.height = height;
         return (J) this;
     }
 
-    public BSColourTypes getTextType()
-    {
+    public BSColourTypes getTextType() {
         return textType;
     }
 
-    public J setTextType(BSColourTypes textType)
-    {
+    public J setTextType(BSColourTypes textType) {
         this.textType = textType;
         return (J) this;
     }

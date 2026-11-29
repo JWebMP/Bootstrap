@@ -7,33 +7,25 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 /**
  * @author GedMarc
  */
-enum BSBreadcrumbsAttributes
-		implements AttributeDefinitions
-{
-	Visibility;
+enum BSBreadcrumbsAttributes implements AttributeDefinitions {
+    Visibility;
 
-	private boolean isKeyword;
+    private boolean isKeyword;
 
-	BSBreadcrumbsAttributes()
-	{
-	}
+    BSBreadcrumbsAttributes() {}
 
-	@Override
-	public boolean isKeyword()
-	{
-		return isKeyword;
-	}
+    @Override
+    public boolean isKeyword() {
+        return isKeyword;
+    }
 
-	/**
-	 * Returns the attribute name replacing all underscores with dashes and all dollar signs to empty
-	 *
-	 * @return
-	 */
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace(CHAR_UNDERSCORE, CHAR_DASH)
-		             .replace("$", STRING_EMPTY);
-	}
+    /**
+     * Returns the attribute name replacing all underscores with dashes and all dollar signs to empty
+     *
+     * @return
+     */
+    @Override
+    public String toString() {
+        return name().toLowerCase().replace(CHAR_UNDERSCORE, CHAR_DASH).replace("$", STRING_EMPTY);
+    }
 }

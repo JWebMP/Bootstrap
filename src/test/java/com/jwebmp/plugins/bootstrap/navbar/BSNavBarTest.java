@@ -21,73 +21,65 @@ import com.jwebmp.plugins.bootstrap.navbar.enumerations.*;
 import com.jwebmp.plugins.bootstrap.options.*;
 import org.junit.jupiter.api.*;
 
-class BSNavBarTest
-{
+class BSNavBarTest {
 
-	@Test
-	void testText()
-	{
-		BSNavBar<?> navBar = new BSNavBar<>();
-		navBar.setNavBarTheme(BSNavBarColourSchemes.Navbar_Light);
-		navBar.addBackground(BSBackgroundOptions.Bg_Primary);
+    @Test
+    void testText() {
+        BSNavBar<?> navBar = new BSNavBar<>();
+        navBar.setNavBarTheme(BSNavBarColourSchemes.Navbar_Light);
+        navBar.addBackground(BSBackgroundOptions.Bg_Primary);
 
-		navBar.addBrand("New Brand");
-		System.out.println(navBar.toString(0));
-	}
+        navBar.addBrand("New Brand");
+        System.out.println(navBar.toString(0));
+    }
 
-	@Test
-	void testImage()
-	{
-		BSNavBar<?> navBar = new BSNavBar<>();
-		navBar.setNavBarTheme(BSNavBarColourSchemes.Navbar_Light);
-		navBar.addBackground(BSBackgroundOptions.Bg_Primary);
+    @Test
+    void testImage() {
+        BSNavBar<?> navBar = new BSNavBar<>();
+        navBar.setNavBarTheme(BSNavBarColourSchemes.Navbar_Light);
+        navBar.addBackground(BSBackgroundOptions.Bg_Primary);
 
-		navBar.addBrand(null, "ImageUrl");
-		System.out.println(navBar.toString(0));
-	}
+        navBar.addBrand(null, "ImageUrl");
+        System.out.println(navBar.toString(0));
+    }
 
-	@Test
-	void testBoth()
-	{
-		BSNavBar<?> navBar = new BSNavBar<>();
-		navBar.setNavBarTheme(BSNavBarColourSchemes.Navbar_Light);
-		navBar.addBackground(BSBackgroundOptions.Bg_Primary);
+    @Test
+    void testBoth() {
+        BSNavBar<?> navBar = new BSNavBar<>();
+        navBar.setNavBarTheme(BSNavBarColourSchemes.Navbar_Light);
+        navBar.addBackground(BSBackgroundOptions.Bg_Primary);
 
-		navBar.addBrand("New Brand", "ImageUrl");
-		System.out.println(navBar.toString(0));
-	}
+        navBar.addBrand("New Brand", "ImageUrl");
+        System.out.println(navBar.toString(0));
+    }
 
-	@Test
-	void testHeader()
-	{
-		BSNavBar<?> navBar = new BSNavBar<>();
-		navBar.setNavBarTheme(BSNavBarColourSchemes.Navbar_Light);
-		navBar.addBackground(BSBackgroundOptions.Bg_Primary);
+    @Test
+    void testHeader() {
+        BSNavBar<?> navBar = new BSNavBar<>();
+        navBar.setNavBarTheme(BSNavBarColourSchemes.Navbar_Light);
+        navBar.addBackground(BSBackgroundOptions.Bg_Primary);
 
-		navBar.addHeaderText("Header Text");
-		System.out.println(navBar.toString(0));
-	}
+        navBar.addHeaderText("Header Text");
+        System.out.println(navBar.toString(0));
+    }
 
-	@Test
-	void testFormInline()
-	{
-		BSNavBar<?> navBar = new BSNavBar<>();
-		navBar.setNavBarTheme(BSNavBarColourSchemes.Navbar_Light);
-		navBar.addBackground(BSBackgroundOptions.Bg_Primary);
+    @Test
+    void testFormInline() {
+        BSNavBar<?> navBar = new BSNavBar<>();
+        navBar.setNavBarTheme(BSNavBarColourSchemes.Navbar_Light);
+        navBar.addBackground(BSBackgroundOptions.Bg_Primary);
 
-		navBar.addForm()
-		      .createTextInput("form.binding", "Form Binding");
-		System.out.println(navBar.toString(0));
-	}
-	
-	@Test
-	void testText2()
-	{
-		BSNavBar<?> navBar = new BSNavBar<>();
-		navBar.setNavBarTheme(BSNavBarColourSchemes.Navbar_Light);
-		navBar.addBackground(BSBackgroundOptions.Bg_Primary);
+        navBar.addForm().createTextInput("form.binding", "Form Binding");
+        System.out.println(navBar.toString(0));
+    }
 
-		navBar.addText("This is inline text");
-		System.out.println(navBar.toString(0));
-	}
+    @Test
+    void testText2() {
+        BSNavBar<?> navBar = new BSNavBar<>();
+        navBar.setNavBarTheme(BSNavBarColourSchemes.Navbar_Light);
+        navBar.addBackground(BSBackgroundOptions.Bg_Primary);
+
+        navBar.addText("This is inline text");
+        System.out.println(navBar.toString(0));
+    }
 }

@@ -30,68 +30,58 @@ import static com.jwebmp.plugins.bootstrap.options.BSContainerOptions.Container_
  * @since Oct 11, 2016
  */
 public class BSContainer<J extends BSContainer<J>>
-		extends Div<BSContainerChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-		implements BSNavBarChildren, BSFormChildren, BSFormGroupChildren,
-				           IBSAlignmentCapable<J>
-{
-	/**
-	 * Constructs as a container-fluid full page
-	 */
-	public BSContainer()
-	{
-		this(Container_Fluid);
-	}
+        extends Div<BSContainerChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
+        implements BSNavBarChildren, BSFormChildren, BSFormGroupChildren, IBSAlignmentCapable<J> {
+    /**
+     * Constructs as a container-fluid full page
+     */
+    public BSContainer() {
+        this(Container_Fluid);
+    }
 
-	/**
-	 * Constructs a new container
-	 *
-	 * @param type
-	 */
-	public BSContainer(BSContainerOptions type)
-	{
-		addClass(type.toString());
-	}
-	
-	/**
-	 * Adds a row
-	 * @param classes
-	 * @return
-	 */
-	public BSRow<?> addRow(String...classes)
-	{
-		BSRow<?> jbsRow = new BSRow<>();
-		if (classes != null && classes.length > 0)
-		{
-			Arrays.stream(classes)
-			      .forEach(jbsRow::addClass);
-		}
-		return jbsRow;
-	}
-	
-	/**
-	 * Returns a new instance
-	 *
-	 * @param type
-	 * 		The type of container.
-	 *
-	 * @return
-	 */
-	public static BSContainer<?> newInstance(BSContainerOptions type)
-	{
-		return new BSContainer<>(type);
-	}
+    /**
+     * Constructs a new container
+     *
+     * @param type
+     */
+    public BSContainer(BSContainerOptions type) {
+        addClass(type.toString());
+    }
 
-	/**
-	 * Sets the container type on this container
-	 *
-	 * @param type
-	 */
-	public void setContainerType(BSContainerOptions type)
-	{
-		for (BSContainerOptions value : BSContainerOptions.values())
-		{
-			removeClass(value.toString());
-		}
-		addClass(type.toString());
-	}
+    /**
+     * Adds a row
+     * @param classes
+     * @return
+     */
+    public BSRow<?> addRow(String... classes) {
+        BSRow<?> jbsRow = new BSRow<>();
+        if (classes != null && classes.length > 0) {
+            Arrays.stream(classes).forEach(jbsRow::addClass);
+        }
+        return jbsRow;
+    }
+
+    /**
+     * Returns a new instance
+     *
+     * @param type
+     * 		The type of container.
+     *
+     * @return
+     */
+    public static BSContainer<?> newInstance(BSContainerOptions type) {
+        return new BSContainer<>(type);
+    }
+
+    /**
+     * Sets the container type on this container
+     *
+     * @param type
+     */
+    public void setContainerType(BSContainerOptions type) {
+        for (BSContainerOptions value : BSContainerOptions.values()) {
+            removeClass(value.toString());
+        }
+        addClass(type.toString());
+    }
 }

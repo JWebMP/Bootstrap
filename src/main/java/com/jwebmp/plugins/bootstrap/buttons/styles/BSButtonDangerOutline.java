@@ -13,22 +13,18 @@ import com.jwebmp.plugins.bootstrap.buttons.BSButtonOptions;
  * @version 1.0
  * @since 01 Jan 2017
  */
-public class BSButtonDangerOutline<J extends BSButtonDangerOutline<J>>
-		extends BSButton<J>
-{
-	/**
-	 * Indicates a dangerous or potentially negative action
-	 */
-	public BSButtonDangerOutline()
-	{
-		this(null);
-	}
-	/**
-	 * Indicates a dangerous or potentially negative action
-	 */
-	public BSButtonDangerOutline(String text)
-	{
-		super(text);
-		addClass(BSButtonOptions.Btn_Outline_Danger);
-	}
+public class BSButtonDangerOutline<J extends BSButtonDangerOutline<J>> extends BSButton<J> {
+    /**
+     * Indicates a dangerous or potentially negative action
+     */
+    public BSButtonDangerOutline() {
+        this(null);
+    }
+    /**
+     * Indicates a dangerous or potentially negative action
+     */
+    public BSButtonDangerOutline(String text) {
+        super(text);
+        addClass(BSButtonOptions.Btn_Outline_Danger);
+    }
 }

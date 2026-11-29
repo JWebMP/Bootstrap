@@ -16,14 +16,9 @@ import com.jwebmp.core.base.angular.client.services.interfaces.*;
 @NgComponentReference(EventBusService.class)
 @NgImportReference(value = "NgbCarousel, NgbSlideEvent, NgbSlideEventSource", reference = "@ng-bootstrap/ng-bootstrap")
 @NgInput("slideClassName")
-
-@NgMethod("\t@HostListener('slide', ['$event'])\n" +
-        "\tonSlide(slideEvent: NgbSlideEvent) {\n" +
-        "\t\tthis.eventBusService.send('ajax',{eventClass : this.slideClassName},'onSlide',slideEvent,this.elementRef);\n" +
-        "\t}\n")
-public class OnSlidListenerDirective implements INgDirective<OnSlidListenerDirective>
-{
-    public OnSlidListenerDirective()
-    {
-    }
+@NgMethod("\t@HostListener('slide', ['$event'])\n" + "\tonSlide(slideEvent: NgbSlideEvent) {\n"
+        + "\t\tthis.eventBusService.send('ajax',{eventClass : this.slideClassName},'onSlide',slideEvent,this.elementRef);\n"
+        + "\t}\n")
+public class OnSlidListenerDirective implements INgDirective<OnSlidListenerDirective> {
+    public OnSlidListenerDirective() {}
 }

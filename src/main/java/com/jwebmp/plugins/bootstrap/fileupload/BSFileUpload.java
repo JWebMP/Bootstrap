@@ -20,9 +20,7 @@ import static com.jwebmp.plugins.bootstrap.forms.groups.enumerations.BSFormGroup
  *
  * @param <J>
  */
-public class BSFileUpload<J extends BSFileUpload<J>>
-        extends BSFormGroup<J, InputFileType<?>>
-{
+public class BSFileUpload<J extends BSFileUpload<J>> extends BSFormGroup<J, InputFileType<?>> {
     private boolean showFilename;
     private BSFormLabel<?> label;
 
@@ -35,8 +33,7 @@ public class BSFileUpload<J extends BSFileUpload<J>>
      * Choose file Default file:
      * Note that you also have to include some jQuery code if you want the name of the file to appear when you select a specific file:
      */
-    public BSFileUpload()
-    {
+    public BSFileUpload() {
         setTag(Div);
         setInput(new InputFileType<>());
         addClass("custom-file");
@@ -55,8 +52,7 @@ public class BSFileUpload<J extends BSFileUpload<J>>
      * @param showFilename
      * @param label
      */
-    public BSFileUpload(boolean showFilename, String label)
-    {
+    public BSFileUpload(boolean showFilename, String label) {
         this();
         this.showFilename = showFilename;
         setLabel(label);
@@ -74,24 +70,19 @@ public class BSFileUpload<J extends BSFileUpload<J>>
      *
      * @param label
      */
-    public BSFileUpload(String label)
-    {
+    public BSFileUpload(String label) {
         this();
         setLabel(label);
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
+    protected void init() {
+        if (!isInitialized()) {
             add(getInput());
-            if (this.label != null)
-            {
+            if (this.label != null) {
                 add(this.label);
             }
-            if (showFilename)
-            {
+            if (showFilename) {
                 getInput().addFeature(new BSFileUploadShowFilenameFeature<>(getInput()));
             }
         }
@@ -99,8 +90,7 @@ public class BSFileUpload<J extends BSFileUpload<J>>
     }
 
     @Override
-    public InputFileType<?> setInput(@NotNull InputFileType<?> inputComponent)
-    {
+    public InputFileType<?> setInput(@NotNull InputFileType<?> inputComponent) {
         InputFileType<?> f = super.setInput(inputComponent);
         f.addClass("custom-file-input");
         return f;
@@ -113,15 +103,12 @@ public class BSFileUpload<J extends BSFileUpload<J>>
      * @return
      */
     @SuppressWarnings("unchecked")
-    public J setLabel(BSFormLabel<?> label)
-    {
-        if (this.label != null)
-        {
+    public J setLabel(BSFormLabel<?> label) {
+        if (this.label != null) {
             remove(this.label);
         }
         this.label = label;
-        if (this.label != null)
-        {
+        if (this.label != null) {
             this.label.addClass("custom-file-label");
             this.label.setForInputComponent(getInput());
         }
@@ -133,8 +120,7 @@ public class BSFileUpload<J extends BSFileUpload<J>>
      *
      * @return Value for property 'showFilename'.
      */
-    public boolean isShowFilename()
-    {
+    public boolean isShowFilename() {
         return showFilename;
     }
 
@@ -144,8 +130,7 @@ public class BSFileUpload<J extends BSFileUpload<J>>
      * @param showFilename Value to set for property 'showFilename'.
      */
     @SuppressWarnings("unchecked")
-    public J setShowFilename(boolean showFilename)
-    {
+    public J setShowFilename(boolean showFilename) {
         this.showFilename = showFilename;
         return (J) this;
     }
@@ -156,10 +141,8 @@ public class BSFileUpload<J extends BSFileUpload<J>>
      * @return
      */
     @Override
-    public BSFormLabel<?> getLabel()
-    {
-        if (label == null)
-        {
+    public BSFormLabel<?> getLabel() {
+        if (label == null) {
             setLabel("");
         }
 
@@ -172,10 +155,8 @@ public class BSFileUpload<J extends BSFileUpload<J>>
      * @param label Value to set for property 'label'.
      */
     @SuppressWarnings("unchecked")
-    public J setLabel(String label)
-    {
-        if (this.label != null)
-        {
+    public J setLabel(String label) {
+        if (this.label != null) {
             remove(this.label);
         }
         this.label = new BSFormLabel<>(label);

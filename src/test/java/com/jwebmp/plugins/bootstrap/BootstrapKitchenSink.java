@@ -32,11 +32,9 @@ import static com.jwebmp.plugins.bootstrap.buttons.BSButtonOptions.Btn_Outline_P
 @NgComponent(value = "bootstrap-kitchen-sink")
 @NgImportReference(value = "NgbDateStruct, NgbCalendar", reference = "@ng-bootstrap/ng-bootstrap")
 public class BootstrapKitchenSink extends DivSimple<BootstrapKitchenSink>
-        implements INgComponent<BootstrapKitchenSink>
-{
+        implements INgComponent<BootstrapKitchenSink> {
     @Inject
-    public void initialize()
-    {
+    public void initialize() {
         BSButtonPrimary<?> rebuildButton = new BSButtonPrimary<>("Rebuild App");
         rebuildButton.addEvent(new RebuildAppClickEvent());
         add(rebuildButton);
@@ -44,29 +42,27 @@ public class BootstrapKitchenSink extends DivSimple<BootstrapKitchenSink>
         BSContainer<?> container = BSContainer.newInstance(BSContainerOptions.Container_Fluid);
         add(container);
 
-     /*   BSRow<?> accordionRow = new BSRow<>();
-        container.add(accordionRow);
+        /*   BSRow<?> accordionRow = new BSRow<>();
+                container.add(accordionRow);
 
-        BSAccordion<?> accordion = new BSAccordion<>();
-        accordionRow.add(accordion);
-        accordion.setID("test");
+                BSAccordion<?> accordion = new BSAccordion<>();
+                accordionRow.add(accordion);
+                accordion.setID("test");
 
-        accordion.addPanel("static-1", new BSAccordionPanelHeader<>().addTitle(new Button<>("Title 1")),
-                           new BSAccordionPanelContent<>().add("Content 1"), true);
+                accordion.addPanel("static-1", new BSAccordionPanelHeader<>().addTitle(new Button<>("Title 1")),
+                                   new BSAccordionPanelContent<>().add("Content 1"), true);
 
-        accordion.addPanel("static-2", new BSAccordionPanelHeader<>().addTitle(new Button<>("Title 2")),
-                           new BSAccordionPanelContent<>().add("Content 2"), false);
-*/
+                accordion.addPanel("static-2", new BSAccordionPanelHeader<>().addTitle(new Button<>("Title 2")),
+                                   new BSAccordionPanelContent<>().add("Content 2"), false);
+        */
         BSRow<?> alertRow = new BSRow<>().setID("alertROw");
         container.add(alertRow);
 
         alertRow.add(new BSAlertsTest());
 
-
         BSRow<?> carouselRow = new BSRow<>();
         container.add(carouselRow);
         carouselRow.add(new BSCarouselTest());
-
 
         BSRow<?> datepickerRow = new BSRow<>();
         container.add("datepicker");
@@ -78,11 +74,9 @@ public class BootstrapKitchenSink extends DivSimple<BootstrapKitchenSink>
         container.add("dropdown");
         BSRow<?> dropdownRow = new BSRow<>();
         container.add(dropdownRow);
-        BSDropDown j = new BSDropDown<>().setText("Drop Down Test")
-                                         .addItem("Edit")
-                                         .addItem("Duplicate");
-        j.getDropDownButton()
-         .addClass(Btn_Outline_Primary);
+        BSDropDown j =
+                new BSDropDown<>().setText("Drop Down Test").addItem("Edit").addItem("Duplicate");
+        j.getDropDownButton().addClass(Btn_Outline_Primary);
         dropdownRow.add(j);
 
         container.add("modal");
@@ -100,7 +94,6 @@ public class BootstrapKitchenSink extends DivSimple<BootstrapKitchenSink>
         navRow.add(navsComponent);
         container.add(navRow);
         navRow.add(new BSNavOutlet<>(navsComponent));
-
 
         BSRow<?> navBarRow = new BSRow<>();
         NavBarComponent navBarComponent = new NavBarComponent();
@@ -131,7 +124,6 @@ public class BootstrapKitchenSink extends DivSimple<BootstrapKitchenSink>
         bar.setMax(50);
         bar.setShowValue(true);
         container.add(progressRow);
-
 
         BSRow<?> timepickerRow = new BSRow<>();
         timepickerRow.add("time picker : ");

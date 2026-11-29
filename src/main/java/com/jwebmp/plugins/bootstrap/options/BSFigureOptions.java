@@ -10,15 +10,12 @@ package com.jwebmp.plugins.bootstrap.options;
  * @version 1.0
  * @since 31 Dec 2016
  */
-public enum BSFigureOptions
-		implements IBSComponentOptions
-{
-	Figure_Img,
-	Figure_Caption;
+public enum BSFigureOptions implements IBSComponentOptions {
+    Figure_Img,
+    Figure_Caption;
 
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

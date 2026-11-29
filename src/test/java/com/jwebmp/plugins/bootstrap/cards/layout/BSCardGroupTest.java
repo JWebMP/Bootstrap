@@ -19,15 +19,12 @@ package com.jwebmp.plugins.bootstrap.cards.layout;
 
 import org.junit.jupiter.api.Test;
 
-class BSCardGroupTest
+class BSCardGroupTest {
 
-{
-
-	@Test
-	void addCard()
-	{
-		BSCardGroup group = new BSCardGroup<>();
-		group.addCard();
-		System.out.println(group.toString(0));
-	}
+    @Test
+    void addCard() {
+        BSCardGroup group = new BSCardGroup<>();
+        group.addCard();
+        System.out.println(group.toString(0));
+    }
 }

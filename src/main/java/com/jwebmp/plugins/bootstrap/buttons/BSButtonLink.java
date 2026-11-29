@@ -10,15 +10,11 @@ package com.jwebmp.plugins.bootstrap.buttons;
  * @version 1.0
  * @since 01 Jan 2017
  */
-public class BSButtonLink<J extends BSButtonLink<J>>
-		extends BSButton<J>
-{
-	/**
-	 * Deemphasize a button by making it look like a link while maintaining button behavior
-	 */
-	public BSButtonLink()
-	{
-		addClass(BSButtonOptions.Btn_Link);
-	}
-
+public class BSButtonLink<J extends BSButtonLink<J>> extends BSButton<J> {
+    /**
+     * Deemphasize a button by making it look like a link while maintaining button behavior
+     */
+    public BSButtonLink() {
+        addClass(BSButtonOptions.Btn_Link);
+    }
 }

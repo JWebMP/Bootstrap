@@ -5,18 +5,14 @@ import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
 import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.plugins.bootstrap.toasts.BSToastOptions;
 
-public class BSToastFeature<J extends BSToastFeature<J>>
-		extends Feature<GlobalFeatures, BSToastOptions<?>, J>
-{
-	public BSToastFeature(IComponentHierarchyBase<?,?> component)
-	{
-		super("BSToastFeature", component);
-		setOptions(new BSToastOptions<>());
-	}
+public class BSToastFeature<J extends BSToastFeature<J>> extends Feature<GlobalFeatures, BSToastOptions<?>, J> {
+    public BSToastFeature(IComponentHierarchyBase<?, ?> component) {
+        super("BSToastFeature", component);
+        setOptions(new BSToastOptions<>());
+    }
 
-	@Override
-	protected void assignFunctionsToComponent()
-	{
-		addQuery(getComponent().asBase().getJQueryID() + "toast(" + getOptions() + ");");
-	}
+    @Override
+    protected void assignFunctionsToComponent() {
+        addQuery(getComponent().asBase().getJQueryID() + "toast(" + getOptions() + ");");
+    }
 }

@@ -15,61 +15,56 @@ import com.jwebmp.core.plugins.ComponentInformation;
  * @version 1.0
  * @since 29 Aug 2015
  */
-@ComponentInformation(name = "Bootstrap Toolbar",
-		description = "Combine sets of button groups into button toolbars for more complex components. Use utility classes as needed to " + "space out groups, buttons, and more.",
-		url = "https://v4-alpha.getbootstrap.com/components/button-group/",
-		wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
+@ComponentInformation(
+        name = "Bootstrap Toolbar",
+        description =
+                "Combine sets of button groups into button toolbars for more complex components. Use utility classes as needed to "
+                        + "space out groups, buttons, and more.",
+        url = "https://v4-alpha.getbootstrap.com/components/button-group/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
 public class BSButtonToolbar<J extends BSButtonToolbar<J>>
-		extends Div<BSButtonToolbarChildren, BSButtonToolbarAttributes, GlobalFeatures, BSButtonToolbarEvents, J>
-		implements IBSButtonToolbar
-{
+        extends Div<BSButtonToolbarChildren, BSButtonToolbarAttributes, GlobalFeatures, BSButtonToolbarEvents, J>
+        implements IBSButtonToolbar {
 
+    /**
+     * Button toolbar
+     * <p>
+     * Combine sets of button groups into button toolbar for more complex components.
+     */
+    public BSButtonToolbar() {
+        addAttribute(BSButtonToolbarAttributes.Role, "toolbar");
+        addClass(BSButtonToolbarAttributes.Btn_Toolbar.toString());
+    }
 
-	/**
-	 * Button toolbar
-	 * <p>
-	 * Combine sets of button groups into button toolbar for more complex components.
-	 */
-	public BSButtonToolbar()
-	{
-		addAttribute(BSButtonToolbarAttributes.Role, "toolbar");
-		addClass(BSButtonToolbarAttributes.Btn_Toolbar.toString());
+    /**
+     * Sets the screen reader label for this group
+     *
+     * @param label
+     *
+     * @return
+     */
+    @Override
+    public final BSButtonToolbar setAriaLabel(String label) {
+        addAttribute(GlobalAttributes.Aria_Label, label);
+        return this;
+    }
 
-	}
+    /**
+     * Neater representation
+     *
+     * @return
+     */
+    public IBSButtonToolbar asMe() {
+        return this;
+    }
 
-	/**
-	 * Sets the screen reader label for this group
-	 *
-	 * @param label
-	 *
-	 * @return
-	 */
-	@Override
-	public final BSButtonToolbar setAriaLabel(String label)
-	{
-		addAttribute(GlobalAttributes.Aria_Label, label);
-		return this;
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	/**
-	 * Neater representation
-	 *
-	 * @return
-	 */
-	public IBSButtonToolbar asMe()
-	{
-		return this;
-	}
-
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
-
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 }

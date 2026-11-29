@@ -8,42 +8,36 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 /**
  * @author GedMarc
  */
-public enum BSNavsAttributes
-		implements AttributeDefinitions
-{
-	Role,
-	Visibility;
+public enum BSNavsAttributes implements AttributeDefinitions {
+    Role,
+    Visibility;
 
-	private boolean isKeyword;
+    private boolean isKeyword;
 
-	/**
-	 * The component attributes
-	 */
-	BSNavsAttributes()
-	{
-	}
+    /**
+     * The component attributes
+     */
+    BSNavsAttributes() {}
 
-	/**
-	 * If the attribute is a keyword
-	 *
-	 * @return
-	 */
-	@Override
-	public boolean isKeyword()
-	{
-		return isKeyword;
-	}
+    /**
+     * If the attribute is a keyword
+     *
+     * @return
+     */
+    @Override
+    public boolean isKeyword() {
+        return isKeyword;
+    }
 
-	/**
-	 * Returns the attribute name replacing all underscores with dashes and all dollar signs to empty
-	 *
-	 * @return
-	 */
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH)
-		             .replace("$", "");
-	}
+    /**
+     * Returns the attribute name replacing all underscores with dashes and all dollar signs to empty
+     *
+     * @return
+     */
+    @Override
+    public String toString() {
+        return name().toLowerCase()
+                .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH)
+                .replace("$", "");
+    }
 }

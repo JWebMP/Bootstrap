@@ -8,15 +8,14 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Comparator;
 
 public interface IBSCardBlockQuote<J extends BSCardBlockQuote<J>>
-		extends Comparator<J>, Comparable<J>, ICssStructure<J>
-{
-	/**
-	 * Adds a footer to the block quote
-	 *
-	 * @param footer
-	 *
-	 * @return
-	 */
-	@NotNull
-	BSCardBlockQuoteFooter<?> addFooter(String footer);
+        extends Comparator<J>, Comparable<J>, ICssStructure<J> {
+    /**
+     * Adds a footer to the block quote
+     *
+     * @param footer
+     *
+     * @return
+     */
+    @NotNull
+    BSCardBlockQuoteFooter<?> addFooter(String footer);
 }

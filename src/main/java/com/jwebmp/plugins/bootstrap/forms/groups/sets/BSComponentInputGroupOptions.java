@@ -12,44 +12,36 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  *
  * @author GedMarc
  */
-public enum BSComponentInputGroupOptions
-		implements IBSComponentOptions
-{
-	/**
-	 * Denotes an input group association
-	 */
-	Input_Group,
-	/**
-	 *
-	 */
-	Input_Group_Prepend,
-	Input_Group_Append,
-	Input_Group_Text,
-	/**
-	 * Sizing
-	 * <p>
-	 * Add the relative form sizing classes to the .input-group itself and contents within will automatically resize—no need for repeating
-	 * the form control size classes on each element.
-	 */
-	Input_Group_Lg,
-	/**
-	 * Sizing
-	 * <p>
-	 * Add the relative form sizing classes to the .input-group itself and contents within will automatically resize—no need for repeating
-	 * the form control size classes on each element.
-	 */
-	Input_Group_Sm;
+public enum BSComponentInputGroupOptions implements IBSComponentOptions {
+    /**
+     * Denotes an input group association
+     */
+    Input_Group,
+    /**
+     *
+     */
+    Input_Group_Prepend,
+    Input_Group_Append,
+    Input_Group_Text,
+    /**
+     * Sizing
+     * <p>
+     * Add the relative form sizing classes to the .input-group itself and contents within will automatically resize—no need for repeating
+     * the form control size classes on each element.
+     */
+    Input_Group_Lg,
+    /**
+     * Sizing
+     * <p>
+     * Add the relative form sizing classes to the .input-group itself and contents within will automatically resize—no need for repeating
+     * the form control size classes on each element.
+     */
+    Input_Group_Sm;
 
-	BSComponentInputGroupOptions()
-	{
+    BSComponentInputGroupOptions() {}
 
-	}
-
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
-	}
-
+    @Override
+    public String toString() {
+        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+    }
 }

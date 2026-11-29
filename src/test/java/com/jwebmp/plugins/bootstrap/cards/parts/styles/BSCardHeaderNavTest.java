@@ -20,20 +20,17 @@ package com.jwebmp.plugins.bootstrap.cards.parts.styles;
 import com.jwebmp.plugins.bootstrap.cards.parts.BSCardHeaderNav;
 import org.junit.jupiter.api.Test;
 
-class BSCardHeaderNavTest
+class BSCardHeaderNavTest {
+    @Test
+    public void testMe() {
+        BSCardHeaderNav nav = new BSCardHeaderNav<>();
+        nav.addItem("Text", true);
+        System.out.println(nav.toString(0));
 
-{
-	@Test
-	public void testMe()
-	{
-		BSCardHeaderNav nav = new BSCardHeaderNav<>();
-		nav.addItem("Text", true);
-		System.out.println(nav.toString(0));
+        nav.asPills();
+        System.out.println(nav.toString(0));
 
-		nav.asPills();
-		System.out.println(nav.toString(0));
-
-		nav.addItem("Another Item");
-		System.out.println(nav.toString(0));
-	}
+        nav.addItem("Another Item");
+        System.out.println(nav.toString(0));
+    }
 }

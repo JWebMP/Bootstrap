@@ -27,15 +27,16 @@ import java.util.List;
  * @version 1.0
  * @since 13 Jan 2017
  */
-@ComponentInformation(name = "Bootstrap Navbar",
-                      description = "The navbar is a wrapper that positions branding, navigation, and other elements in a concise header. It’s easily " +
-                              "extensible and, thanks to our Collapse plugin, can easily integrate responsive behaviors.",
-                      url = "https://v4-alpha.getbootstrap.com/components/navbar/",
-                      wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
+@ComponentInformation(
+        name = "Bootstrap Navbar",
+        description =
+                "The navbar is a wrapper that positions branding, navigation, and other elements in a concise header. It’s easily "
+                        + "extensible and, thanks to our Collapse plugin, can easily integrate responsive behaviors.",
+        url = "https://v4-alpha.getbootstrap.com/components/navbar/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
 public class BSNavBar<J extends BSNavBar<J>>
         extends Div<BSNavBarChildren, BSNavBarAttributes, GlobalFeatures, BSNavBarEvents, J>
-        implements IBSNavBar<J>, INgComponent<J>
-{
+        implements IBSNavBar<J>, INgComponent<J> {
     private BSContainer<?> container = new BSContainer<>(BSContainerOptions.Container_Fluid);
     private String collapsedFieldName = "isMenuCollapsed";
     private boolean menuCollapsed = true;
@@ -48,36 +49,31 @@ public class BSNavBar<J extends BSNavBar<J>>
      * thanks to our Collapse plugin, can easily integrate responsive
      * behaviors.
      */
-    public BSNavBar()
-    {
+    public BSNavBar() {
         setTag("nav");
         addClass(BSNavBarOptions.$);
         addAttribute(BSNavBarAttributes.Role, "navigation");
         collapseDiv = new BSNavBarCollapse<>(collapsedFieldName);
     }
 
-    public BSNavBar(String collapsedFieldName)
-    {
+    public BSNavBar(String collapsedFieldName) {
         this();
         this.collapsedFieldName = collapsedFieldName;
         collapseDiv = new BSNavBarCollapse<>(collapsedFieldName);
     }
 
     @Override
-    public List<String> fields()
-    {
+    public List<String> fields() {
         return List.of("public " + collapsedFieldName + " = " + menuCollapsed + ";");
     }
 
     @Override
-    public @NotNull J add(@NotNull BSNavBarChildren newChild)
-    {
+    public @NotNull J add(@NotNull BSNavBarChildren newChild) {
         container.add(newChild);
         return (J) this;
     }
 
-    public @NotNull J addToCollapsable(@NotNull GlobalChildren newChild)
-    {
+    public @NotNull J addToCollapsable(@NotNull GlobalChildren newChild) {
         collapseDiv.add(newChild);
         return (J) this;
     }
@@ -85,63 +81,53 @@ public class BSNavBar<J extends BSNavBar<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setNavBarTheme(BSNavBarColourSchemes schemes)
-    {
+    public J setNavBarTheme(BSNavBarColourSchemes schemes) {
         addClass(schemes);
         return (J) this;
     }
 
-    public BSContainer<?> getContainer()
-    {
+    public BSContainer<?> getContainer() {
         return container;
     }
 
     @SuppressWarnings("unchecked")
-    public J setContainer(BSContainer<?> container)
-    {
+    public J setContainer(BSContainer<?> container) {
         this.container = container;
         return (J) this;
     }
 
-    public String getCollapsedFieldName()
-    {
+    public String getCollapsedFieldName() {
         return collapsedFieldName;
     }
 
     @SuppressWarnings("unchecked")
-    public J setCollapsedFieldName(String collapsedFieldName)
-    {
+    public J setCollapsedFieldName(String collapsedFieldName) {
         this.collapsedFieldName = collapsedFieldName;
         return (J) this;
     }
 
-    public boolean isMenuCollapsed()
-    {
+    public boolean isMenuCollapsed() {
         return menuCollapsed;
     }
 
     @SuppressWarnings("unchecked")
-    public J setMenuCollapsed(boolean menuCollapsed)
-    {
+    public J setMenuCollapsed(boolean menuCollapsed) {
         this.menuCollapsed = menuCollapsed;
         return (J) this;
     }
 
-    public BSNavBarCollapse<?> getCollapseDiv()
-    {
+    public BSNavBarCollapse<?> getCollapseDiv() {
         return collapseDiv;
     }
 
     @SuppressWarnings("unchecked")
-    public J setCollapseDiv(BSNavBarCollapse<?> collapseDiv)
-    {
+    public J setCollapseDiv(BSNavBarCollapse<?> collapseDiv) {
         this.collapseDiv = collapseDiv;
         return (J) this;
     }
 
     @Override
-    protected void init()
-    {
+    protected void init() {
         super.add(container);
         container.add(collapseDiv);
 
@@ -155,8 +141,7 @@ public class BSNavBar<J extends BSNavBar<J>>
      * @return
      */
     @Override
-    public BSNavBarBrand<?> addBrandImage(String brandImage)
-    {
+    public BSNavBarBrand<?> addBrandImage(String brandImage) {
         return addBrand(null, brandImage);
     }
 
@@ -168,15 +153,12 @@ public class BSNavBar<J extends BSNavBar<J>>
      * @return
      */
     @Override
-    public BSNavBarBrand<?> addBrand(String brandName, String brandImage)
-    {
+    public BSNavBarBrand<?> addBrand(String brandName, String brandImage) {
         BSNavBarBrand<?> brand = new BSNavBarBrand<>();
-        if (brandImage != null)
-        {
+        if (brandImage != null) {
             brand.addImage(brandImage);
         }
-        if (brandName != null)
-        {
+        if (brandName != null) {
             brand.addText(brandName);
             brand.setRenderTextBeforeChildren(false);
         }
@@ -191,8 +173,7 @@ public class BSNavBar<J extends BSNavBar<J>>
      * @return
      */
     @Override
-    public BSNavBarBrand<?> addBrand(String brand)
-    {
+    public BSNavBarBrand<?> addBrand(String brand) {
         return addBrand(brand, null);
     }
 
@@ -205,8 +186,7 @@ public class BSNavBar<J extends BSNavBar<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addPositioning(BSNavBarPositioning position)
-    {
+    public J addPositioning(BSNavBarPositioning position) {
         addClass(position);
         return (J) this;
     }
@@ -218,8 +198,7 @@ public class BSNavBar<J extends BSNavBar<J>>
      * @return
      */
     @Override
-    public BSNavBarHeaderSpan<?, ?> addHeaderText(String text)
-    {
+    public BSNavBarHeaderSpan<?, ?> addHeaderText(String text) {
         BSNavBarHeaderSpan<?, ?> span = new BSNavBarHeaderSpan<>();
         addToCollapsable(span);
         return span;
@@ -232,8 +211,7 @@ public class BSNavBar<J extends BSNavBar<J>>
      */
     @Override
     @NotNull
-    public BSForm<?> addForm()
-    {
+    public BSForm<?> addForm() {
         BSForm<?> form = new BSForm<>(GUIDGenerator.generateGuid(), null);
         form.setInline(true);
         addToCollapsable(form);
@@ -242,30 +220,26 @@ public class BSNavBar<J extends BSNavBar<J>>
 
     @Override
     @NotNull
-    public BSNavBarToggleButton<?> addToggle()
-    {
+    public BSNavBarToggleButton<?> addToggle() {
         BSNavBarToggleButton<?> toggler = new BSNavBarToggleButton<>();
         container.add(toggler);
         return toggler;
     }
 
     @Override
-    public J addNavs(BSNavBarNavs<?> navigation)
-    {
+    public J addNavs(BSNavBarNavs<?> navigation) {
         addToCollapsable(navigation);
         return (J) this;
     }
 
     @Override
     @NotNull
-    public BSNavBarToggleContainer<?> addToggleWithContainer()
-    {
+    public BSNavBarToggleContainer<?> addToggleWithContainer() {
         BSNavBarToggler<?, ?, ?, ?, ?> toggler = new BSNavBarToggler<>();
         BSNavBarToggleContainer<?> container = new BSNavBarToggleContainer<>(toggler, new BSNavs<>());
         BSCollapse.link(container.getToggler(), container.getContent(), true);
 
-        container.getContent()
-                 .removeClass("collapse");
+        container.getContent().removeClass("collapse");
 
         add(container.getToggler());
         add(container.getContent());
@@ -273,8 +247,7 @@ public class BSNavBar<J extends BSNavBar<J>>
     }
 
     @Override
-    public BSNavBarText addText(String text)
-    {
+    public BSNavBarText addText(String text) {
         BSNavBarText navText = new BSNavBarText();
         navText.setText(text);
         add(navText);
@@ -290,8 +263,7 @@ public class BSNavBar<J extends BSNavBar<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addBackground(BSBackgroundOptions backgroundOptions)
-    {
+    public J addBackground(BSBackgroundOptions backgroundOptions) {
         addClass(backgroundOptions);
         return (J) this;
     }
@@ -305,8 +277,7 @@ public class BSNavBar<J extends BSNavBar<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addForeground(BSColoursOptions coloursOptions)
-    {
+    public J addForeground(BSColoursOptions coloursOptions) {
         addClass(coloursOptions);
         return (J) this;
     }
@@ -314,8 +285,7 @@ public class BSNavBar<J extends BSNavBar<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addMargin(BSMarginOptions margin)
-    {
+    public J addMargin(BSMarginOptions margin) {
         addClass(margin);
         return (J) this;
     }
@@ -323,8 +293,7 @@ public class BSNavBar<J extends BSNavBar<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addPadding(BSPaddingOptions padding)
-    {
+    public J addPadding(BSPaddingOptions padding) {
         addClass(padding);
         return (J) this;
     }
@@ -332,22 +301,18 @@ public class BSNavBar<J extends BSNavBar<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addBorder(BSBorderOptions border)
-    {
+    public J addBorder(BSBorderOptions border) {
         addClass(border);
         return (J) this;
     }
 
-    public J setColourTheme(BSNavBarColourSchemes schemes)
-    {
+    public J setColourTheme(BSNavBarColourSchemes schemes) {
         addClass(schemes);
         return (J) this;
     }
 
-    public J setCollapseWhen(BSSizes size)
-    {
-        switch (size)
-        {
+    public J setCollapseWhen(BSSizes size) {
+        switch (size) {
             case ExtraLarge -> addClass("navbar-expand-xl");
             case Large -> addClass("navbar-expand-lg");
             case Medium -> addClass("navbar-expand-md");

@@ -40,19 +40,19 @@ import java.util.Set;
  * @version 1.0
  * @since 17 Jan 2017
  */
-@ComponentInformation(name = "Bootstrap Popovers",
-        description = "Add small overlay content, like those found in iOS, to any element for housing secondary information.",
+@ComponentInformation(
+        name = "Bootstrap Popovers",
+        description =
+                "Add small overlay content, like those found in iOS, to any element for housing secondary information.",
         url = "https://v4-alpha.getbootstrap.com/components/popovers/",
         wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
 @NgImportReference(value = "NgbPopover", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportModule("NgbPopover")
 public class BSPopOver<J extends BSPopOver<J>>
         extends Div<GlobalChildren, BSPopOverAttributes, BSPopOverFeatures, BSPopOverEvents, J>
-        implements IBSPopOver, INgComponent<J>
-{
+        implements IBSPopOver, INgComponent<J> {
     private BSPopOverTitle<?> popOverTitle;
     private BSPopOverContent<?> popOverContent;
-
 
     private boolean animation;
     private BSTriggers autoClose;
@@ -93,51 +93,41 @@ public class BSPopOver<J extends BSPopOver<J>>
      * <p>
      * <p>
      */
-    public BSPopOver()
-    {
-
-    }
+    public BSPopOver() {}
 
     @Override
-    public BSPopOverTitle<?> getPopOverTitle()
-    {
+    public BSPopOverTitle<?> getPopOverTitle() {
         return popOverTitle;
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public J setPopOverTitle(BSPopOverTitle<?> popOverTitle)
-    {
+    public J setPopOverTitle(BSPopOverTitle<?> popOverTitle) {
         this.popOverTitle = popOverTitle;
         return (J) this;
     }
 
     @Override
-    public BSPopOverContent<?> getPopOverContent()
-    {
+    public BSPopOverContent<?> getPopOverContent() {
         return popOverContent;
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public J setPopOverContent(BSPopOverContent<?> popOverContent)
-    {
+    public J setPopOverContent(BSPopOverContent<?> popOverContent) {
         this.popOverContent = popOverContent;
         return (J) this;
     }
 
     @Override
-    protected StringBuilder renderBeforeTag()
-    {
+    protected StringBuilder renderBeforeTag() {
         StringBuilder sb = new StringBuilder();
-        if (popOverTitle != null)
-        {
+        if (popOverTitle != null) {
             sb.append(getCurrentTabIndentString())
                     .append(popOverTitle.toString(0))
                     .append(getNewLine());
         }
-        if (popOverContent != null)
-        {
+        if (popOverContent != null) {
             sb.append(getCurrentTabIndentString())
                     .append(popOverContent.toString(0))
                     .append(getNewLine());
@@ -146,166 +136,133 @@ public class BSPopOver<J extends BSPopOver<J>>
     }
 
     @Override
-    protected void init()
-    {
-        if (popOverTitle != null)
-        {
+    protected void init() {
+        if (popOverTitle != null) {
             addAttribute("[popoverTitle]", popOverTitle.getID());
         }
-        if (popOverContent != null)
-        {
+        if (popOverContent != null) {
             addAttribute("[ngbPopover]", popOverContent.getID());
         }
 
         addAttribute("[animation]", animation + "");
-        if (autoClose != null)
-        {
+        if (autoClose != null) {
             addOption("autoClose", autoClose.toString());
         }
-        if (closeDelay != null)
-        {
+        if (closeDelay != null) {
             addOption("closeDelay", closeDelay);
         }
-        if (containInBody != null)
-        {
-            if (containInBody)
-            {
+        if (containInBody != null) {
+            if (containInBody) {
                 addOption("container", "body");
             }
         }
-        if (disablePopover)
-        {
+        if (disablePopover) {
             addOption("disablePopover", disablePopover);
         }
-        if (openDelay != null)
-        {
+        if (openDelay != null) {
             addOption("openDelay", openDelay);
         }
-        if (placement != null)
-        {
+        if (placement != null) {
             addOption("placement", placement.toString());
         }
-        if (popoverClass != null)
-        {
+        if (popoverClass != null) {
             addOption("popoverClass", popoverClass);
         }
-        if (triggers != null && !triggers.isEmpty())
-        {
+        if (triggers != null && !triggers.isEmpty()) {
             StringBuilder sb = new StringBuilder();
-            for (BSTriggers trigger : triggers)
-            {
-                sb.append(trigger.toString())
-                        .append(" ");
+            for (BSTriggers trigger : triggers) {
+                sb.append(trigger.toString()).append(" ");
             }
         }
         super.init();
     }
 
-
-    public boolean isAnimation()
-    {
+    public boolean isAnimation() {
         return animation;
     }
 
     @SuppressWarnings("unchecked")
-    public J setAnimation(boolean animation)
-    {
+    public J setAnimation(boolean animation) {
         this.animation = animation;
         return (J) this;
     }
 
-    public BSTriggers getAutoClose()
-    {
+    public BSTriggers getAutoClose() {
         return autoClose;
     }
 
     @SuppressWarnings("unchecked")
-    public J setAutoClose(BSTriggers autoClose)
-    {
+    public J setAutoClose(BSTriggers autoClose) {
         this.autoClose = autoClose;
         return (J) this;
     }
 
-    public Integer getCloseDelay()
-    {
+    public Integer getCloseDelay() {
         return closeDelay;
     }
 
     @SuppressWarnings("unchecked")
-    public J setCloseDelay(Integer closeDelay)
-    {
+    public J setCloseDelay(Integer closeDelay) {
         this.closeDelay = closeDelay;
         return (J) this;
     }
 
-    public boolean isContainInBody()
-    {
+    public boolean isContainInBody() {
         return containInBody;
     }
 
     @SuppressWarnings("unchecked")
-    public J setContainInBody(boolean containInBody)
-    {
+    public J setContainInBody(boolean containInBody) {
         this.containInBody = containInBody;
         return (J) this;
     }
 
-    public boolean isDisablePopover()
-    {
+    public boolean isDisablePopover() {
         return disablePopover;
     }
 
     @SuppressWarnings("unchecked")
-    public J setDisablePopover(boolean disablePopover)
-    {
+    public J setDisablePopover(boolean disablePopover) {
         this.disablePopover = disablePopover;
         return (J) this;
     }
 
-    public Integer getOpenDelay()
-    {
+    public Integer getOpenDelay() {
         return openDelay;
     }
 
     @SuppressWarnings("unchecked")
-    public J setOpenDelay(Integer openDelay)
-    {
+    public J setOpenDelay(Integer openDelay) {
         this.openDelay = openDelay;
         return (J) this;
     }
 
-    public BSPlacements getPlacement()
-    {
+    public BSPlacements getPlacement() {
         return placement;
     }
 
     @SuppressWarnings("unchecked")
-    public J setPlacement(BSPlacements placement)
-    {
+    public J setPlacement(BSPlacements placement) {
         this.placement = placement;
         return (J) this;
     }
 
-    public String getPopoverClass()
-    {
+    public String getPopoverClass() {
         return popoverClass;
     }
 
     @SuppressWarnings("unchecked")
-    public J setPopoverClass(String popoverClass)
-    {
+    public J setPopoverClass(String popoverClass) {
         this.popoverClass = popoverClass;
         return (J) this;
     }
 
-    public List<BSTriggers> getTriggers()
-    {
+    public List<BSTriggers> getTriggers() {
         return triggers;
     }
 
     @SuppressWarnings("unchecked")
-    public J setTriggers(List<BSTriggers> triggers)
-    {
+    public J setTriggers(List<BSTriggers> triggers) {
         this.triggers = triggers;
         return (J) this;
     }
@@ -315,8 +272,7 @@ public class BSPopOver<J extends BSPopOver<J>>
      *
      * @return
      */
-    public IBSPopOver asMe()
-    {
+    public IBSPopOver asMe() {
         return this;
     }
 }

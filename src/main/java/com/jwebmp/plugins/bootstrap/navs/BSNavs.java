@@ -30,37 +30,33 @@ import static com.jwebmp.plugins.bootstrap.navs.BSNavsOptions.*;
  * @version 1.0
  * @since 17 Jan 2017
  */
-@ComponentInformation(name = "Bootstrap Navs",
-        description = "Navigation available in Bootstrap share general markup and styles, from the base .nav class to the active and " +
-                "disabled states. Swap modifier classes to switch between each style.",
+@ComponentInformation(
+        name = "Bootstrap Navs",
+        description =
+                "Navigation available in Bootstrap share general markup and styles, from the base .nav class to the active and "
+                        + "disabled states. Swap modifier classes to switch between each style.",
         url = "https://v4-alpha.getbootstrap.com/components/navs/",
         wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
-
 @NgImportReference(value = "NgbNav", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportModule("NgbNav")
-public class BSNavs<J extends BSNavs<J>>
-        extends Div<BSNavsChildren, BSNavsAttributes, GlobalFeatures, GlobalEvents, J>
-        implements BSNavBarChildren, IBSNavs<J>, INgComponent<J>
-{
+public class BSNavs<J extends BSNavs<J>> extends Div<BSNavsChildren, BSNavsAttributes, GlobalFeatures, GlobalEvents, J>
+        implements BSNavBarChildren, IBSNavs<J>, INgComponent<J> {
     private boolean pills;
     private boolean vertical;
     private boolean animation;
     private boolean destroyOnHide;
     private String activeId;
 
-    public boolean isPills()
-    {
+    public boolean isPills() {
         return pills;
     }
 
-    public J setPills(boolean pills)
-    {
+    public J setPills(boolean pills) {
         this.pills = pills;
         return (J) this;
     }
 
-    public boolean isVertical()
-    {
+    public boolean isVertical() {
         return vertical;
     }
 
@@ -74,8 +70,7 @@ public class BSNavs<J extends BSNavs<J>>
      *
      * @return
      */
-    public String getActiveId()
-    {
+    public String getActiveId() {
         return activeId;
     }
 
@@ -87,12 +82,10 @@ public class BSNavs<J extends BSNavs<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setHorizontalAlignment(BSAlignmentHorizontalOptions options)
-    {
+    public J setHorizontalAlignment(BSAlignmentHorizontalOptions options) {
         addClass(options);
         return (J) this;
     }
-
 
     /**
      * The id of the nav that should be active
@@ -105,8 +98,7 @@ public class BSNavs<J extends BSNavs<J>>
      * @param activeId
      * @return
      */
-    public J setActiveId(String activeId)
-    {
+    public J setActiveId(String activeId) {
         this.activeId = activeId;
         return (J) this;
     }
@@ -120,8 +112,7 @@ public class BSNavs<J extends BSNavs<J>>
      *
      * @return
      */
-    public boolean isAnimation()
-    {
+    public boolean isAnimation() {
         return animation;
     }
 
@@ -135,19 +126,16 @@ public class BSNavs<J extends BSNavs<J>>
      * @param animation
      * @return
      */
-    public J setAnimation(boolean animation)
-    {
+    public J setAnimation(boolean animation) {
         this.animation = animation;
         return (J) this;
     }
 
-    public boolean isDestroyOnHide()
-    {
+    public boolean isDestroyOnHide() {
         return destroyOnHide;
     }
 
-    public J setDestroyOnHide(boolean destroyOnHide)
-    {
+    public J setDestroyOnHide(boolean destroyOnHide) {
         this.destroyOnHide = destroyOnHide;
         return (J) this;
     }
@@ -156,67 +144,51 @@ public class BSNavs<J extends BSNavs<J>>
      * Navs Navigation available in Bootstrap share general markup and styles, from the base .nav class to the active and disabled states.
      * Swap modifier classes to switch between each style.
      */
-    public BSNavs()
-    {
+    public BSNavs() {
         setTag("ul");
         addAttribute("ngbNav", "");
     }
 
     @Override
-    protected StringBuilder renderBeforeTag()
-    {
-        if (vertical)
-        {
+    protected StringBuilder renderBeforeTag() {
+        if (vertical) {
             return new StringBuilder("<div class=\"d-flex\">");
         }
         return super.renderBeforeTag();
     }
 
     @Override
-    protected StringBuilder renderAfterTag()
-    {
-        if (vertical)
-        {
+    protected StringBuilder renderAfterTag() {
+        if (vertical) {
             return new StringBuilder("</div>");
         }
         return super.renderAfterTag();
     }
 
     @Override
-    protected void init()
-    {
+    protected void init() {
         addAttribute("#" + getID(), "ngbNav");
         addClass(isPills() ? Nav_Pills : Nav_Tabs);
 
-        if (vertical)
-        {
+        if (vertical) {
             addAttribute("[orientation]", "'vertical'");
-        }
-        else
-        {
+        } else {
             addAttribute("[orientation]", "'horizontal'");
         }
 
-        if (animation)
-        {
+        if (animation) {
             addAttribute("[animation]", "true");
-        }
-        else
-        {
+        } else {
             addAttribute("[animation]", "false");
         }
 
-        if (destroyOnHide)
-        {
+        if (destroyOnHide) {
             addAttribute("[destroyOnHide]", "true");
-        }
-        else
-        {
+        } else {
             addAttribute("[destroyOnHide]", "false");
         }
 
-        if (!Strings.isNullOrEmpty(activeId))
-        {
+        if (!Strings.isNullOrEmpty(activeId)) {
             addAttribute("[(activeId)]", getActiveId());
         }
 
@@ -228,8 +200,7 @@ public class BSNavs<J extends BSNavs<J>>
      *
      * @return
      */
-    public IBSNavs<J> asMe()
-    {
+    public IBSNavs<J> asMe() {
         return this;
     }
 
@@ -244,8 +215,7 @@ public class BSNavs<J extends BSNavs<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setVertical(boolean vertical)
-    {
+    public J setVertical(boolean vertical) {
         this.vertical = vertical;
         return (J) this;
     }
@@ -261,14 +231,10 @@ public class BSNavs<J extends BSNavs<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setFill(boolean fill)
-    {
-        if (fill)
-        {
+    public J setFill(boolean fill) {
+        if (fill) {
             addClass(BSNavsOptions.Nav_Fill);
-        }
-        else
-        {
+        } else {
             removeClass(BSNavsOptions.Nav_Fill);
         }
         return (J) this;
@@ -283,14 +249,10 @@ public class BSNavs<J extends BSNavs<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setEqualWidth(boolean equalWidth)
-    {
-        if (equalWidth)
-        {
+    public J setEqualWidth(boolean equalWidth) {
+        if (equalWidth) {
             addClass(Nav_Justified);
-        }
-        else
-        {
+        } else {
             removeClass(Nav_Justified);
         }
         return (J) this;
@@ -302,8 +264,7 @@ public class BSNavs<J extends BSNavs<J>>
      * @param navItem
      * @return
      */
-    public J addTab(BSNavItem<?> navItem)
-    {
+    public J addTab(BSNavItem<?> navItem) {
         add(navItem);
         return (J) this;
     }
@@ -314,8 +275,7 @@ public class BSNavs<J extends BSNavs<J>>
      * @return
      */
     @NotNull
-    public J addDropDown(BSDropDown<?> dropDown)
-    {
+    public J addDropDown(BSDropDown<?> dropDown) {
         add(dropDown);
         return (J) this;
     }

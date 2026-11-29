@@ -16,68 +16,60 @@ import java.util.Objects;
  * @since 2013/01/16
  */
 public class BSCarouselSlideToNumberFeature<J extends BSCarouselSlideToNumberFeature<J>>
-		extends Feature<GlobalFeatures, BSCarouselOptions, J>
-{
+        extends Feature<GlobalFeatures, BSCarouselOptions, J> {
 
+    /**
+     * The method name to call
+     */
+    private String methodName = "0";
 
-	/**
-	 * The method name to call
-	 */
-	private String methodName = "0";
+    /**
+     * Cycles the carousel to a particular frame (0 based, similar to an array).
+     * <p>
+     *
+     * @param forComponent
+     */
+    public BSCarouselSlideToNumberFeature(BSCarousel<?> forComponent) {
+        super("BSCarouselPauseFeature");
+        setComponent(forComponent);
+    }
 
-	/**
-	 * Cycles the carousel to a particular frame (0 based, similar to an array).
-	 * <p>
-	 *
-	 * @param forComponent
-	 */
-	public BSCarouselSlideToNumberFeature(BSCarousel<?> forComponent)
-	{
-		super("BSCarouselPauseFeature");
-		setComponent(forComponent);
-	}
+    /**
+     * Sets the slide number
+     *
+     * @return
+     */
+    public String getSlideNumber() {
+        return methodName;
+    }
 
-	/**
-	 * Sets the slide number
-	 *
-	 * @return
-	 */
-	public String getSlideNumber()
-	{
-		return methodName;
-	}
+    /**
+     * Sets the slide number
+     *
+     * @param methodName
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setSlideNumber(String methodName) {
+        this.methodName = methodName;
+        return (J) this;
+    }
 
-	/**
-	 * Sets the slide number
-	 *
-	 * @param methodName
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setSlideNumber(String methodName)
-	{
-		this.methodName = methodName;
-		return (J) this;
-	}
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), methodName);
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return Objects.hash(super.hashCode(), methodName);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
-
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		String requiredString = getComponent().asBase().getJQueryID() + "carousel(";
-		requiredString += methodName;
-		requiredString += ");" + getNewLine();
-		addQuery(requiredString);
-	}
+    @Override
+    public void assignFunctionsToComponent() {
+        String requiredString = getComponent().asBase().getJQueryID() + "carousel(";
+        requiredString += methodName;
+        requiredString += ");" + getNewLine();
+        addQuery(requiredString);
+    }
 }

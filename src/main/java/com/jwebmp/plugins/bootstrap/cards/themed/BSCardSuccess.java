@@ -14,21 +14,16 @@ import com.jwebmp.plugins.bootstrap.options.BSColoursOptions;
  * @version 1.0
  * @since 01 Jan 2017
  */
-public class BSCardSuccess
-		extends BSCard<BSCardSuccess>
-{
+public class BSCardSuccess extends BSCard<BSCardSuccess> {
 
-
-	/**
-	 * Background variants
-	 * <p>
-	 * Cards include their own variant classes for quickly changing the background-color and border-color of a card. Darker colors require
-	 * the use of .card-inverse.
-	 */
-	public BSCardSuccess()
-	{
-		addClass(BSBackgroundOptions.Bg_Success);
-		addClass(BSColoursOptions.Text_White);
-	}
-
+    /**
+     * Background variants
+     * <p>
+     * Cards include their own variant classes for quickly changing the background-color and border-color of a card. Darker colors require
+     * the use of .card-inverse.
+     */
+    public BSCardSuccess() {
+        addClass(BSBackgroundOptions.Bg_Success);
+        addClass(BSColoursOptions.Text_White);
+    }
 }

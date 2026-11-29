@@ -12,16 +12,12 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
  * 		<p>
  * @since Mar 4, 2015
  */
-public class BSCarouselOptions
-		extends JavaScriptPart<BSCarouselOptions>
-{
+public class BSCarouselOptions extends JavaScriptPart<BSCarouselOptions> {
 
-
-	/**
-	 * A list of carousel options
-	 */
-	public BSCarouselOptions()
-	{
-		//Nothing needed
-	}
+    /**
+     * A list of carousel options
+     */
+    public BSCarouselOptions() {
+        // Nothing needed
+    }
 }

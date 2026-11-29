@@ -11,46 +11,37 @@ import java.util.Set;
 
 @NgImportReference(value = "NgbAccordionBody", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportModule("NgbAccordionBody")
-public class BSAccordionPanelBody<J extends BSAccordionPanelBody<J>> extends DivSimple<J> implements INgComponent<J>
-{
+public class BSAccordionPanelBody<J extends BSAccordionPanelBody<J>> extends DivSimple<J> implements INgComponent<J> {
     private DivSimple<?> ngTemplate = new DivSimple<>();
 
-    public BSAccordionPanelBody()
-    {
+    public BSAccordionPanelBody() {
         addAttribute("ngbAccordionBody", "");
         ngTemplate.setTag("ng-template");
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
+    protected void init() {
+        if (!isInitialized()) {
             super.add(ngTemplate);
         }
         super.init();
     }
 
     @Override
-    public @NotNull J add(@NotNull String textToAdd)
-    {
+    public @NotNull J add(@NotNull String textToAdd) {
         ngTemplate.add(textToAdd);
         return (J) this;
     }
 
     @Override
-    public @NotNull J add(@NotNull GlobalChildren newChild)
-    {
+    public @NotNull J add(@NotNull GlobalChildren newChild) {
         ngTemplate.add(newChild);
         return (J) this;
     }
 
     @Override
-    public @NotNull J add(@NotNull Integer position, @NotNull GlobalChildren newChild)
-    {
+    public @NotNull J add(@NotNull Integer position, @NotNull GlobalChildren newChild) {
         ngTemplate.add(position, newChild);
         return (J) this;
     }
-
-
 }

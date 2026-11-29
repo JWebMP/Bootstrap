@@ -7,8 +7,4 @@ import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
  * @version 1.0
  * @since 07 Aug 2015
  */
-public interface BSModalFeatures
-		extends GlobalFeatures
-{
-
-}
+public interface BSModalFeatures extends GlobalFeatures {}

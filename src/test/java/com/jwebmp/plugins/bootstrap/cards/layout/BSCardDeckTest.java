@@ -19,15 +19,12 @@ package com.jwebmp.plugins.bootstrap.cards.layout;
 
 import org.junit.jupiter.api.Test;
 
-class BSCardDeckTest
+class BSCardDeckTest {
 
-{
-
-	@Test
-	void asMe()
-	{
-		BSCardDeck<?> deck = new BSCardDeck<>();
-		deck.addCard();
-		System.out.println(deck.toString(0));
-	}
+    @Test
+    void asMe() {
+        BSCardDeck<?> deck = new BSCardDeck<>();
+        deck.addCard();
+        System.out.println(deck.toString(0));
+    }
 }

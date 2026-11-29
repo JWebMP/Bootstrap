@@ -12,16 +12,13 @@ import static com.jwebmp.plugins.bootstrap.toasts.BSToastClasses.*;
  *
  * @param <J>
  */
-public class BSToast<J extends BSToast<J>>
-        extends DivSimple<J>
-{
+public class BSToast<J extends BSToast<J>> extends DivSimple<J> {
     private BSToastHeader<?> toastHeader;
     private BSToastBody<?> toastBody;
 
     private final BSToastFeature<?> feature;
 
-    public BSToast()
-    {
+    public BSToast() {
         addClass(Toast);
         addAttribute("role", "alert");
         addAttribute(GlobalAttributes.Aria_Atomic, "true");
@@ -35,22 +32,17 @@ public class BSToast<J extends BSToast<J>>
      *
      * @return
      */
-    public BSToastFeature<?> getFeature()
-    {
+    public BSToastFeature<?> getFeature() {
         return feature;
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
-            if (toastHeader != null)
-            {
+    protected void init() {
+        if (!isInitialized()) {
+            if (toastHeader != null) {
                 add(toastHeader);
             }
-            if (toastBody != null)
-            {
+            if (toastBody != null) {
                 add(toastBody);
             }
         }
@@ -62,10 +54,8 @@ public class BSToast<J extends BSToast<J>>
      *
      * @return Value for property 'toastHeader'.
      */
-    public BSToastHeader<?> getToastHeader()
-    {
-        if (toastHeader == null)
-        {
+    public BSToastHeader<?> getToastHeader() {
+        if (toastHeader == null) {
             setToastHeader(new BSToastHeader<>());
         }
         return toastHeader;
@@ -77,8 +67,7 @@ public class BSToast<J extends BSToast<J>>
      * @param toastHeader Value to set for property 'toastHeader'.
      */
     @SuppressWarnings("unchecked")
-    public J setToastHeader(BSToastHeader<?> toastHeader)
-    {
+    public J setToastHeader(BSToastHeader<?> toastHeader) {
         this.toastHeader = toastHeader;
         return (J) this;
     }
@@ -88,10 +77,8 @@ public class BSToast<J extends BSToast<J>>
      *
      * @return Value for property 'toastBody'.
      */
-    public BSToastBody<?> getToastBody()
-    {
-        if (toastBody == null)
-        {
+    public BSToastBody<?> getToastBody() {
+        if (toastBody == null) {
             setToastBody(new BSToastBody<>());
         }
         return toastBody;
@@ -103,8 +90,7 @@ public class BSToast<J extends BSToast<J>>
      * @param toastBody Value to set for property 'toastBody'.
      */
     @SuppressWarnings("unchecked")
-    public J setToastBody(BSToastBody<?> toastBody)
-    {
+    public J setToastBody(BSToastBody<?> toastBody) {
         this.toastBody = toastBody;
         return (J) this;
     }
@@ -118,18 +104,14 @@ public class BSToast<J extends BSToast<J>>
      * @return
      */
     @SuppressWarnings("unchecked")
-    public J setAutoHide(boolean autoHide)
-    {
+    public J setAutoHide(boolean autoHide) {
         addAttribute("data-autohide", Boolean.toString(autoHide));
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setShowDelay(Integer autoHide)
-    {
+    public J setShowDelay(Integer autoHide) {
         addAttribute("data-delay", Integer.toString(autoHide));
         return (J) this;
     }
-
-
 }

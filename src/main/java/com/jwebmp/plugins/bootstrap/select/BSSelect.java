@@ -13,26 +13,20 @@ import static com.jwebmp.plugins.bootstrap.select.BSSelectSizes.*;
  *
  * @param <J>
  */
-public class BSSelect<J extends BSSelect<J>>
-        extends Select<J>
-{
+public class BSSelect<J extends BSSelect<J>> extends Select<J> {
     private BSSelectSizes size;
 
-    public BSSelect()
-    {
+    public BSSelect() {
         this(Normal);
     }
 
-    public BSSelect(BSSelectSizes size)
-    {
+    public BSSelect(BSSelectSizes size) {
         this.size = size;
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             addClass(size);
         }
         super.preConfigure();
@@ -43,8 +37,7 @@ public class BSSelect<J extends BSSelect<J>>
      *
      * @return Value for property 'size'.
      */
-    public BSSelectSizes getSize()
-    {
+    public BSSelectSizes getSize() {
         return size;
     }
 
@@ -54,8 +47,7 @@ public class BSSelect<J extends BSSelect<J>>
      * @param size Value to set for property 'size'.
      */
     @SuppressWarnings("unchecked")
-    public J setSize(BSSelectSizes size)
-    {
+    public J setSize(BSSelectSizes size) {
         this.size = size;
         return (J) this;
     }

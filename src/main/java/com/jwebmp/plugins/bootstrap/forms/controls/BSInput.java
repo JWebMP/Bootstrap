@@ -13,16 +13,12 @@ import com.jwebmp.plugins.bootstrap.forms.groups.enumerations.BSFormGroupOptions
  * @author GedMarc
  * @since 17 Jan 2017
  */
-public class BSInput<J extends BSInput<J>>
-        extends Input<NoAttributes, J>
-        implements BSFormGroupChildren
-{
+public class BSInput<J extends BSInput<J>> extends Input<NoAttributes, J> implements BSFormGroupChildren {
     /**
      * Allows construction of a bootstrap input component
      */
-    public BSInput()
-    {
-        //input
+    public BSInput() {
+        // input
     }
 
     /**
@@ -30,17 +26,13 @@ public class BSInput<J extends BSInput<J>>
      *
      * @param inputType
      */
-    public BSInput(InputTypes inputType)
-    {
+    public BSInput(InputTypes inputType) {
         super(inputType);
-
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
             addAttribute(GlobalAttributes.Name, getID());
             addClass(BSFormGroupOptions.Form_Control.toString());
         }

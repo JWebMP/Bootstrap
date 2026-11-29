@@ -7,14 +7,11 @@ import com.jwebmp.plugins.bootstrap.options.BSTableOptions;
  *
  * @param <J>
  */
-public abstract class BSTableRowLight<J extends BSTableRowLight<J>>
-		extends BSTableRow<J>
-{
-	/**
-	 * Creates a table row class with the given context
-	 */
-	public BSTableRowLight()
-	{
-		super(BSTableOptions.Table_Light);
-	}
+public abstract class BSTableRowLight<J extends BSTableRowLight<J>> extends BSTableRow<J> {
+    /**
+     * Creates a table row class with the given context
+     */
+    public BSTableRowLight() {
+        super(BSTableOptions.Table_Light);
+    }
 }

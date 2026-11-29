@@ -13,16 +13,12 @@ import com.jwebmp.plugins.bootstrap.pagination.options.BSPaginationOptions;
  * @since 21 Jan 2017
  */
 public class BSPaginationList<J extends BSPaginationList<J>>
-		extends List<BSPaginationListItem, NoAttributes, GlobalEvents, J>
-		implements BSPaginationChildren
-{
+        extends List<BSPaginationListItem, NoAttributes, GlobalEvents, J> implements BSPaginationChildren {
 
-
-	/**
-	 * The default paging list
-	 */
-	public BSPaginationList()
-	{
-		addClass(BSPaginationOptions.Pagination);
-	}
+    /**
+     * The default paging list
+     */
+    public BSPaginationList() {
+        addClass(BSPaginationOptions.Pagination);
+    }
 }

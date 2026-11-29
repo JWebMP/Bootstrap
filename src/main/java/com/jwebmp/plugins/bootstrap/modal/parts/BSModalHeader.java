@@ -11,78 +11,67 @@ import com.jwebmp.plugins.bootstrap.modal.BSModalOptions;
  *
  * @param <J>
  */
-public class BSModalHeader<J extends BSModalHeader<J>>
-		extends DivSimple<J>
-		implements IBSModalHeader<J>, BSModalChildren
-{
-	/**
-	 * Constructs a new BS Modal Header
-	 */
-	public BSModalHeader()
-	{
-		addClass(BSModalOptions.Modal_Header);
-	}
-	
-	/**
-	 * A more compact view
-	 *
-	 * @return
-	 */
-	public IBSModalHeader<J> asMe()
-	{
-		return this;
-	}
-	
-	
-	/**
-	 * Adds a new title to the header
-	 *
-	 * @return
-	 */
-	@Override
-	public BSModalTitle<?> addTitle()
-	{
-		BSModalTitle<?> modalTitle = new BSModalTitle<>();
-		add(modalTitle);
-		return modalTitle;
-	}
-	
-	/**
-	 * Adds a new title to the header
-	 *
-	 * @param title
-	 * @return
-	 */
-	@Override
-	public BSModalTitle<?> addTitle(String title)
-	{
-		BSModalTitle<?> modalTitle = new BSModalTitle<>();
-		H3<?> h3 = new H3<>(title);
-		modalTitle.add(h3);
-		add(modalTitle);
-		return modalTitle;
-	}
-	
-	public Button<?, ?, ?, GlobalEvents<?>, ?> addDismissIcon()
-	{
-		var button = createDismissIcon();
-		add(button);
-		return button;
-	}
-	
-	/**
-	 * Adds the dismiss button to the modal
-	 *
-	 * @return
-	 */
-	public Button<?, ?, ?, GlobalEvents<?>, ?> createDismissIcon()
-	{
-		Button<?, ?, ?,GlobalEvents<?>, ?> button = new Button<>();
-		button.addClass("btn-close");
-		button.addAttribute("aria-label", "Close");
-		button.addAttribute("(click)", "modal.dismiss('Cross Click')");
-		return button;
-	}
-	
-}
+public class BSModalHeader<J extends BSModalHeader<J>> extends DivSimple<J>
+        implements IBSModalHeader<J>, BSModalChildren {
+    /**
+     * Constructs a new BS Modal Header
+     */
+    public BSModalHeader() {
+        addClass(BSModalOptions.Modal_Header);
+    }
 
+    /**
+     * A more compact view
+     *
+     * @return
+     */
+    public IBSModalHeader<J> asMe() {
+        return this;
+    }
+
+    /**
+     * Adds a new title to the header
+     *
+     * @return
+     */
+    @Override
+    public BSModalTitle<?> addTitle() {
+        BSModalTitle<?> modalTitle = new BSModalTitle<>();
+        add(modalTitle);
+        return modalTitle;
+    }
+
+    /**
+     * Adds a new title to the header
+     *
+     * @param title
+     * @return
+     */
+    @Override
+    public BSModalTitle<?> addTitle(String title) {
+        BSModalTitle<?> modalTitle = new BSModalTitle<>();
+        H3<?> h3 = new H3<>(title);
+        modalTitle.add(h3);
+        add(modalTitle);
+        return modalTitle;
+    }
+
+    public Button<?, ?, ?, GlobalEvents<?>, ?> addDismissIcon() {
+        var button = createDismissIcon();
+        add(button);
+        return button;
+    }
+
+    /**
+     * Adds the dismiss button to the modal
+     *
+     * @return
+     */
+    public Button<?, ?, ?, GlobalEvents<?>, ?> createDismissIcon() {
+        Button<?, ?, ?, GlobalEvents<?>, ?> button = new Button<>();
+        button.addClass("btn-close");
+        button.addAttribute("aria-label", "Close");
+        button.addAttribute("(click)", "modal.dismiss('Cross Click')");
+        return button;
+    }
+}

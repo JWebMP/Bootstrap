@@ -27,47 +27,42 @@ import java.util.Set;
  * @version 1.0
  * @since 01 Jan 2017
  */
-@ComponentInformation(name = "Bootstrap Carousel",
+@ComponentInformation(
+        name = "Bootstrap Carousel",
         description = " slideshow component for cycling through elements—images or slides of text—like a carousel.",
         url = "https://v4-alpha.getbootstrap.com/components/carousel/",
         wikiUrl = "https://github.com/GedMarc/JWebMP-Bootstrap4Plugin/wiki")
-
 @NgImportReference(value = "ViewChild", reference = "@angular/core")
-@NgImportReference(value = "NgbCarousel, NgbSlideEvent, NgbSlideEventSource,NgbSlide",
+@NgImportReference(
+        value = "NgbCarousel, NgbSlideEvent, NgbSlideEventSource,NgbSlide",
         reference = "@ng-bootstrap/ng-bootstrap")
-
 @NgImportModule("NgbCarousel")
 @NgImportModule("NgbSlide")
 public abstract class BSCarousel<J extends BSCarousel<J>>
         extends Div<BSCarouselChildren, BSCarouselAttributes, BSCarouselFeatures, BSCarouselEvents, J>
-        implements com.jwebmp.plugins.bootstrap.options.interfaces.IBSCarousel<J>, INgComponent<J>
-{
+        implements com.jwebmp.plugins.bootstrap.options.interfaces.IBSCarousel<J>, INgComponent<J> {
     private Boolean showNavigationArrows;
     private Boolean showNavigationIndicators;
     private Integer interval;
     private Boolean pauseOnHover;
     private Boolean pauseOnFocus;
-    
+
     @Override
-    public List<String> fields()
-    {
-        return List.of("@ViewChild('carousel', {static : true}) carousel!: NgbCarousel;",
-                "paused = false;");
+    public List<String> fields() {
+        return List.of("@ViewChild('carousel', {static : true}) carousel!: NgbCarousel;", "paused = false;");
     }
 
     @Override
-    public List<String> methods()
-    {
-        return List.of("togglePaused() {\n" +
-                        "    if (this.paused) {\n" +
-                        "      this.carousel.cycle();\n" +
-                        "    } else {\n" +
-                        "      this.carousel.pause();\n" +
-                        "    }\n" +
-                        "    this.paused = !this.paused;\n" +
-                        "  }",
-                "" +
-                        "");
+    public List<String> methods() {
+        return List.of(
+                "togglePaused() {\n" + "    if (this.paused) {\n"
+                        + "      this.carousel.cycle();\n"
+                        + "    } else {\n"
+                        + "      this.carousel.pause();\n"
+                        + "    }\n"
+                        + "    this.paused = !this.paused;\n"
+                        + "  }",
+                "" + "");
     }
 
     /**
@@ -84,121 +79,98 @@ public abstract class BSCarousel<J extends BSCarousel<J>>
      * (such as when the browser tab is inactive, the browser window
      * is minimized, etc.). Nested carousels are not supported.
      */
-    public BSCarousel()
-    {
+    public BSCarousel() {
         setTag("ngb-carousel");
         addAttribute("#carousel", "");
     }
 
-    public J addSlide(BSCarouselSlide<?> slide)
-    {
+    public J addSlide(BSCarouselSlide<?> slide) {
         getCarouselSlides().add(slide);
         return (J) this;
     }
 
-    public Boolean getShowNavigationArrows()
-    {
+    public Boolean getShowNavigationArrows() {
         return showNavigationArrows;
     }
 
     @SuppressWarnings("unchecked")
-    public J setShowNavigationArrows(Boolean showNavigationArrows)
-    {
+    public J setShowNavigationArrows(Boolean showNavigationArrows) {
         this.showNavigationArrows = showNavigationArrows;
         return (J) this;
     }
 
-    public Boolean getShowNavigationIndicators()
-    {
+    public Boolean getShowNavigationIndicators() {
         return showNavigationIndicators;
     }
 
     @SuppressWarnings("unchecked")
-    public J setShowNavigationIndicators(Boolean showNavigationIndicators)
-    {
+    public J setShowNavigationIndicators(Boolean showNavigationIndicators) {
         this.showNavigationIndicators = showNavigationIndicators;
         return (J) this;
     }
 
-    public Integer getInterval()
-    {
+    public Integer getInterval() {
         return interval;
     }
 
     @SuppressWarnings("unchecked")
-    public J setInterval(Integer interval)
-    {
+    public J setInterval(Integer interval) {
         this.interval = interval;
         return (J) this;
     }
 
-    public Boolean getPauseOnHover()
-    {
+    public Boolean getPauseOnHover() {
         return pauseOnHover;
     }
 
     @SuppressWarnings("unchecked")
-    public J setPauseOnHover(Boolean pauseOnHover)
-    {
+    public J setPauseOnHover(Boolean pauseOnHover) {
         this.pauseOnHover = pauseOnHover;
         return (J) this;
     }
 
-    public Boolean getPauseOnFocus()
-    {
+    public Boolean getPauseOnFocus() {
         return pauseOnFocus;
     }
 
     @SuppressWarnings("unchecked")
-    public J setPauseOnFocus(Boolean pauseOnFocus)
-    {
+    public J setPauseOnFocus(Boolean pauseOnFocus) {
         this.pauseOnFocus = pauseOnFocus;
         return (J) this;
     }
 
-    public List<BSCarouselSlide<?>> getCarouselSlides()
-    {
-        if (carouselSlides == null)
-        {
+    public List<BSCarouselSlide<?>> getCarouselSlides() {
+        if (carouselSlides == null) {
             carouselSlides = new ArrayList<>();
         }
         return carouselSlides;
     }
 
     @SuppressWarnings("unchecked")
-    public J setCarouselSlides(List<BSCarouselSlide<?>> carouselSlides)
-    {
+    public J setCarouselSlides(List<BSCarouselSlide<?>> carouselSlides) {
         this.carouselSlides = carouselSlides;
         return (J) this;
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
-            if (getInterval() != null)
-            {
+    protected void init() {
+        if (!isInitialized()) {
+            if (getInterval() != null) {
                 addAttribute("[interval]", getInterval() + "");
             }
-            if (getPauseOnHover() != null)
-            {
+            if (getPauseOnHover() != null) {
                 addAttribute("[pauseOnHover]", getPauseOnHover() + "");
             }
-            if (getPauseOnHover() != null)
-            {
+            if (getPauseOnHover() != null) {
                 addAttribute("[pauseOnFocus]", getPauseOnFocus() + "");
             }
-            if (getShowNavigationArrows() != null)
-            {
+            if (getShowNavigationArrows() != null) {
                 addAttribute("[showNavigationArrows]", getShowNavigationArrows() + "");
             }
-            if (getShowNavigationArrows() != null)
-            {
+            if (getShowNavigationArrows() != null) {
                 addAttribute("[showNavigationIndicators]", getShowNavigationIndicators() + "");
             }
-            for (BSCarouselSlide<?> carouselSlide : getCarouselSlides())
-            {
+            for (BSCarouselSlide<?> carouselSlide : getCarouselSlides()) {
                 add(carouselSlide);
             }
         }
@@ -210,8 +182,7 @@ public abstract class BSCarousel<J extends BSCarousel<J>>
      *
      * @return
      */
-    public IBSCarousel<J> asMe()
-    {
+    public IBSCarousel<J> asMe() {
         return this;
     }
 }

@@ -16,9 +16,11 @@ import jakarta.validation.constraints.NotNull;
  * HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries WARNING: Respond.js doesn't work if you view the page via
  * file://
  */
-@PluginInformation(pluginName = "Bootstrap",
-        pluginDescription = "Bootstrap is the most popular HTML, CSS, and JS framework for developing responsive, mobile first projects " +
-                "on the web",
+@PluginInformation(
+        pluginName = "Bootstrap",
+        pluginDescription =
+                "Bootstrap is the most popular HTML, CSS, and JS framework for developing responsive, mobile first projects "
+                        + "on the web",
         pluginUniqueName = "bootstrap",
         pluginVersion = "5.3.8",
         pluginCategories = "bootstrap, ui, web ui, framework",
@@ -33,8 +35,7 @@ import jakarta.validation.constraints.NotNull;
         pluginGroupId = "com.jwebmp.plugins",
         pluginArtifactId = "bootstrap",
         pluginModuleName = "com.jwebmp.plugins.bootstrap",
-        pluginStatus = PluginStatus.Released
-)
+        pluginStatus = PluginStatus.Released)
 @TsDependency(value = "@ng-bootstrap/ng-bootstrap", version = "^21.0.0")
 @TsDependency(value = "@popperjs/core", version = "*")
 @TsDependency(value = "bootstrap", version = "^5.3.8")
@@ -45,23 +46,19 @@ import jakarta.validation.constraints.NotNull;
 @NgBootModuleImport("NgBootstrapDatetimeAngularModule")*/
 
 @NgPolyfill("@angular/localize/init")
-
 @NgStyleSheet(value = "node_modules/bootstrap/scss/bootstrap.scss", name = "bootstrap")
 @NgScript(value = "@popperjs/core/dist/umd/popper.js", sortOrder = 4)
 @NgScript(value = "bootstrap/dist/js/bootstrap.js", sortOrder = 5)
 
-//@NgModuleImport("NgbModule")
-//@NgImportReference(value = "NgbModule", reference = "@ng-bootstrap/ng-bootstrap")
-public class BootstrapPageConfigurator
-        implements IPageConfigurator<BootstrapPageConfigurator>
-{
+// @NgModuleImport("NgbModule")
+// @NgImportReference(value = "NgbModule", reference = "@ng-bootstrap/ng-bootstrap")
+public class BootstrapPageConfigurator implements IPageConfigurator<BootstrapPageConfigurator> {
 
     /**
      * The default page configurator for bootstrap
      */
-    public BootstrapPageConfigurator()
-    {
-        //Nothing Needed
+    public BootstrapPageConfigurator() {
+        // Nothing Needed
     }
 
     /**
@@ -74,15 +71,12 @@ public class BootstrapPageConfigurator
      */
     @NotNull
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return true;
     }
-
 }

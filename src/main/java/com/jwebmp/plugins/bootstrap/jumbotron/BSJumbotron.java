@@ -24,127 +24,116 @@ import jakarta.validation.constraints.NotNull;
  * @version 1.0
  * @since 18 Jan 2017
  */
-@ComponentInformation(name = "Bootstrap Jumbotron",
-		description = "A lightweight, flexible component that can optionally extend the entire viewport to showcase key marketing " + "messages" + " on your site.",
-		url = "https://v4-alpha.getbootstrap.com/components/jumbotron/",
-		wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
+@ComponentInformation(
+        name = "Bootstrap Jumbotron",
+        description =
+                "A lightweight, flexible component that can optionally extend the entire viewport to showcase key marketing "
+                        + "messages" + " on your site.",
+        url = "https://v4-alpha.getbootstrap.com/components/jumbotron/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
 public class BSJumbotron<J extends BSJumbotron<J>>
-		extends Div<GlobalChildren, BSJumbotronAttributes, GlobalFeatures, GlobalEvents, J>
-		implements IBSJumbotron<J>
-{
-	/**
-	 * Constructs a new instance
-	 * <p>
-	 */
-	public BSJumbotron()
-	{
-		this((String) null);
-	}
+        extends Div<GlobalChildren, BSJumbotronAttributes, GlobalFeatures, GlobalEvents, J> implements IBSJumbotron<J> {
+    /**
+     * Constructs a new instance
+     * <p>
+     */
+    public BSJumbotron() {
+        this((String) null);
+    }
 
-	/**
-	 * Constructs a new instance
-	 *
-	 * @param text
-	 */
-	public BSJumbotron(String text)
-	{
-		super(text);
-		addClass(BSJumbotronOptions.Jumbotron);
-	}
+    /**
+     * Constructs a new instance
+     *
+     * @param text
+     */
+    public BSJumbotron(String text) {
+        super(text);
+        addClass(BSJumbotronOptions.Jumbotron);
+    }
 
-	/**
-	 * Constructs a new instance
-	 *
-	 * @param jumbotronType
-	 */
-	public BSJumbotron(BSJumbotronOptions... jumbotronType)
-	{
-		this((String) null);
-		for (BSJumbotronOptions bSJumbotronOptions : jumbotronType)
-		{
-			addClass(bSJumbotronOptions);
-		}
-	}
+    /**
+     * Constructs a new instance
+     *
+     * @param jumbotronType
+     */
+    public BSJumbotron(BSJumbotronOptions... jumbotronType) {
+        this((String) null);
+        for (BSJumbotronOptions bSJumbotronOptions : jumbotronType) {
+            addClass(bSJumbotronOptions);
+        }
+    }
 
-	/**
-	 * Simpler view of the jumbotron
-	 *
-	 * @return
-	 */
-	public IBSJumbotron<J> asMe()
-	{
-		return this;
-	}
+    /**
+     * Simpler view of the jumbotron
+     *
+     * @return
+     */
+    public IBSJumbotron<J> asMe() {
+        return this;
+    }
 
-	/**
-	 * Adds a large highlighted text to the jumbotron
-	 *
-	 * @param text
-	 *
-	 * @return
-	 */
-	@Override
-	public H1<?> addJumboText(String text)
-	{
-		H1<?> header = new H1<>(text);
-		header.addClass(BSJumbotronOptions.Display_4);
-		add(header);
-		return header;
-	}
+    /**
+     * Adds a large highlighted text to the jumbotron
+     *
+     * @param text
+     *
+     * @return
+     */
+    @Override
+    public H1<?> addJumboText(String text) {
+        H1<?> header = new H1<>(text);
+        header.addClass(BSJumbotronOptions.Display_4);
+        add(header);
+        return header;
+    }
 
-	/**
-	 * Adds a nicely indented container to place other items such as buttons
-	 *
-	 * @param text
-	 *
-	 * @return
-	 */
-	@Override
-	public Paragraph<?> addLead(String text)
-	{
-		Paragraph<?> p = new Paragraph<>(text);
-		p.addClass(BSJumbotronOptions.Lead);
-		add(p);
-		return p;
-	}
+    /**
+     * Adds a nicely indented container to place other items such as buttons
+     *
+     * @param text
+     *
+     * @return
+     */
+    @Override
+    public Paragraph<?> addLead(String text) {
+        Paragraph<?> p = new Paragraph<>(text);
+        p.addClass(BSJumbotronOptions.Lead);
+        add(p);
+        return p;
+    }
 
-	/**
-	 * Adds a divider with MarginBottom_3
-	 *
-	 * @return
-	 */
-	@Override
-	public HorizontalRule<?> addHorizontalRule()
-	{
-		HorizontalRule<?> hr = HorizontalRule.getInstance()
-		                                  .addClass(BSMarginOptions.MarginBottom_3);
-		add(hr);
-		return hr;
-	}
+    /**
+     * Adds a divider with MarginBottom_3
+     *
+     * @return
+     */
+    @Override
+    public HorizontalRule<?> addHorizontalRule() {
+        HorizontalRule<?> hr = HorizontalRule.getInstance().addClass(BSMarginOptions.MarginBottom_3);
+        add(hr);
+        return hr;
+    }
 
-	/**
-	 * Sets if this jumbotron must take up the entire container space
-	 *
-	 * @return
-	 */
-	@Override
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setFluid()
-	{
-		addClass(BSJumbotronOptions.Jumbotron_fluid);
-		return (J) this;
-	}
+    /**
+     * Sets if this jumbotron must take up the entire container space
+     *
+     * @return
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setFluid() {
+        addClass(BSJumbotronOptions.Jumbotron_fluid);
+        return (J) this;
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 }

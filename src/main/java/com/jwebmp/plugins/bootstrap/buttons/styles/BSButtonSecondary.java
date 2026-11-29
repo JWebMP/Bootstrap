@@ -13,22 +13,18 @@ import com.jwebmp.plugins.bootstrap.buttons.BSButtonOptions;
  * @version 1.0
  * @since 01 Jan 2017
  */
-public class BSButtonSecondary<J extends BSButtonSecondary<J>>
-		extends BSButton<J>
-{
-	/**
-	 * Secondary, outline button
-	 */
-	public BSButtonSecondary()
-	{
-		this(null);
-	}
-	/**
-	 * Secondary, outline button
-	 */
-	public BSButtonSecondary(String text)
-	{
-		super(text);
-		addClass(BSButtonOptions.Btn_Secondary);
-	}
+public class BSButtonSecondary<J extends BSButtonSecondary<J>> extends BSButton<J> {
+    /**
+     * Secondary, outline button
+     */
+    public BSButtonSecondary() {
+        this(null);
+    }
+    /**
+     * Secondary, outline button
+     */
+    public BSButtonSecondary(String text) {
+        super(text);
+        addClass(BSButtonOptions.Btn_Secondary);
+    }
 }

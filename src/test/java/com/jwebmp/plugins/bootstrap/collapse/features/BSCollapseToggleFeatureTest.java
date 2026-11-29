@@ -20,14 +20,11 @@ package com.jwebmp.plugins.bootstrap.collapse.features;
 import com.jwebmp.core.base.html.Div;
 import org.junit.jupiter.api.Test;
 
-class BSCollapseToggleFeatureTest
+class BSCollapseToggleFeatureTest {
 
-{
-
-	@Test
-	void assignFunctionsToComponent()
-	{
-		BSCollapseToggleFeature feature = new BSCollapseToggleFeature(new Div());
-		System.out.println(feature.renderJavascript());
-	}
+    @Test
+    void assignFunctionsToComponent() {
+        BSCollapseToggleFeature feature = new BSCollapseToggleFeature(new Div());
+        System.out.println(feature.renderJavascript());
+    }
 }

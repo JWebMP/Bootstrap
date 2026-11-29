@@ -6,11 +6,9 @@ import com.jwebmp.core.base.angular.client.annotations.angular.*;
 import com.jwebmp.core.base.angular.client.services.interfaces.*;
 
 @NgDataService(value = "FormDataService", listenerName = "FormDataService")
-public class FormDataServiceTest implements INgDataService<FormDataServiceTest>
-{
+public class FormDataServiceTest implements INgDataService<FormDataServiceTest> {
     @Override
-    public DynamicData getData(AjaxCall<?> call, AjaxResponse<?> response)
-    {
+    public DynamicData getData(AjaxCall<?> call, AjaxResponse<?> response) {
         return new DynamicData();
     }
 }

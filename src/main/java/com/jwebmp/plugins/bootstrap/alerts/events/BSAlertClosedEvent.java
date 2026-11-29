@@ -1,6 +1,5 @@
 package com.jwebmp.plugins.bootstrap.alerts.events;
 
-
 import com.jwebmp.core.Component;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -21,54 +20,44 @@ import static com.jwebmp.interception.services.StaticStrings.STRING_ANGULAR_EVEN
  * @author GedMarc
  */
 @Log
-public abstract class BSAlertClosedEvent<J extends BSAlertClosedEvent<J>>
-        extends Event<GlobalFeatures, J>
-        implements BSAlertEvents<J>
-{
+public abstract class BSAlertClosedEvent<J extends BSAlertClosedEvent<J>> extends Event<GlobalFeatures, J>
+        implements BSAlertEvents<J> {
 
     /**
      * Logger for the Component
      */
-
 
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public BSAlertClosedEvent(Component component)
-    {
+    public BSAlertClosedEvent(Component component) {
         super(EventTypes.undefined, component);
         setComponent(component);
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onClosed(call, response);
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             BSAlertClosedEvent.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
      * Sets JQuery and Angular enabled, adds the directive to angular, and the attribute to the component
      */
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
-            getComponent().asAttributeBase()
-                          .addAttribute("ng-bs-alert-closed-directive",
-                                  STRING_ANGULAR_EVENT_START +
-                                          renderVariables() + STRING_CLOSING_BRACKET_SEMICOLON);
+    protected void preConfigure() {
+        if (!isConfigured()) {
+            getComponent()
+                    .asAttributeBase()
+                    .addAttribute(
+                            "ng-bs-alert-closed-directive",
+                            STRING_ANGULAR_EVENT_START + renderVariables() + STRING_CLOSING_BRACKET_SEMICOLON);
         }
         super.preConfigure();
     }

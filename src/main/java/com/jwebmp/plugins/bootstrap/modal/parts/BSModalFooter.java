@@ -11,41 +11,35 @@ import com.jwebmp.plugins.bootstrap.modal.BSModalOptions;
  *
  * @param <J>
  */
-public class BSModalFooter<J extends BSModalFooter<J>>
-		extends DivSimple<J>
-		implements IBSModalFooter<J>, BSModalChildren
-{
-	/**
-	 * Constructs a new BS Modal Header
-	 */
-	public BSModalFooter()
-	{
-		addClass(BSModalOptions.Modal_Footer);
-	}
+public class BSModalFooter<J extends BSModalFooter<J>> extends DivSimple<J>
+        implements IBSModalFooter<J>, BSModalChildren {
+    /**
+     * Constructs a new BS Modal Header
+     */
+    public BSModalFooter() {
+        addClass(BSModalOptions.Modal_Footer);
+    }
 
-	/**
-	 * The neater view
-	 *
-	 * @return
-	 */
-	public IBSModalFooter<J> asMe()
-	{
-		return this;
-	}
+    /**
+     * The neater view
+     *
+     * @return
+     */
+    public IBSModalFooter<J> asMe() {
+        return this;
+    }
 
-	/**
-	 * Adds the dismiss button to the modal
-	 *
-	 * @return
-	 */
-	@Override
-	public BSButton<?> addDismissButton()
-	{
-		BSButton<?> button = new BSButton<>();
-		button.setText("Close");
-		button.addAttribute("data-dismiss", "modal");
-		add(button);
-		return button;
-	}
+    /**
+     * Adds the dismiss button to the modal
+     *
+     * @return
+     */
+    @Override
+    public BSButton<?> addDismissButton() {
+        BSButton<?> button = new BSButton<>();
+        button.setText("Close");
+        button.addAttribute("data-dismiss", "modal");
+        add(button);
+        return button;
+    }
 }
-

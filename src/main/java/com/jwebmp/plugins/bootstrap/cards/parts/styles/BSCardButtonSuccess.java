@@ -9,38 +9,32 @@ import com.jwebmp.plugins.bootstrap.cards.parts.BSCardButton;
  * @author GedMarc
  * @since 3 March 2018
  */
-public class BSCardButtonSuccess<J extends BSCardButtonSuccess<J>>
-		extends BSCardButton<J>
-{
-	/**
-	 * @author GedMarc
-	 * @since 16 Feb 2017
-	 */
-	public BSCardButtonSuccess()
-	{
-		this(null);
-	}
+public class BSCardButtonSuccess<J extends BSCardButtonSuccess<J>> extends BSCardButton<J> {
+    /**
+     * @author GedMarc
+     * @since 16 Feb 2017
+     */
+    public BSCardButtonSuccess() {
+        this(null);
+    }
 
-	/**
-	 * a new card button
-	 *
-	 * @param text
-	 */
-	public BSCardButtonSuccess(String text)
-	{
-		super(text);
-		addClass(BSButtonOptions.Btn_Success);
-	}
+    /**
+     * a new card button
+     *
+     * @param text
+     */
+    public BSCardButtonSuccess(String text) {
+        super(text);
+        addClass(BSButtonOptions.Btn_Success);
+    }
 
-	@Override
-	public boolean equals(Object obj)
-	{
-		return super.equals(obj);
-	}
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 }

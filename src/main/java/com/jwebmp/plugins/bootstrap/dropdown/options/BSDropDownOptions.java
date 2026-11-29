@@ -16,28 +16,24 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @version 1.0
  * @since 01 Jan 2017
  */
-public enum BSDropDownOptions
-		implements IBSComponentOptions
-{
-	Dropdown,
-	Dropdown_Lg,
-	Dropdown_Sm,
-	DropUp,
-	DropRight,
-	DropLeft,
-	Dropdown_Item,
-	Dropdown_Menu,
-	Dropdown_Toggle,
-	Dropdown_Divider,
-	Dropdown_Toggle_Split,
-	Dropdown_Header,
-	Arrow_None,
-	Dropdown_Menu_Right;
+public enum BSDropDownOptions implements IBSComponentOptions {
+    Dropdown,
+    Dropdown_Lg,
+    Dropdown_Sm,
+    DropUp,
+    DropRight,
+    DropLeft,
+    Dropdown_Item,
+    Dropdown_Menu,
+    Dropdown_Toggle,
+    Dropdown_Divider,
+    Dropdown_Toggle_Split,
+    Dropdown_Header,
+    Arrow_None,
+    Dropdown_Menu_Right;
 
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
-	}
+    @Override
+    public String toString() {
+        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+    }
 }

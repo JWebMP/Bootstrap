@@ -20,16 +20,13 @@ package com.jwebmp.plugins.bootstrap.cards.parts;
 import com.jwebmp.plugins.bootstrap.cards.prebuilt.DefaultCardTest;
 import org.junit.jupiter.api.Test;
 
-public class BSCardImageOverlayTest
+public class BSCardImageOverlayTest {
 
-{
-
-	@Test
-	public void testImageOverlay()
-	{
-		DefaultCardTest.DefaultCardImpl impl = new DefaultCardTest.DefaultCardImpl();
-		impl.setCardImage("image");
-		impl.setCardImageOverlay(new BSCardImageOverlay("Here"));
-		System.out.println(impl.toString(0));
-	}
+    @Test
+    public void testImageOverlay() {
+        DefaultCardTest.DefaultCardImpl impl = new DefaultCardTest.DefaultCardImpl();
+        impl.setCardImage("image");
+        impl.setCardImageOverlay(new BSCardImageOverlay("Here"));
+        System.out.println(impl.toString(0));
+    }
 }

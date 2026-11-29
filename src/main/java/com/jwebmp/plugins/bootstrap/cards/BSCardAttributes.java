@@ -16,33 +16,27 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  *
  * @author GedMarc
  */
-public enum BSCardAttributes
-		implements AttributeDefinitions
-{
-	Visibility;
+public enum BSCardAttributes implements AttributeDefinitions {
+    Visibility;
 
-	private boolean isKeyword;
+    private boolean isKeyword;
 
-	BSCardAttributes()
-	{
-	}
+    BSCardAttributes() {}
 
-	@Override
-	public boolean isKeyword()
-	{
-		return isKeyword;
-	}
+    @Override
+    public boolean isKeyword() {
+        return isKeyword;
+    }
 
-	/**
-	 * Returns the attribute name replacing all underscores with dashes and all dollar signs to empty
-	 *
-	 * @return
-	 */
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH)
-		             .replace("$", "");
-	}
+    /**
+     * Returns the attribute name replacing all underscores with dashes and all dollar signs to empty
+     *
+     * @return
+     */
+    @Override
+    public String toString() {
+        return name().toLowerCase()
+                .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH)
+                .replace("$", "");
+    }
 }

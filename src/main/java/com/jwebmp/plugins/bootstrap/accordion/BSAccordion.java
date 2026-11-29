@@ -21,7 +21,8 @@ import java.util.Set;
  * @version 1.0
  * @since 29 Aug 2015
  */
-@ComponentInformation(name = "Bootstrap Accordion",
+@ComponentInformation(
+        name = "Bootstrap Accordion",
         description = "Extend the default collapse behavior to create an accordion.",
         url = "https://v4-alpha.getbootstrap.com/components/collapse/",
         wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
@@ -31,75 +32,60 @@ import java.util.Set;
 @NgImportModule("NgbAccordionCollapse")
 public class BSAccordion<J extends BSAccordion<J>>
         extends Div<BSAccordionChildren, NoAttributes, GlobalFeatures, BSAccordionEvents, J>
-        implements com.jwebmp.plugins.bootstrap.options.interfaces.IBSAccordion<J>, INgComponent<J>
-{
+        implements com.jwebmp.plugins.bootstrap.options.interfaces.IBSAccordion<J>, INgComponent<J> {
     /**
      * If this accordion must only display one at a time
      */
     private boolean closeOthers;
-    private boolean destroyOnHide;
 
+    private boolean destroyOnHide;
 
     /**
      * Extend the default collapse behavior to create an accordion.
      */
-    public BSAccordion()
-    {
+    public BSAccordion() {
         addAttribute("ngbAccordion", "");
     }
 
-    public J addItem(BSAccordionItem<?> item)
-    {
+    public J addItem(BSAccordionItem<?> item) {
         add(item);
         return (J) this;
     }
 
-    public boolean isCloseOthers()
-    {
+    public boolean isCloseOthers() {
         return closeOthers;
     }
 
     @SuppressWarnings("unchecked")
-    public J setCloseOthers(boolean closeOthers)
-    {
+    public J setCloseOthers(boolean closeOthers) {
         this.closeOthers = closeOthers;
         return (J) this;
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
-            if (closeOthers)
-            {
+    protected void init() {
+        if (!isInitialized()) {
+            if (closeOthers) {
                 addAttribute("[closeOthers]", "true");
             }
-            if (destroyOnHide)
-            {
+            if (destroyOnHide) {
                 addAttribute("[destroyOnHide]", "true");
             }
             java.util.List<String> ids = new ArrayList<>();
-            for (BSAccordionChildren child : getChildren())
-            {
-                if (child instanceof BSAccordionItem)
-                {
+            for (BSAccordionChildren child : getChildren()) {
+                if (child instanceof BSAccordionItem) {
                     BSAccordionItem<?> cc = (BSAccordionItem<?>) child;
-                    if (cc.isActive())
-                    {
+                    if (cc.isActive()) {
                         ids.add(cc.getID());
                     }
                 }
             }
-            if (!ids.isEmpty())
-            {
+            if (!ids.isEmpty()) {
                 String attributeValue = "";
-                for (String id : ids)
-                {
+                for (String id : ids) {
                     attributeValue += id + ",";
                 }
-                if (attributeValue.length() > 1)
-                {
+                if (attributeValue.length() > 1) {
                     attributeValue = attributeValue.substring(0, attributeValue.length() - 1);
                 }
                 addAttribute("activeIds", attributeValue);
@@ -109,8 +95,11 @@ public class BSAccordion<J extends BSAccordion<J>>
     }
 
     @Override
-    public J addPanel(String panelId, BSAccordionPanelHeader<?> defaultHeader, BSAccordionPanelContent<?> content, boolean active)
-    {
+    public J addPanel(
+            String panelId,
+            BSAccordionPanelHeader<?> defaultHeader,
+            BSAccordionPanelContent<?> content,
+            boolean active) {
         BSAccordionItem<?> item = new BSAccordionItem<>();
         item.addHeader(defaultHeader);
         item.addContent(content);
@@ -119,18 +108,15 @@ public class BSAccordion<J extends BSAccordion<J>>
     }
 
     @Override
-    public IBSAccordion<?> asMe()
-    {
+    public IBSAccordion<?> asMe() {
         return this;
     }
 
-    public boolean isDestroyOnHide()
-    {
+    public boolean isDestroyOnHide() {
         return destroyOnHide;
     }
 
-    public J setDestroyOnHide(boolean destroyOnHide)
-    {
+    public J setDestroyOnHide(boolean destroyOnHide) {
         this.destroyOnHide = destroyOnHide;
         return (J) this;
     }

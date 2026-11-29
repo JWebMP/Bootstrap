@@ -9,52 +9,47 @@ import com.jwebmp.plugins.bootstrap.forms.groups.sets.BSFormInputGroup;
 import jakarta.validation.constraints.NotNull;
 
 public interface IBSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<?, ?>>
-		extends ICssStructure<J>, IBSFormGroup<J, I>
-{
-	/**
-	 * The text (or component.toString(0)) to prepend
-	 *
-	 * @return
-	 */
-	
-	@NotNull
-	J prepend(String text);
+        extends ICssStructure<J>, IBSFormGroup<J, I> {
+    /**
+     * The text (or component.toString(0)) to prepend
+     *
+     * @return
+     */
+    @NotNull
+    J prepend(String text);
 
-	/**
-	 * The text (or component.toString(0)) to prepend
-	 *
-	 * @return
-	 */
-	
-	@NotNull
-	J prepend(IComponentHierarchyBase<?,?> component);
+    /**
+     * The text (or component.toString(0)) to prepend
+     *
+     * @return
+     */
+    @NotNull
+    J prepend(IComponentHierarchyBase<?, ?> component);
 
-	/**
-	 * The text (or component.toString(0)) to append
-	 *
-	 * @param text
-	 *
-	 * @return
-	 */
-	
-	@NotNull
-	J append(String text);
+    /**
+     * The text (or component.toString(0)) to append
+     *
+     * @param text
+     *
+     * @return
+     */
+    @NotNull
+    J append(String text);
 
-	/**
-	 * The text (or component.toString(0)) to append
-	 *
-	 * @param component
-	 *
-	 * @return
-	 */
-	
-	@NotNull
-	J append(IComponentHierarchyBase<?,?> component);
-	
-	@NotNull
-	J append(IComponentHierarchyBase<?,?> component, boolean renderInSpan);
+    /**
+     * The text (or component.toString(0)) to append
+     *
+     * @param component
+     *
+     * @return
+     */
+    @NotNull
+    J append(IComponentHierarchyBase<?, ?> component);
 
-	boolean isStyleInputGroupTextWithValidation();
+    @NotNull
+    J append(IComponentHierarchyBase<?, ?> component, boolean renderInSpan);
 
-	J setStyleInputGroupTextWithValidation(boolean styleInputGroupTextWithValidation);
+    boolean isStyleInputGroupTextWithValidation();
+
+    J setStyleInputGroupTextWithValidation(boolean styleInputGroupTextWithValidation);
 }

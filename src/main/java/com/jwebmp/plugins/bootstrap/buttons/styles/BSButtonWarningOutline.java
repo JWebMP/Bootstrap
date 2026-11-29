@@ -13,22 +13,18 @@ import com.jwebmp.plugins.bootstrap.buttons.BSButtonOptions;
  * @version 1.0
  * @since 01 Jan 2017
  */
-public class BSButtonWarningOutline<J extends BSButtonWarningOutline<J>>
-		extends BSButton<J>
-{
-	/**
-	 * Indicates caution should be taken with this action
-	 */
-	public BSButtonWarningOutline()
-	{
-		this(null);
-	}
-	/**
-	 * Indicates caution should be taken with this action
-	 */
-	public BSButtonWarningOutline(String text)
-	{
-		super(text);
-		addClass(BSButtonOptions.Btn_Outline_Warning);
-	}
+public class BSButtonWarningOutline<J extends BSButtonWarningOutline<J>> extends BSButton<J> {
+    /**
+     * Indicates caution should be taken with this action
+     */
+    public BSButtonWarningOutline() {
+        this(null);
+    }
+    /**
+     * Indicates caution should be taken with this action
+     */
+    public BSButtonWarningOutline(String text) {
+        super(text);
+        addClass(BSButtonOptions.Btn_Outline_Warning);
+    }
 }

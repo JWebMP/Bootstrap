@@ -12,9 +12,7 @@ import com.jwebmp.plugins.bootstrap.forms.groups.enumerations.BSFormGroupSizes;
 import com.jwebmp.plugins.bootstrap.options.BSColumnOptions;
 import jakarta.validation.constraints.NotNull;
 
-public interface IBSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
-        extends ICssStructure<J>
-{
+public interface IBSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>> extends ICssStructure<J> {
     @NotNull
     BSFormLabel<?> addLabel(String text);
 
@@ -49,7 +47,6 @@ public interface IBSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>
      * @param form
      * @return
      */
-
     @NotNull
     J setForm(BSForm<?> form);
 
@@ -58,7 +55,6 @@ public interface IBSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>
      *
      * @return
      */
-
     I getInput();
 
     /**
@@ -70,20 +66,16 @@ public interface IBSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>
     @NotNull
     J addHelpText(String text);
 
-
     /**
      * Adds help text immediately to the
      *
      * @param text
      * @return
      */
-
     J addHelpText(IComponentHierarchyBase<?, ?> text);
-
 
     @NotNull
     J addMessage(@NotNull InputErrorValidations forError, String message, boolean inline);
-
 
     @NotNull
     J addMessage(@NotNull InputErrorValidations forError, String message);
@@ -101,7 +93,6 @@ public interface IBSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>
      * @param messagePlacement
      * @return
      */
-
     @NotNull
     J setMessagePlacement(@NotNull CompassPoints messagePlacement);
 
@@ -110,7 +101,6 @@ public interface IBSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>
      *
      * @return
      */
-
     @NotNull
     J setSize(BSFormGroupSizes size);
 
@@ -121,7 +111,6 @@ public interface IBSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>
      * @param readOnly
      * @return
      */
-
     @NotNull
     J setReadOnly(boolean readOnly);
 
@@ -133,7 +122,6 @@ public interface IBSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>
      * @param asPlainText
      * @return
      */
-
     @NotNull
     J setPlainText(boolean asPlainText);
 
@@ -151,7 +139,6 @@ public interface IBSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>
      * @param inputSpan
      * @return
      */
-
     @NotNull
     J asHorizontalLayout(BSColumnOptions labelSpan, BSColumnOptions inputSpan);
 

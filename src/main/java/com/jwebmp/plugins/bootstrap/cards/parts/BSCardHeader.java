@@ -27,9 +27,7 @@ import jakarta.validation.constraints.NotNull;
  */
 public class BSCardHeader<J extends BSCardHeader<J>>
         extends Div<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents, J>
-        implements BSCardChildren,
-                   IBSCardHeader<J>
-{
+        implements BSCardChildren, IBSCardHeader<J> {
     private HeaderText<?> header;
 
     /**
@@ -37,8 +35,7 @@ public class BSCardHeader<J extends BSCardHeader<J>>
      * <p>
      * Add an optional header and/or footer within a card.
      */
-    public BSCardHeader()
-    {
+    public BSCardHeader() {
         this(null);
     }
 
@@ -49,8 +46,7 @@ public class BSCardHeader<J extends BSCardHeader<J>>
      *
      * @param text
      */
-    public BSCardHeader(String text)
-    {
+    public BSCardHeader(String text) {
         this(HeaderTypes.H5, text);
     }
 
@@ -61,18 +57,15 @@ public class BSCardHeader<J extends BSCardHeader<J>>
      *
      * @param text
      */
-    public BSCardHeader(HeaderTypes headerType, String text)
-    {
+    public BSCardHeader(HeaderTypes headerType, String text) {
         super();
-        if (!Strings.isNullOrEmpty(text))
-        {
+        if (!Strings.isNullOrEmpty(text)) {
             add(header = new HeaderText<>(headerType, text));
         }
         addClass(BSCardOptions.Card_Header);
     }
 
-    public HeaderText<?> getHeader()
-    {
+    public HeaderText<?> getHeader() {
         return header;
     }
 
@@ -81,8 +74,7 @@ public class BSCardHeader<J extends BSCardHeader<J>>
      *
      * @return
      */
-    public IBSCardHeader<J> asMe()
-    {
+    public IBSCardHeader<J> asMe() {
         return this;
     }
 
@@ -92,8 +84,7 @@ public class BSCardHeader<J extends BSCardHeader<J>>
      * @return
      */
     @Override
-    public BSCardHeaderNav<?> addTabHeader()
-    {
+    public BSCardHeaderNav<?> addTabHeader() {
         BSCardHeaderNav<?> headerNav = new BSCardHeaderNav<>();
         add(headerNav);
         return headerNav;
@@ -106,20 +97,13 @@ public class BSCardHeader<J extends BSCardHeader<J>>
      * @return
      */
     @Override
-    public BSCardHeaderNav<?> addTabHeader(@NotNull String[] headers)
-    {
+    public BSCardHeaderNav<?> addTabHeader(@NotNull String[] headers) {
         BSCardHeaderNav<?> headerNav = new BSCardHeaderNav<>();
-        for (String header : headers)
-        {
+        for (String header : headers) {
             headerNav.addItem(header, false);
         }
 
-        headerNav.getChildren()
-                 .iterator()
-                 .next()
-                 .cast()
-                 .asHierarchyBase()
-                 .addClass(BSNavsOptions.Active);
+        headerNav.getChildren().iterator().next().cast().asHierarchyBase().addClass(BSNavsOptions.Active);
 
         return headerNav;
     }
@@ -127,8 +111,7 @@ public class BSCardHeader<J extends BSCardHeader<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addBackground(BSBackgroundOptions backgroundOptions)
-    {
+    public J addBackground(BSBackgroundOptions backgroundOptions) {
         addClass(backgroundOptions);
         return (J) this;
     }
@@ -136,8 +119,7 @@ public class BSCardHeader<J extends BSCardHeader<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addForeground(BSColoursOptions coloursOptions)
-    {
+    public J addForeground(BSColoursOptions coloursOptions) {
         addClass(coloursOptions);
         return (J) this;
     }
@@ -151,8 +133,7 @@ public class BSCardHeader<J extends BSCardHeader<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addMargin(BSMarginOptions margin)
-    {
+    public J addMargin(BSMarginOptions margin) {
         addClass(margin);
         return (J) this;
     }
@@ -166,8 +147,7 @@ public class BSCardHeader<J extends BSCardHeader<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addPadding(BSPaddingOptions padding)
-    {
+    public J addPadding(BSPaddingOptions padding) {
         addClass(padding);
         return (J) this;
     }
@@ -181,8 +161,7 @@ public class BSCardHeader<J extends BSCardHeader<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addBorder(BSBorderOptions border)
-    {
+    public J addBorder(BSBorderOptions border) {
         addClass(border);
         return (J) this;
     }
@@ -193,8 +172,7 @@ public class BSCardHeader<J extends BSCardHeader<J>>
      * @return
      */
     @Override
-    public IBSLayout<J> asLayout()
-    {
+    public IBSLayout<J> asLayout() {
         return this;
     }
 }

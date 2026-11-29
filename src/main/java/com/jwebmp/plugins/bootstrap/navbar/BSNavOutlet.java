@@ -10,18 +10,15 @@ import java.util.Set;
 
 @NgImportReference(value = "NgbNavOutlet", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportModule("NgbNavOutlet")
-public class BSNavOutlet<J extends BSNavOutlet<J>> extends DivSimple<J> implements INgComponent<J>
-{
+public class BSNavOutlet<J extends BSNavOutlet<J>> extends DivSimple<J> implements INgComponent<J> {
     private BSNavs<?> forNav;
 
-    public BSNavOutlet(BSNavs<?> forNav)
-    {
+    public BSNavOutlet(BSNavs<?> forNav) {
         this.forNav = forNav;
     }
 
     @Override
-    protected void init()
-    {
+    protected void init() {
         addAttribute("[ngbNavOutlet]", forNav.getID());
         super.init();
     }

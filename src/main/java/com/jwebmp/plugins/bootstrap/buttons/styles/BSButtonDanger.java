@@ -13,22 +13,18 @@ import com.jwebmp.plugins.bootstrap.buttons.BSButtonOptions;
  * @version 1.0
  * @since 01 Jan 2017
  */
-public class BSButtonDanger<J extends BSButtonDanger<J>>
-		extends BSButton<J>
-{
-	/**
-	 * Indicates a dangerous or potentially negative action
-	 */
-	public BSButtonDanger()
-	{
-		this(null);
-	}
-	/**
-	 * Indicates a dangerous or potentially negative action
-	 */
-	public BSButtonDanger(String text)
-	{
-		super(text);
-		addClass(BSButtonOptions.Btn_Danger);
-	}
+public class BSButtonDanger<J extends BSButtonDanger<J>> extends BSButton<J> {
+    /**
+     * Indicates a dangerous or potentially negative action
+     */
+    public BSButtonDanger() {
+        this(null);
+    }
+    /**
+     * Indicates a dangerous or potentially negative action
+     */
+    public BSButtonDanger(String text) {
+        super(text);
+        addClass(BSButtonOptions.Btn_Danger);
+    }
 }

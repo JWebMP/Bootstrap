@@ -12,36 +12,30 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
  * @version 1.0
  * @since 2013/01/16
  */
-public class BSModalFeature
-		extends Feature<GlobalFeatures, JavaScriptPart<?>, BSModalFeature>
-{
-	/**
-	 * Constructs a new Tooltip ComponentFeatureBase for a component. Adds the tooltip text as the Title attribute to the component
-	 * <p>
-	 *
-	 * @param forComponent
-	 */
-	public BSModalFeature(IComponentHierarchyBase<?,?> forComponent)
-	{
-		super("BSModalFeature");
-		setComponent(forComponent);
-	}
+public class BSModalFeature extends Feature<GlobalFeatures, JavaScriptPart<?>, BSModalFeature> {
+    /**
+     * Constructs a new Tooltip ComponentFeatureBase for a component. Adds the tooltip text as the Title attribute to the component
+     * <p>
+     *
+     * @param forComponent
+     */
+    public BSModalFeature(IComponentHierarchyBase<?, ?> forComponent) {
+        super("BSModalFeature");
+        setComponent(forComponent);
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		//Nothing Needed
-	}
+    @Override
+    public void assignFunctionsToComponent() {
+        // Nothing Needed
+    }
 }

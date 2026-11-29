@@ -13,39 +13,32 @@ import com.jwebmp.plugins.bootstrap.forms.groups.BSFormGroupChildren;
  * @author GedMarc
  * @since 20 Feb 2017
  */
-public class BSFormLabel<J extends BSFormLabel<J>>
-		extends Label<J>
-		implements BSFormGroupChildren, BSFormChildren, FormChildren
-{
+public class BSFormLabel<J extends BSFormLabel<J>> extends Label<J>
+        implements BSFormGroupChildren, BSFormChildren, FormChildren {
 
+    /**
+     * Constructs a new label for a bootstrap form
+     */
+    public BSFormLabel() {
+        this(null);
+    }
 
-	/**
-	 * Constructs a new label for a bootstrap form
-	 */
-	public BSFormLabel()
-	{
-		this(null);
-	}
+    /**
+     * Constructs a new label for a bootstrap form
+     *
+     * @param label
+     */
+    public BSFormLabel(String label) {
+        this(label, null);
+    }
 
-	/**
-	 * Constructs a new label for a bootstrap form
-	 *
-	 * @param label
-	 */
-	public BSFormLabel(String label)
-	{
-		this(label, null);
-	}
-
-	/**
-	 * Constructs a new label for a bootstrap form
-	 *
-	 * @param label
-	 * @param forInputComponent
-	 */
-	public BSFormLabel(String label, Input forInputComponent)
-	{
-		super(label, forInputComponent);
-	}
-
+    /**
+     * Constructs a new label for a bootstrap form
+     *
+     * @param label
+     * @param forInputComponent
+     */
+    public BSFormLabel(String label, Input forInputComponent) {
+        super(label, forInputComponent);
+    }
 }

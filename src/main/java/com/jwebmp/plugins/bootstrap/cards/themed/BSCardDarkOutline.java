@@ -13,20 +13,15 @@ import com.jwebmp.plugins.bootstrap.options.BSBorderOptions;
  * @version 1.0
  * @since 01 Jan 2017
  */
-public class BSCardDarkOutline
-		extends BSCard<BSCardDarkOutline>
-{
+public class BSCardDarkOutline extends BSCard<BSCardDarkOutline> {
 
-
-	/**
-	 * Background variants
-	 * <p>
-	 * Cards include their own variant classes for quickly changing the background-color and border-color of a card. Darker colors require
-	 * the use of .card-inverse.
-	 */
-	public BSCardDarkOutline()
-	{
-		addClass(BSBorderOptions.Border_Dark);
-	}
-
+    /**
+     * Background variants
+     * <p>
+     * Cards include their own variant classes for quickly changing the background-color and border-color of a card. Darker colors require
+     * the use of .card-inverse.
+     */
+    public BSCardDarkOutline() {
+        addClass(BSBorderOptions.Border_Dark);
+    }
 }

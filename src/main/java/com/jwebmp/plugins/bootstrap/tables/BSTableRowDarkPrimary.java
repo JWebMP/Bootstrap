@@ -7,14 +7,11 @@ import com.jwebmp.plugins.bootstrap.options.BSBackgroundOptions;
  *
  * @param <J>
  */
-public abstract class BSTableRowDarkPrimary<J extends BSTableRowDarkPrimary<J>>
-		extends BSTableRow<J>
-{
-	/**
-	 * Creates a table row class with the given context
-	 */
-	public BSTableRowDarkPrimary()
-	{
-		super(BSBackgroundOptions.Bg_Primary);
-	}
+public abstract class BSTableRowDarkPrimary<J extends BSTableRowDarkPrimary<J>> extends BSTableRow<J> {
+    /**
+     * Creates a table row class with the given context
+     */
+    public BSTableRowDarkPrimary() {
+        super(BSBackgroundOptions.Bg_Primary);
+    }
 }

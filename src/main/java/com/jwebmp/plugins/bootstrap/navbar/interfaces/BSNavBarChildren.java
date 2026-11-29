@@ -8,8 +8,4 @@ import com.jwebmp.plugins.bootstrap.containers.*;
  * @version 1.0
  * @since 07 Aug 2015
  */
-public interface BSNavBarChildren
-		extends BSContainerChildren, GlobalChildren
-{
-
-}
+public interface BSNavBarChildren extends BSContainerChildren, GlobalChildren {}

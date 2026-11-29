@@ -20,14 +20,16 @@ import java.util.List;
  *
  * @param <J>
  */
-@ComponentInformation(name = "Bootstrap Breadcrumbs",
-                      description = "Indicate the current page’s location within a navigational hierarchy. Separators are automatically added in CSS " + "through ::before and content.",
-                      url = "https://v4-alpha.getbootstrap.com/components/breadcrumb/",
-                      wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
+@ComponentInformation(
+        name = "Bootstrap Breadcrumbs",
+        description =
+                "Indicate the current page’s location within a navigational hierarchy. Separators are automatically added in CSS "
+                        + "through ::before and content.",
+        url = "https://v4-alpha.getbootstrap.com/components/breadcrumb/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
 public class BSBreadCrumb<J extends BSBreadCrumb<J>>
         extends Div<BSBreadcrumbContainer<?>, NoAttributes, GlobalFeatures, GlobalEvents, J>
-        implements IBSBreadCrumb<J>
-{
+        implements IBSBreadCrumb<J> {
     private static final String NavigationString = "navigation";
     private static final String BreadCrumbsString = "breadcrumbs";
 
@@ -38,15 +40,13 @@ public class BSBreadCrumb<J extends BSBreadCrumb<J>>
      *
      * @param optionalAriaLabel
      */
-    public BSBreadCrumb(String... optionalAriaLabel)
-    {
+    public BSBreadCrumb(String... optionalAriaLabel) {
         super(ComponentTypes.Navigation);
-        if (optionalAriaLabel != null)
-        {
-            addAttribute(GlobalAttributes.Aria_Label, optionalAriaLabel.length > 0 ? optionalAriaLabel[0] : BSBreadCrumb.BreadCrumbsString);
-        }
-        else
-        {
+        if (optionalAriaLabel != null) {
+            addAttribute(
+                    GlobalAttributes.Aria_Label,
+                    optionalAriaLabel.length > 0 ? optionalAriaLabel[0] : BSBreadCrumb.BreadCrumbsString);
+        } else {
             addAttribute(GlobalAttributes.Aria_Label, BSBreadCrumb.BreadCrumbsString);
         }
         addAttribute(BSNavsAttributes.Role.toString(), BSBreadCrumb.NavigationString);
@@ -63,8 +63,7 @@ public class BSBreadCrumb<J extends BSBreadCrumb<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addBreadCrumb(BSBreadCrumbItem<?> item)
-    {
+    public J addBreadCrumb(BSBreadCrumbItem<?> item) {
         crumbs.add(item);
         return (J) this;
     }
@@ -76,8 +75,7 @@ public class BSBreadCrumb<J extends BSBreadCrumb<J>>
      * @param active of type boolean
      * @return BSBreadCrumbItem
      */
-    public BSBreadCrumbItem<?> addBreadCrumbItem(String text, boolean active)
-    {
+    public BSBreadCrumbItem<?> addBreadCrumbItem(String text, boolean active) {
         return addBreadCrumbItem(text, active, null);
     }
 
@@ -89,8 +87,7 @@ public class BSBreadCrumb<J extends BSBreadCrumb<J>>
      * @param url    of type String
      * @return BSBreadCrumbItem
      */
-    public BSBreadCrumbItem<?> addBreadCrumbItem(String text, boolean active, String url)
-    {
+    public BSBreadCrumbItem<?> addBreadCrumbItem(String text, boolean active, String url) {
         return addBreadCrumbItem(text, active, url, null);
     }
 
@@ -103,8 +100,7 @@ public class BSBreadCrumb<J extends BSBreadCrumb<J>>
      * @param tooltip of type String
      * @return BSBreadCrumbItem
      */
-    public BSBreadCrumbItem<?> addBreadCrumbItem(String text, boolean active, String url, String tooltip)
-    {
+    public BSBreadCrumbItem<?> addBreadCrumbItem(String text, boolean active, String url, String tooltip) {
         BSBreadCrumbItem<?> item = new BSBreadCrumbItem<>().setText(text);
         item.setActive(active);
         item.setCrumbLink(new Link<>(url));
@@ -113,30 +109,26 @@ public class BSBreadCrumb<J extends BSBreadCrumb<J>>
     }
 
     @Override
-    protected void preConfigure()
-    {
+    protected void preConfigure() {
         var crumbChildren = this.crumbs.getChildren();
-        if (!crumbChildren.isEmpty())
-        {
-            crumbChildren.forEach(next -> next.cast()
-                                              .asHierarchyBase()
-                                              .removeClass(BSComponentBreadcrumbOptions.Active));
+        if (!crumbChildren.isEmpty()) {
+            crumbChildren.forEach(
+                    next -> next.cast().asHierarchyBase().removeClass(BSComponentBreadcrumbOptions.Active));
             List<IComponentHierarchyBase<?, ?>> sortedCrumbs = new ArrayList(crumbChildren);
-            sortedCrumbs.get(sortedCrumbs.size() + (!sortedCrumbs.isEmpty() ? -1 : 0))
-                        .addClass(BSComponentBreadcrumbOptions.Active);
+            sortedCrumbs
+                    .get(sortedCrumbs.size() + (!sortedCrumbs.isEmpty() ? -1 : 0))
+                    .addClass(BSComponentBreadcrumbOptions.Active);
         }
         super.preConfigure();
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 }

@@ -19,9 +19,7 @@ import jakarta.validation.constraints.NotNull;
  *
  * @param <J>
  */
-public class BSFigure<J extends BSFigure<J>>
-        extends DivSimple<J>
-{
+public class BSFigure<J extends BSFigure<J>> extends DivSimple<J> {
     private IComponentHierarchyBase<?, ?> header;
     private TableCaption<?> caption;
 
@@ -36,8 +34,7 @@ public class BSFigure<J extends BSFigure<J>>
      * @param header
      * @param caption
      */
-    public BSFigure(IComponentHierarchyBase<?, ?> header, TableCaption<?> caption)
-    {
+    public BSFigure(IComponentHierarchyBase<?, ?> header, TableCaption<?> caption) {
         this();
         this.header = header;
         this.caption = caption;
@@ -51,17 +48,14 @@ public class BSFigure<J extends BSFigure<J>>
      * <p>
      * Images in figures have no explicit size, so be sure to add the .img-fluid class to your img to make it responsive.
      */
-    public BSFigure()
-    {
+    public BSFigure() {
         setTag(ComponentTypes.Figure.getComponentTag());
         addClass(ComponentTypes.Figure.getComponentTag());
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
+    protected void init() {
+        if (!isInitialized()) {
             add(getHeader());
             add(getCaption());
         }
@@ -73,39 +67,31 @@ public class BSFigure<J extends BSFigure<J>>
      *
      * @return
      */
-
-    public IComponentHierarchyBase<?, ?> getHeader()
-    {
+    public IComponentHierarchyBase<?, ?> getHeader() {
         return header;
     }
 
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setHeader(IComponentHierarchyBase<?, ?> header)
-    {
+    public J setHeader(IComponentHierarchyBase<?, ?> header) {
         this.header = header;
-        if (this.header != null)
-        {
+        if (this.header != null) {
             addClass(BSFigureOptions.Figure_Img);
         }
         return (J) this;
     }
 
-    public TableCaption<?> getCaption()
-    {
+    public TableCaption<?> getCaption() {
         return caption;
     }
 
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setCaption(TableCaption<?> caption, boolean right)
-    {
+    public J setCaption(TableCaption<?> caption, boolean right) {
         this.caption = caption;
-        if (caption != null)
-        {
+        if (caption != null) {
             caption.addClass(BSFigureOptions.Figure_Caption);
-            if (right)
-            {
+            if (right) {
                 caption.addClass(BSTypographyOptions.Text_Right);
             }
         }
@@ -113,14 +99,12 @@ public class BSFigure<J extends BSFigure<J>>
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 }

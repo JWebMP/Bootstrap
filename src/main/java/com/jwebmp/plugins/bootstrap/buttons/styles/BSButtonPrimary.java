@@ -13,22 +13,18 @@ import com.jwebmp.plugins.bootstrap.buttons.BSButtonOptions;
  * @version 1.0
  * @since 01 Jan 2017
  */
-public class BSButtonPrimary<J extends BSButtonPrimary<J>>
-		extends BSButton<J>
-{
-	/**
-	 * Provides extra visual weight and identifies the primary action in a set of buttons
-	 */
-	public BSButtonPrimary()
-	{
-		this(null);
-	}
-	/**
-	 * Provides extra visual weight and identifies the primary action in a set of buttons
-	 */
-	public BSButtonPrimary(String text)
-	{
-		super(text);
-		addClass(BSButtonOptions.Btn_Primary);
-	}
+public class BSButtonPrimary<J extends BSButtonPrimary<J>> extends BSButton<J> {
+    /**
+     * Provides extra visual weight and identifies the primary action in a set of buttons
+     */
+    public BSButtonPrimary() {
+        this(null);
+    }
+    /**
+     * Provides extra visual weight and identifies the primary action in a set of buttons
+     */
+    public BSButtonPrimary(String text) {
+        super(text);
+        addClass(BSButtonOptions.Btn_Primary);
+    }
 }

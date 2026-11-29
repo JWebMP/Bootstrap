@@ -35,24 +35,21 @@ import static com.jwebmp.plugins.bootstrap.forms.groups.enumerations.BSFormGroup
  * @version 1.0
  * @since 14 Jan 2017
  */
-@ComponentInformation(name = "Bootstrap Forms",
-                      description = "Bootstrap provides several form control styles, layout options, and custom components for creating a wide variety " + "of forms.",
-                      url = "https://v4-alpha.getbootstrap.com/components/forms/",
-                      wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
-public class BSForm<J extends BSForm<J>>
-        extends AngularForm<J>
-        implements IBSForm<J>,
-                   BSNavBarChildren
-{
+@ComponentInformation(
+        name = "Bootstrap Forms",
+        description =
+                "Bootstrap provides several form control styles, layout options, and custom components for creating a wide variety "
+                        + "of forms.",
+        url = "https://v4-alpha.getbootstrap.com/components/forms/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
+public class BSForm<J extends BSForm<J>> extends AngularForm<J> implements IBSForm<J>, BSNavBarChildren {
     private boolean styleInputs;
 
-    BSForm()
-    {
+    BSForm() {
         this(GUIDGenerator.generateGuid(), null);
     }
 
-    public BSForm(String id, INgServiceProvider<?> formDataProvider)
-    {
+    public BSForm(String id, INgServiceProvider<?> formDataProvider) {
         super(id, formDataProvider);
         addAttribute("no-validation", "");
     }
@@ -62,18 +59,15 @@ public class BSForm<J extends BSForm<J>>
      *
      * @return
      */
-    public IBSForm<J> asMe()
-    {
+    public IBSForm<J> asMe() {
         return this;
     }
 
     @Override
-    public BSFormGroup<?, InputTextType<?>> createTextInput(String binding, String label)
-    {
+    public BSFormGroup<?, InputTextType<?>> createTextInput(String binding, String label) {
         BSFormGroup<?, InputTextType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -85,12 +79,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputTextType<?>> createTextInput(String binding, String label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputTextType<?>> createTextInput(String binding, String label, boolean inputGroup) {
         BSFormInputGroup<?, InputTextType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -101,12 +93,11 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-    public BSFormInputGroup<?, InputTextType<?>> createTextInput(String binding, BSFormLabel<?> label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputTextType<?>> createTextInput(
+            String binding, BSFormLabel<?> label, boolean inputGroup) {
         BSFormInputGroup<?, InputTextType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -117,12 +108,10 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-    public BSFormGroup<?, InputTextType<?>> createTextInput(String binding, BSFormLabel<?> label)
-    {
+    public BSFormGroup<?, InputTextType<?>> createTextInput(String binding, BSFormLabel<?> label) {
         BSFormGroup<?, InputTextType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -134,12 +123,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputColourType<?>> createColourInput(String binding, String label)
-    {
+    public BSFormInputGroup<?, InputColourType<?>> createColourInput(String binding, String label) {
         BSFormInputGroup<?, InputColourType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
         InputColourType<?> inputTextType = new InputColourType<>();
@@ -149,14 +136,11 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-
     @Override
-    public BSFormGroup<?, InputSearchType<?>> createSearchInput(String binding, String label)
-    {
+    public BSFormGroup<?, InputSearchType<?>> createSearchInput(String binding, String label) {
         BSFormGroup<?, InputSearchType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -168,12 +152,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputSearchType<?>> createSearchInput(String binding, String label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputSearchType<?>> createSearchInput(String binding, String label, boolean inputGroup) {
         BSFormInputGroup<?, InputSearchType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -185,12 +167,11 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputPasswordType<?>> createPasswordInput(String binding, String label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputPasswordType<?>> createPasswordInput(
+            String binding, String label, boolean inputGroup) {
         BSFormInputGroup<?, InputPasswordType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -202,8 +183,7 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormGroup<?, InputTextAreaType<?>> createTextArea(String binding, String label)
-    {
+    public BSFormGroup<?, InputTextAreaType<?>> createTextArea(String binding, String label) {
         BSFormGroup<?, InputTextAreaType<?>> group = new BSFormGroup<>();
         group.setForm(this);
         group.addLabel(label);
@@ -216,12 +196,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputTextAreaType<?>> createTextArea(String binding, String label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputTextAreaType<?>> createTextArea(String binding, String label, boolean inputGroup) {
         BSFormInputGroup<?, InputTextAreaType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -233,12 +211,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormGroup<?, InputEmailType<?>> createEmailInput(String binding, String label)
-    {
+    public BSFormGroup<?, InputEmailType<?>> createEmailInput(String binding, String label) {
         BSFormGroup<?, InputEmailType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -249,23 +225,17 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-    public BSFormGroup<?, InputSelectType<?>> createSelectDropdown(String binding, BSFormLabel<?> label, boolean multiple, boolean styled, Boolean largeOrSmall)
-    {
+    public BSFormGroup<?, InputSelectType<?>> createSelectDropdown(
+            String binding, BSFormLabel<?> label, boolean multiple, boolean styled, Boolean largeOrSmall) {
         BSFormGroup<?, InputSelectType<?>> group = createSelectDropdown(binding, label);
         group.setForm(this);
-        group.getInput()
-             .setMultiple(multiple);
-        if (styled)
-        {
+        group.getInput().setMultiple(multiple);
+        if (styled) {
             addClass("custom-select");
-            if (largeOrSmall != null)
-            {
-                if (largeOrSmall)
-                {
+            if (largeOrSmall != null) {
+                if (largeOrSmall) {
                     addClass("custom-select-lg");
-                }
-                else
-                {
+                } else {
                     addClass("custom-select-sm");
                 }
             }
@@ -273,12 +243,11 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-    public BSFormInputGroup<?, InputEmailType<?>> createEmailInput(String binding, BSFormLabel<?> label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputEmailType<?>> createEmailInput(
+            String binding, BSFormLabel<?> label, boolean inputGroup) {
         BSFormInputGroup<?, InputEmailType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -289,12 +258,10 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-    public BSFormGroup<?, InputEmailType<?>> createEmailInput(String binding, BSFormLabel<?> label)
-    {
+    public BSFormGroup<?, InputEmailType<?>> createEmailInput(String binding, BSFormLabel<?> label) {
         BSFormGroup<?, InputEmailType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -305,12 +272,11 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-    public BSFormInputGroup<?, InputTextAreaType<?>> createTextArea(String binding, BSFormLabel<?> label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputTextAreaType<?>> createTextArea(
+            String binding, BSFormLabel<?> label, boolean inputGroup) {
         BSFormInputGroup<?, InputTextAreaType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -321,8 +287,7 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-    public BSFormGroup<?, InputTextAreaType<?>> createTextArea(String binding, BSFormLabel<?> label)
-    {
+    public BSFormGroup<?, InputTextAreaType<?>> createTextArea(String binding, BSFormLabel<?> label) {
         BSFormGroup<?, InputTextAreaType<?>> group = new BSFormGroup<>();
         group.setForm(this);
         group.addLabel(label);
@@ -334,12 +299,11 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-    public BSFormInputGroup<?, InputPasswordType<?>> createPasswordInput(String binding, BSFormLabel<?> label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputPasswordType<?>> createPasswordInput(
+            String binding, BSFormLabel<?> label, boolean inputGroup) {
         BSFormInputGroup<?, InputPasswordType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -350,12 +314,11 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-    public BSFormInputGroup<?, InputSearchType<?>> createSearchInput(String binding, BSFormLabel<?> label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputSearchType<?>> createSearchInput(
+            String binding, BSFormLabel<?> label, boolean inputGroup) {
         BSFormInputGroup<?, InputSearchType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -366,12 +329,10 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-    public BSFormGroup<?, InputSearchType<?>> createSearchInput(String binding, BSFormLabel<?> label)
-    {
+    public BSFormGroup<?, InputSearchType<?>> createSearchInput(String binding, BSFormLabel<?> label) {
         BSFormGroup<?, InputSearchType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -382,12 +343,10 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-    public BSFormInputGroup<?, InputColourType<?>> createColourInput(String binding, BSFormLabel<?> label)
-    {
+    public BSFormInputGroup<?, InputColourType<?>> createColourInput(String binding, BSFormLabel<?> label) {
         BSFormInputGroup<?, InputColourType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
         InputColourType<?> inputTextType = new InputColourType<>();
@@ -398,12 +357,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputEmailType<?>> createEmailInput(String binding, String label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputEmailType<?>> createEmailInput(String binding, String label, boolean inputGroup) {
         BSFormInputGroup<?, InputEmailType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -415,23 +372,17 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormGroup<?, InputSelectType<?>> createSelectDropdown(String binding, String label, boolean multiple, boolean styled, Boolean largeOrSmall)
-    {
+    public BSFormGroup<?, InputSelectType<?>> createSelectDropdown(
+            String binding, String label, boolean multiple, boolean styled, Boolean largeOrSmall) {
         BSFormGroup<?, InputSelectType<?>> group = createSelectDropdown(binding, label);
         group.setForm(this);
-        group.getInput()
-             .setMultiple(multiple);
-        if (styled)
-        {
+        group.getInput().setMultiple(multiple);
+        if (styled) {
             addClass("custom-select");
-            if (largeOrSmall != null)
-            {
-                if (largeOrSmall)
-                {
+            if (largeOrSmall != null) {
+                if (largeOrSmall) {
                     addClass("custom-select-lg");
-                }
-                else
-                {
+                } else {
                     addClass("custom-select-sm");
                 }
             }
@@ -440,12 +391,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormGroup<?, InputSelectType<?>> createSelectDropdown(String binding, String label)
-    {
+    public BSFormGroup<?, InputSelectType<?>> createSelectDropdown(String binding, String label) {
         BSFormGroup<?, InputSelectType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -457,12 +406,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormGroup<?, InputSelectType<?>> createSelectDropdown(String binding, BSFormLabel<?> label)
-    {
+    public BSFormGroup<?, InputSelectType<?>> createSelectDropdown(String binding, BSFormLabel<?> label) {
         BSFormGroup<?, InputSelectType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -474,12 +421,11 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputSelectType<?>> createSelectDropdown(String binding, String label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputSelectType<?>> createSelectDropdown(
+            String binding, String label, boolean inputGroup) {
         BSFormInputGroup<?, InputSelectType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -491,12 +437,11 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputSelectType<?>> createSelectDropdown(String binding, BSFormLabel<?> label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputSelectType<?>> createSelectDropdown(
+            String binding, BSFormLabel<?> label, boolean inputGroup) {
         BSFormInputGroup<?, InputSelectType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -508,12 +453,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSCheckBoxGroup<?> createCheckboxInput(String binding, String label)
-    {
+    public BSCheckBoxGroup<?> createCheckboxInput(String binding, String label) {
         BSCheckBoxGroup<?> group = new BSCheckBoxGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -525,12 +468,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSCheckBoxGroup<?> createCheckboxInput(String binding, BSFormLabel<?> label)
-    {
+    public BSCheckBoxGroup<?> createCheckboxInput(String binding, BSFormLabel<?> label) {
         BSCheckBoxGroup<?> group = new BSCheckBoxGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -542,32 +483,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSRadioButtonGroup<?> createRadioInput(String binding, String label, String groupName)
-    {
+    public BSRadioButtonGroup<?> createRadioInput(String binding, String label, String groupName) {
         BSRadioButtonGroup<?> group = new BSRadioButtonGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
-            group.addLabel(label);
-        }
-
-        InputRadioType<?> inputTextType = new InputRadioType<>();
-        group.setInput(inputTextType);
-        inputTextType.bind(binding);
-        inputTextType.setGroup(groupName);
-        add(group);
-
-        return group;
-    }
-
-
-    @Override
-    public BSRadioButtonGroup<?> createRadioInput(String binding, BSFormLabel<?> label, String groupName)
-    {
-        BSRadioButtonGroup<?> group = new BSRadioButtonGroup<>();
-        group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -581,12 +500,27 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormGroup<?, InputFileType<?>> createFileInput(String binding, String label)
-    {
+    public BSRadioButtonGroup<?> createRadioInput(String binding, BSFormLabel<?> label, String groupName) {
+        BSRadioButtonGroup<?> group = new BSRadioButtonGroup<>();
+        group.setForm(this);
+        if (label != null) {
+            group.addLabel(label);
+        }
+
+        InputRadioType<?> inputTextType = new InputRadioType<>();
+        group.setInput(inputTextType);
+        inputTextType.bind(binding);
+        inputTextType.setGroup(groupName);
+        add(group);
+
+        return group;
+    }
+
+    @Override
+    public BSFormGroup<?, InputFileType<?>> createFileInput(String binding, String label) {
         BSFormGroup<?, InputFileType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -599,12 +533,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormGroup<?, InputFileType<?>> createFileInput(String binding, BSFormLabel<?> label)
-    {
+    public BSFormGroup<?, InputFileType<?>> createFileInput(String binding, BSFormLabel<?> label) {
         BSFormGroup<?, InputFileType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -617,12 +549,11 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputFileType<?>> createFileInput(String binding, String label, boolean styled, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputFileType<?>> createFileInput(
+            String binding, String label, boolean styled, boolean inputGroup) {
         BSFormInputGroup<?, InputFileType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -630,16 +561,12 @@ public class BSForm<J extends BSForm<J>>
         group.setInput(inputFileType);
         inputFileType.bind(binding);
 
-        if (styled)
-        {
+        if (styled) {
             group.removeClass(BSFormGroupOptions.Form_Group);
             group.addClass("custom-file");
             inputFileType.addClass("custom-file-input");
-            group.getLabel()
-                 .addClass("custom-file-label");
-        }
-        else
-        {
+            group.getLabel().addClass("custom-file-label");
+        } else {
             inputFileType.addClass(BSFormGroupOptions.Form_Control_File);
         }
 
@@ -648,12 +575,11 @@ public class BSForm<J extends BSForm<J>>
 
     @Override
     @SuppressWarnings("")
-    public BSFormInputGroup<?, InputFileType<?>> createFileInput(String binding, BSFormLabel<?> label, boolean styled, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputFileType<?>> createFileInput(
+            String binding, BSFormLabel<?> label, boolean styled, boolean inputGroup) {
         BSFormInputGroup<?, InputFileType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -661,16 +587,12 @@ public class BSForm<J extends BSForm<J>>
         group.setInput(inputFileType);
         inputFileType.bind(binding);
 
-        if (styled)
-        {
+        if (styled) {
             group.removeClass(BSFormGroupOptions.Form_Group);
             group.addClass("custom-file");
             inputFileType.addClass("custom-file-input");
-            group.getLabel()
-                 .addClass("custom-file-label");
-        }
-        else
-        {
+            group.getLabel().addClass("custom-file-label");
+        } else {
             inputFileType.addClass(BSFormGroupOptions.Form_Control_File);
         }
 
@@ -678,24 +600,21 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputFileType<?>> createFileInput(String binding, String label, boolean styled)
-    {
+    public BSFormInputGroup<?, InputFileType<?>> createFileInput(String binding, String label, boolean styled) {
         return createFileInput(binding, label, styled, false);
     }
 
     @Override
-    public BSFormInputGroup<?, InputFileType<?>> createFileInput(String binding, BSFormLabel<?> label, boolean styled)
-    {
+    public BSFormInputGroup<?, InputFileType<?>> createFileInput(String binding, BSFormLabel<?> label, boolean styled) {
         return createFileInput(binding, label, styled, false);
     }
 
     @Override
-    public BSFormInputGroup<?, InputTelephoneType<?>> createTelephoneInput(String binding, String label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputTelephoneType<?>> createTelephoneInput(
+            String binding, String label, boolean inputGroup) {
         BSFormInputGroup<?, InputTelephoneType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -707,12 +626,11 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputTelephoneType<?>> createTelephoneInput(String binding, BSFormLabel<?> label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputTelephoneType<?>> createTelephoneInput(
+            String binding, BSFormLabel<?> label, boolean inputGroup) {
         BSFormInputGroup<?, InputTelephoneType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -723,14 +641,11 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-
     @Override
-    public BSFormGroup<?, InputTelephoneType<?>> createTelephoneInput(String binding, String label)
-    {
+    public BSFormGroup<?, InputTelephoneType<?>> createTelephoneInput(String binding, String label) {
         BSFormGroup<?, InputTelephoneType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -742,12 +657,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormGroup<?, InputTelephoneType<?>> createTelephoneInput(String binding, BSFormLabel<?> label)
-    {
+    public BSFormGroup<?, InputTelephoneType<?>> createTelephoneInput(String binding, BSFormLabel<?> label) {
         BSFormGroup<?, InputTelephoneType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -759,12 +672,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputDateType<?>> createDateInput(String binding, String label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputDateType<?>> createDateInput(String binding, String label, boolean inputGroup) {
         BSFormInputGroup<?, InputDateType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -776,12 +687,11 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputDateType<?>> createDateInput(String binding, BSFormLabel<?> label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputDateType<?>> createDateInput(
+            String binding, BSFormLabel<?> label, boolean inputGroup) {
         BSFormInputGroup<?, InputDateType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -793,12 +703,11 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputDateTimeType<?>> createDateTimeInput(String binding, String label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputDateTimeType<?>> createDateTimeInput(
+            String binding, String label, boolean inputGroup) {
         BSFormInputGroup<?, InputDateTimeType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -810,12 +719,11 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputDateTimeType<?>> createDateTimeInput(String binding, BSFormLabel<?> label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputDateTimeType<?>> createDateTimeInput(
+            String binding, BSFormLabel<?> label, boolean inputGroup) {
         BSFormInputGroup<?, InputDateTimeType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -827,12 +735,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormGroup<?, InputNumberType<?>> createNumberInput(String binding, String label)
-    {
+    public BSFormGroup<?, InputNumberType<?>> createNumberInput(String binding, String label) {
         BSFormGroup<?, InputNumberType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -843,14 +749,11 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-
     @Override
-    public BSFormGroup<?, InputNumberType<?>> createNumberInput(String binding, BSFormLabel<?> label)
-    {
+    public BSFormGroup<?, InputNumberType<?>> createNumberInput(String binding, BSFormLabel<?> label) {
         BSFormGroup<?, InputNumberType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -862,12 +765,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputNumberType<?>> createNumberInput(String binding, String label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputNumberType<?>> createNumberInput(String binding, String label, boolean inputGroup) {
         BSFormInputGroup<?, InputNumberType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -878,14 +779,12 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-
     @Override
-    public BSFormInputGroup<?, InputNumberType<?>> createNumberInput(String binding, BSFormLabel<?> label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputNumberType<?>> createNumberInput(
+            String binding, BSFormLabel<?> label, boolean inputGroup) {
         BSFormInputGroup<?, InputNumberType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -897,12 +796,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormGroup<?, InputTimeType<?>> createTimeInput(String binding, String label)
-    {
+    public BSFormGroup<?, InputTimeType<?>> createTimeInput(String binding, String label) {
         BSFormGroup<?, InputTimeType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -914,12 +811,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormGroup<?, InputTimeType<?>> createTimeInput(String binding, BSFormLabel<?> label)
-    {
+    public BSFormGroup<?, InputTimeType<?>> createTimeInput(String binding, BSFormLabel<?> label) {
         BSFormGroup<?, InputTimeType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -931,12 +826,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputTimeType<?>> createTimeInput(String binding, String label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputTimeType<?>> createTimeInput(String binding, String label, boolean inputGroup) {
         BSFormInputGroup<?, InputTimeType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -947,14 +840,12 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-
     @Override
-    public BSFormInputGroup<?, InputTimeType<?>> createTimeInput(String binding, BSFormLabel<?> label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputTimeType<?>> createTimeInput(
+            String binding, BSFormLabel<?> label, boolean inputGroup) {
         BSFormInputGroup<?, InputTimeType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -966,12 +857,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputUrlType<?>> createUrlInput(String binding, String label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputUrlType<?>> createUrlInput(String binding, String label, boolean inputGroup) {
         BSFormInputGroup<?, InputUrlType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -983,12 +872,11 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormInputGroup<?, InputUrlType<?>> createUrlInput(String binding, BSFormLabel<?> label, boolean inputGroup)
-    {
+    public BSFormInputGroup<?, InputUrlType<?>> createUrlInput(
+            String binding, BSFormLabel<?> label, boolean inputGroup) {
         BSFormInputGroup<?, InputUrlType<?>> group = new BSFormInputGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -1000,12 +888,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormGroup<?, InputUrlType<?>> createUrlInput(String binding, String label)
-    {
+    public BSFormGroup<?, InputUrlType<?>> createUrlInput(String binding, String label) {
         BSFormGroup<?, InputUrlType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -1016,14 +902,11 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-
     @Override
-    public BSFormGroup<?, InputUrlType<?>> createUrlInput(String binding, BSFormLabel<?> label)
-    {
+    public BSFormGroup<?, InputUrlType<?>> createUrlInput(String binding, BSFormLabel<?> label) {
         BSFormGroup<?, InputUrlType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -1035,12 +918,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormGroup<?, InputHiddenType<?>> createHiddenInput(String binding, String label)
-    {
+    public BSFormGroup<?, InputHiddenType<?>> createHiddenInput(String binding, String label) {
         BSFormGroup<?, InputHiddenType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -1052,12 +933,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormGroup<?, InputDateType<?>> createDateInput(String binding, BSFormLabel<?> label)
-    {
+    public BSFormGroup<?, InputDateType<?>> createDateInput(String binding, BSFormLabel<?> label) {
         BSFormGroup<?, InputDateType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -1069,12 +948,10 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSFormGroup<?, InputDateTimeType<?>> createDateTimeInput(String binding, String label)
-    {
+    public BSFormGroup<?, InputDateTimeType<?>> createDateTimeInput(String binding, String label) {
         BSFormGroup<?, InputDateTimeType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -1084,15 +961,12 @@ public class BSForm<J extends BSForm<J>>
 
         return group;
     }
-
 
     @Override
-    public BSFormGroup<?, InputDateTimeType<?>> createDateTimeInput(String binding, BSFormLabel<?> label)
-    {
+    public BSFormGroup<?, InputDateTimeType<?>> createDateTimeInput(String binding, BSFormLabel<?> label) {
         BSFormGroup<?, InputDateTimeType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -1103,12 +977,10 @@ public class BSForm<J extends BSForm<J>>
         return group;
     }
 
-    public BSFormGroup<?, InputDateType<?>> createDateInput(String binding, String label)
-    {
+    public BSFormGroup<?, InputDateType<?>> createDateInput(String binding, String label) {
         BSFormGroup<?, InputDateType<?>> group = new BSFormGroup<>();
         group.setForm(this);
-        if (label != null)
-        {
+        if (label != null) {
             group.addLabel(label);
         }
 
@@ -1118,19 +990,14 @@ public class BSForm<J extends BSForm<J>>
 
         return group;
     }
-
 
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setInline(boolean inline)
-    {
-        if (inline)
-        {
+    public J setInline(boolean inline) {
+        if (inline) {
             addClass(BSFormGroupOptions.Form_Inline);
-        }
-        else
-        {
+        } else {
             removeClass(BSFormGroupOptions.Form_Inline);
         }
         return (J) this;
@@ -1142,8 +1009,7 @@ public class BSForm<J extends BSForm<J>>
      * @return
      */
     @Override
-    public BSForm<?> createFormRow()
-    {
+    public BSForm<?> createFormRow() {
         BSForm<?> form = new BSForm<>();
         form.setTag("div");
         form.addClass("form-row");
@@ -1162,11 +1028,9 @@ public class BSForm<J extends BSForm<J>>
      * @return
      */
     @Override
-    public BSFieldSet<?> createFieldSet(boolean disableOnOperation)
-    {
+    public BSFieldSet<?> createFieldSet(boolean disableOnOperation) {
         BSFieldSet<?> fieldSet = new BSFieldSet<>(this);
-        if (disableOnOperation)
-        {
+        if (disableOnOperation) {
             //	fieldSet.disableOnCall();
         }
         return fieldSet;
@@ -1183,8 +1047,7 @@ public class BSForm<J extends BSForm<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setAlignment(BSAlignmentVerticalOptions horizontalLayout)
-    {
+    public J setAlignment(BSAlignmentVerticalOptions horizontalLayout) {
         addClass(horizontalLayout);
         return (J) this;
     }
@@ -1196,8 +1059,7 @@ public class BSForm<J extends BSForm<J>>
      */
     @Override
     @NotNull
-    public BSButton<?> createSubmitButton()
-    {
+    public BSButton<?> createSubmitButton() {
         return createSubmitButton(null, null);
     }
 
@@ -1208,18 +1070,16 @@ public class BSForm<J extends BSForm<J>>
      */
     @Override
     @NotNull
-    public BSButton<?> createSubmitButton(BSButtonOptions options, BSButtonSizeOptions sizes)
-    {
+    public BSButton<?> createSubmitButton(BSButtonOptions options, BSButtonSizeOptions sizes) {
         BSButton<?> button = new BSButton<>();
-        //button.addAttribute(AngularAttributes.ngDisabled.getAttributeName(), getFormID() + ".$invalid || jw.isLoading");
+        // button.addAttribute(AngularAttributes.ngDisabled.getAttributeName(), getFormID() + ".$invalid ||
+        // jw.isLoading");
         button.addAttribute(GlobalAttributes.Type, "submit");
 
-        if (options != null)
-        {
+        if (options != null) {
             button.addClass(options);
         }
-        if (sizes != null)
-        {
+        if (sizes != null) {
             button.addClass(sizes);
         }
 
@@ -1235,31 +1095,26 @@ public class BSForm<J extends BSForm<J>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setStyleInput(boolean styleInput)
-    {
+    public J setStyleInput(boolean styleInput) {
         styleInputs = styleInput;
         return (J) this;
     }
 
     @Override
-    public BSButton<?> createCancelButton()
-    {
+    public BSButton<?> createCancelButton() {
         return createCancelButton(null, null);
     }
 
     @Override
-    public BSButton<?> createCancelButton(BSButtonOptions options, BSButtonSizeOptions sizes)
-    {
+    public BSButton<?> createCancelButton(BSButtonOptions options, BSButtonSizeOptions sizes) {
         BSButton<?> button = new BSButton<>();
-        //button.addAttribute(AngularAttributes.ngDisabled.getAttributeName(), "jw.isLoading");
+        // button.addAttribute(AngularAttributes.ngDisabled.getAttributeName(), "jw.isLoading");
         button.addAttribute(GlobalAttributes.Type, "cancel");
 
-        if (options != null)
-        {
+        if (options != null) {
             button.addClass(options);
         }
-        if (sizes != null)
-        {
+        if (sizes != null) {
             button.addClass(sizes);
         }
 
@@ -1267,24 +1122,20 @@ public class BSForm<J extends BSForm<J>>
     }
 
     @Override
-    public BSButton<?> createResetButton()
-    {
+    public BSButton<?> createResetButton() {
         return createResetButton(null, null);
     }
 
     @Override
-    public BSButton<?> createResetButton(BSButtonOptions options, BSButtonSizeOptions sizes)
-    {
+    public BSButton<?> createResetButton(BSButtonOptions options, BSButtonSizeOptions sizes) {
         BSButton<?> button = new BSButton<>();
-        //button.addAttribute(AngularAttributes.ngDisabled.getAttributeName(), "jw.isLoading");
+        // button.addAttribute(AngularAttributes.ngDisabled.getAttributeName(), "jw.isLoading");
         button.addAttribute(GlobalAttributes.Type, "reset");
 
-        if (options != null)
-        {
+        if (options != null) {
             button.addClass(options);
         }
-        if (sizes != null)
-        {
+        if (sizes != null) {
             button.addClass(sizes);
         }
 
@@ -1295,11 +1146,9 @@ public class BSForm<J extends BSForm<J>>
      * Pre configures the item with a name
      */
     @Override
-    protected void preConfigure()
-    {
+    protected void preConfigure() {
         addAttribute(GlobalAttributes.Name, getID());
-        if (styleInputs)
-        {
+        if (styleInputs) {
             applyClassesToAngularMessages();
         }
         super.preConfigure();
@@ -1313,14 +1162,10 @@ public class BSForm<J extends BSForm<J>>
      */
     @SuppressWarnings("unchecked")
     @Override
-    public J setHorizontal(boolean horizontal)
-    {
-        if (horizontal)
-        {
+    public J setHorizontal(boolean horizontal) {
+        if (horizontal) {
             addClass(Form_Horizontal);
-        }
-        else
-        {
+        } else {
             removeClass(Form_Horizontal);
         }
         return (J) this;
@@ -1331,11 +1176,10 @@ public class BSForm<J extends BSForm<J>>
      *
      * @return Always this
      */
-//	@Override
+    //	@Override
     @SuppressWarnings("unchecked")
     @NotNull
-    protected J applyClassesToAngularMessages()
-    {
+    protected J applyClassesToAngularMessages() {
         applyClassesToForm(this);
         return (J) this;
     }
@@ -1347,39 +1191,29 @@ public class BSForm<J extends BSForm<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J applyClassesToForm(BSForm<?> form)
-    {
-        for (IComponentHierarchyBase<?, ?> a : form.getChildrenHierarchy(false))
-        {
-            if (BSForm.class.isAssignableFrom(a.getClass()))
-            {
+    public J applyClassesToForm(BSForm<?> form) {
+        for (IComponentHierarchyBase<?, ?> a : form.getChildrenHierarchy(false)) {
+            if (BSForm.class.isAssignableFrom(a.getClass())) {
                 applyClassesToForm((BSForm<?>) a);
-            }
-            else if (Input.class.isAssignableFrom(a.getClass()))
-            {
+            } else if (Input.class.isAssignableFrom(a.getClass())) {
                 Input<?, ?> input = (Input<?, ?>) a;
                 //	input.addAttribute(AngularAttributes.ngClass.getAttributeName(), buildValidationClass(input));
-            }
-            else if (Label.class.isAssignableFrom(a.getClass()))
-            {
+            } else if (Label.class.isAssignableFrom(a.getClass())) {
                 Label<?> input = (Label<?>) a;
                 input.addClass("form-control-feedback");
                 //		input.addAttribute(AngularAttributes.ngClass.getAttributeName(), buildValidationClass(input));
             }
-
         }
         return (J) this;
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 }

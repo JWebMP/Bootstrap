@@ -15,32 +15,24 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @version 1.0
  * @since 31 Dec 2016
  */
-public enum BSComponentBreadcrumbOptions
-		implements IBSComponentOptions
-{
-	/**
-	 * Specifies the item as a breadcrumb group
-	 */
-	Breadcrumb,
-	/**
-	 * Specifies the list item object as a bread crumb item
-	 */
-	Breadcrumb_Item,
-	/**
-	 * Marks the item as active
-	 */
-	Active;
+public enum BSComponentBreadcrumbOptions implements IBSComponentOptions {
+    /**
+     * Specifies the item as a breadcrumb group
+     */
+    Breadcrumb,
+    /**
+     * Specifies the list item object as a bread crumb item
+     */
+    Breadcrumb_Item,
+    /**
+     * Marks the item as active
+     */
+    Active;
 
-	BSComponentBreadcrumbOptions()
-	{
+    BSComponentBreadcrumbOptions() {}
 
-	}
-
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
-	}
-
+    @Override
+    public String toString() {
+        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+    }
 }

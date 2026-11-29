@@ -23,15 +23,16 @@ import com.jwebmp.plugins.bootstrap.options.*;
  * @version 1.0
  * @since 29 Aug 2015
  */
-@ComponentInformation(name = "Bootstrap Buttons",
-                      description = "Use Bootstrap’s custom button styles for actions in forms, dialogs, and more. Includes support for a handful of " +
-                              "contextual variations, sizes, states, and more.",
-                      url = "https://v4-alpha.getbootstrap.com/components/buttons/",
-                      wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
+@ComponentInformation(
+        name = "Bootstrap Buttons",
+        description =
+                "Use Bootstrap’s custom button styles for actions in forms, dialogs, and more. Includes support for a handful of "
+                        + "contextual variations, sizes, states, and more.",
+        url = "https://v4-alpha.getbootstrap.com/components/buttons/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
 public class BSButton<J extends BSButton<J>>
         extends Button<GlobalChildren, BSButtonAttributes, GlobalFeatures, GlobalEvents, J>
-        implements GlobalChildren, BSFormChildren, IBSButton<J>
-{
+        implements GlobalChildren, BSFormChildren, IBSButton<J> {
     private static final String roleAttribute = "button";
 
     /**
@@ -39,8 +40,7 @@ public class BSButton<J extends BSButton<J>>
      *
      * @param text
      */
-    public BSButton(String text)
-    {
+    public BSButton(String text) {
         this();
         setText(text);
     }
@@ -49,8 +49,7 @@ public class BSButton<J extends BSButton<J>>
      * Constructs a new button
      */
     @SuppressWarnings("")
-    public BSButton()
-    {
+    public BSButton() {
         addClass(BSButtonOptions.Btn);
         addAttribute(GlobalAttributes.Type, BSButton.roleAttribute);
     }
@@ -60,8 +59,7 @@ public class BSButton<J extends BSButton<J>>
      *
      * @return
      */
-    public IBSButton<?> asMe()
-    {
+    public IBSButton<?> asMe() {
         return this;
     }
 
@@ -77,11 +75,8 @@ public class BSButton<J extends BSButton<J>>
      * role="button" to appropriately convey their purpose to assistive technologies such as screen readers.
      */
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured() && ComponentTypes.Link.getComponentTag()
-                                                  .equalsIgnoreCase(getTag()))
-        {
+    protected void preConfigure() {
+        if (!isConfigured() && ComponentTypes.Link.getComponentTag().equalsIgnoreCase(getTag())) {
             addAttribute(BSButtonAttributes.Role, BSButton.roleAttribute);
         }
         super.preConfigure();
@@ -95,15 +90,10 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setDanger(boolean applyStyle)
-    {
-        if (applyStyle)
-        {
+    public J setDanger(boolean applyStyle) {
+        if (applyStyle) {
             addClass(BSButtonOptions.Btn_Danger);
-        }
-        else
-
-        {
+        } else {
             removeClass(BSButtonOptions.Btn_Danger);
         }
 
@@ -118,15 +108,10 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setDangerOutline(boolean applyStyle)
-    {
-        if (applyStyle)
-        {
+    public J setDangerOutline(boolean applyStyle) {
+        if (applyStyle) {
             addClass(BSButtonOptions.Btn_Outline_Danger);
-        }
-        else
-
-        {
+        } else {
             removeClass(BSButtonOptions.Btn_Outline_Danger);
         }
 
@@ -165,16 +150,12 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setDisabled(boolean disabled)
-    {
-        if (disabled)
-        {
+    public J setDisabled(boolean disabled) {
+        if (disabled) {
             addAttribute(GlobalAttributes.Aria_Disabled, Boolean.toString(true));
             addAttribute(BSButtonAttributes.Disabled, StaticStrings.STRING_EMPTY);
             addClass("disabled");
-        }
-        else
-        {
+        } else {
             getAttributes().remove(BSButtonAttributes.Disabled.toString());
             addAttribute(GlobalAttributes.Aria_Disabled, Boolean.toString(false));
             removeClass("disabled");
@@ -191,14 +172,10 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setInfo(boolean applyStyle)
-    {
-        if (applyStyle)
-        {
+    public J setInfo(boolean applyStyle) {
+        if (applyStyle) {
             addClass(BSButtonOptions.Btn_Info);
-        }
-        else
-        {
+        } else {
             removeClass(BSButtonOptions.Btn_Info);
         }
 
@@ -213,14 +190,10 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setInfoOutline(boolean applyStyle)
-    {
-        if (applyStyle)
-        {
+    public J setInfoOutline(boolean applyStyle) {
+        if (applyStyle) {
             addClass(BSButtonOptions.Btn_Outline_Info);
-        }
-        else
-        {
+        } else {
             removeClass(BSButtonOptions.Btn_Outline_Info);
         }
 
@@ -235,14 +208,10 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setLink(boolean applyStyle)
-    {
-        if (applyStyle)
-        {
+    public J setLink(boolean applyStyle) {
+        if (applyStyle) {
             addClass(BSButtonOptions.Btn_Link);
-        }
-        else
-        {
+        } else {
             removeClass(BSButtonOptions.Btn_Link);
         }
 
@@ -261,15 +230,11 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setPressed(boolean pressed)
-    {
-        if (pressed)
-        {
+    public J setPressed(boolean pressed) {
+        if (pressed) {
             addAttribute(GlobalAttributes.Aria_Pressed, Boolean.toString(true));
             addClass(BSDefaultOptions.Active);
-        }
-        else
-        {
+        } else {
             addAttribute(GlobalAttributes.Aria_Pressed, Boolean.toString(false));
             removeClass(BSDefaultOptions.Active.toString());
         }
@@ -285,15 +250,10 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setPrimary(boolean applyStyle)
-    {
-        if (applyStyle)
-        {
+    public J setPrimary(boolean applyStyle) {
+        if (applyStyle) {
             addClass(BSButtonOptions.Btn_Primary);
-        }
-        else
-
-        {
+        } else {
             removeClass(BSButtonOptions.Btn_Primary);
         }
 
@@ -308,15 +268,10 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setPrimaryOutline(boolean applyStyle)
-    {
-        if (applyStyle)
-        {
+    public J setPrimaryOutline(boolean applyStyle) {
+        if (applyStyle) {
             addClass(BSButtonOptions.Btn_Outline_Primary);
-        }
-        else
-
-        {
+        } else {
             removeClass(BSButtonOptions.Btn_Outline_Primary);
         }
 
@@ -331,15 +286,10 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setSecondary(boolean applyStyle)
-    {
-        if (applyStyle)
-        {
+    public J setSecondary(boolean applyStyle) {
+        if (applyStyle) {
             addClass(BSButtonOptions.Btn_Secondary);
-        }
-        else
-
-        {
+        } else {
             removeClass(BSButtonOptions.Btn_Secondary);
         }
 
@@ -354,15 +304,10 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setSecondaryOutline(boolean applyStyle)
-    {
-        if (applyStyle)
-        {
+    public J setSecondaryOutline(boolean applyStyle) {
+        if (applyStyle) {
             addClass(BSButtonOptions.Btn_Outline_Secondary);
-        }
-        else
-
-        {
+        } else {
             removeClass(BSButtonOptions.Btn_Outline_Secondary);
         }
 
@@ -379,10 +324,8 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setSize(BSButtonSizeOptions size)
-    {
-        for (BSButtonSizeOptions value : BSButtonSizeOptions.values())
-        {
+    public J setSize(BSButtonSizeOptions size) {
+        for (BSButtonSizeOptions value : BSButtonSizeOptions.values()) {
             removeClass(value.toString());
         }
         addClass(size);
@@ -398,14 +341,10 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setSuccess(boolean applyStyle)
-    {
-        if (applyStyle)
-        {
+    public J setSuccess(boolean applyStyle) {
+        if (applyStyle) {
             addClass(BSButtonOptions.Btn_Success);
-        }
-        else
-        {
+        } else {
             removeClass(BSButtonOptions.Btn_Success);
         }
         return (J) this;
@@ -419,14 +358,10 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setSuccessOutline(boolean applyStyle)
-    {
-        if (applyStyle)
-        {
+    public J setSuccessOutline(boolean applyStyle) {
+        if (applyStyle) {
             addClass(BSButtonOptions.Btn_Outline_Success);
-        }
-        else
-        {
+        } else {
             removeClass(BSButtonOptions.Btn_Outline_Success);
         }
         return (J) this;
@@ -443,15 +378,11 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setToggle(boolean toggle)
-    {
-        if (toggle)
-        {
+    public J setToggle(boolean toggle) {
+        if (toggle) {
             addAttribute(BSButtonAttributes.Data_Toggle, BSButton.roleAttribute);
             addAttribute(InputButtonTypeAttributes.AutoComplete.toString(), "off");
-        }
-        else
-        {
+        } else {
             getAttributes().remove(BSButtonAttributes.Data_Toggle.toString(), BSButton.roleAttribute);
             getAttributes().remove(InputButtonTypeAttributes.AutoComplete.toString());
         }
@@ -466,14 +397,10 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setWarning(boolean applyStyle)
-    {
-        if (applyStyle)
-        {
+    public J setWarning(boolean applyStyle) {
+        if (applyStyle) {
             addClass(BSButtonOptions.Btn_Warning);
-        }
-        else
-        {
+        } else {
             removeClass(BSButtonOptions.Btn_Warning);
         }
         return (J) this;
@@ -487,28 +414,22 @@ public class BSButton<J extends BSButton<J>>
      */
     @Override
     @SuppressWarnings("unchecked")
-    public J setWarningOutline(boolean applyStyle)
-    {
-        if (applyStyle)
-        {
+    public J setWarningOutline(boolean applyStyle) {
+        if (applyStyle) {
             addClass(BSButtonOptions.Btn_Outline_Warning);
-        }
-        else
-        {
+        } else {
             removeClass(BSButtonOptions.Btn_Outline_Warning);
         }
         return (J) this;
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object obj)
-    {
+    public boolean equals(Object obj) {
         return super.equals(obj);
     }
 }

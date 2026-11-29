@@ -25,53 +25,44 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class BSPaginationTest
+public class BSPaginationTest {
 
-{
+    public BSPaginationTest() {}
 
-	public BSPaginationTest()
-	{
-	}
+    @Test
+    public void testSomeMethod() {
+        BSPagination page = new BSPagination<>();
+        BSPaginationLink link = page.createPageLink("AriaLabel");
 
-	@Test
-	public void testSomeMethod()
-	{
-		BSPagination page = new BSPagination<>();
-		BSPaginationLink link = page.createPageLink("AriaLabel");
+        link.add(new Span("&laquo;"));
 
-		link.add(new Span("&laquo;"));
+        link.getListItem().setDisabled();
 
-		link.getListItem()
-		    .setDisabled();
+        System.out.println(page.toString(true));
+    }
 
-		System.out.println(page.toString(true));
-	}
+    @Test
+    public void testSizes() {
+        BSPagination page = new BSPagination(BSPaginationSizingOptions.Pagination_Sm);
+        BSPaginationLink link = page.createPageLink("AriaLabel");
 
-	@Test
-	public void testSizes()
-	{
-		BSPagination page = new BSPagination(BSPaginationSizingOptions.Pagination_Sm);
-		BSPaginationLink link = page.createPageLink("AriaLabel");
+        link.add(new Span("&laquo;"));
 
-		link.add(new Span("&laquo;"));
+        link.getListItem().setDisabled();
 
-		link.getListItem()
-		    .setDisabled();
+        System.out.println(page.toString(true));
+    }
 
-		System.out.println(page.toString(true));
-	}
+    @Test
+    public void testAlignment() {
+        BSPagination page = new BSPagination(
+                BSPaginationSizingOptions.Pagination_Lg, BSPaginationAlignmentOptions.Justify_Content_Center);
+        BSPaginationLink link = page.createPageLink("AriaLabel");
 
-	@Test
-	public void testAlignment()
-	{
-		BSPagination page = new BSPagination(BSPaginationSizingOptions.Pagination_Lg, BSPaginationAlignmentOptions.Justify_Content_Center);
-		BSPaginationLink link = page.createPageLink("AriaLabel");
+        link.add(new Span("&laquo;"));
 
-		link.add(new Span("&laquo;"));
+        link.getListItem().setDisabled();
 
-		link.getListItem()
-		    .setDisabled();
-
-		System.out.println(page.toString(true));
-	}
+        System.out.println(page.toString(true));
+    }
 }

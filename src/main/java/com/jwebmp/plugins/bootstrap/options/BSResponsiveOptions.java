@@ -29,80 +29,69 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @version 1.0
  * @since Oct 10, 2016
  */
-public enum BSResponsiveOptions
-		implements IBSComponentOptions
-{
-	Hidden("d-none"),
-	/**
-	 * Hide this component when small only
-	 */
-	Hidden_SM("d-sm-none"),
-	/**
-	 * Hide this component extra small only
-	 */
-	Hidden_XS("d-none"),
-	/**
-	 * Hide this component when medium
-	 */
-	Hidden_MD("d-md-none"),
-	/**
-	 * Hide this component when large
-	 */
-	Hidden_LG("d-lg-none"),
-	/**
-	 * Hide when XL
-	 */
-	Hidden_XL("d-xl-none"),
-	/**
-	 * Hide for XS and SM
-	 */
-	Hidden_XS_Down("d-none d-sm-block"),
-	/**
-	 * Hide for XS and SM
-	 */
-	Hidden_SM_Down("d-none d-md-block"),
-	/**
-	 * Hide for XS, SM and MD
-	 */
-	Hidden_MD_Down("d-none d-lg-block"),
-	/**
-	 * Only display on XL
-	 */
-	Hidden_LG_Down("d-none d-xl-block"),
-	;
+public enum BSResponsiveOptions implements IBSComponentOptions {
+    Hidden("d-none"),
+    /**
+     * Hide this component when small only
+     */
+    Hidden_SM("d-sm-none"),
+    /**
+     * Hide this component extra small only
+     */
+    Hidden_XS("d-none"),
+    /**
+     * Hide this component when medium
+     */
+    Hidden_MD("d-md-none"),
+    /**
+     * Hide this component when large
+     */
+    Hidden_LG("d-lg-none"),
+    /**
+     * Hide when XL
+     */
+    Hidden_XL("d-xl-none"),
+    /**
+     * Hide for XS and SM
+     */
+    Hidden_XS_Down("d-none d-sm-block"),
+    /**
+     * Hide for XS and SM
+     */
+    Hidden_SM_Down("d-none d-md-block"),
+    /**
+     * Hide for XS, SM and MD
+     */
+    Hidden_MD_Down("d-none d-lg-block"),
+    /**
+     * Only display on XL
+     */
+    Hidden_LG_Down("d-none d-xl-block"),
+    ;
 
-	private String newClasses;
+    private String newClasses;
 
-	BSResponsiveOptions()
-	{
+    BSResponsiveOptions() {}
 
-	}
+    BSResponsiveOptions(String newClasses) {
+        this.newClasses = newClasses;
+    }
 
-	BSResponsiveOptions(String newClasses)
-	{
-		this.newClasses = newClasses;
-	}
+    /**
+     * Replaces the text with its HTML class equivalent
+     *
+     * @return
+     */
+    @Override
+    public String toString() {
+        return getNewClasses().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+    }
 
-	/**
-	 * Replaces the text with its HTML class equivalent
-	 *
-	 * @return
-	 */
-	@Override
-	public String toString()
-	{
-		return getNewClasses().toLowerCase()
-		                      .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
-	}
+    public String getNewClasses() {
+        return newClasses;
+    }
 
-	public String getNewClasses()
-	{
-		return newClasses;
-	}
-
-	public void setNewClasses(String newClasses)
-	{
-		this.newClasses = newClasses;
-	}
-
+    public void setNewClasses(String newClasses) {
+        this.newClasses = newClasses;
+    }
 }

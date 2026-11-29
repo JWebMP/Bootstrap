@@ -17,64 +17,52 @@ import jakarta.validation.constraints.*;
  * @author GedMarc
  * @since 13 Jan 2017
  */
-public class BSNavDropDownItem<J extends BSNavDropDownItem<J>>
-		extends Link<J>
-{
-	/**
-	 * Constructs a new bootstrap drop down link item
-	 */
-	public BSNavDropDownItem()
-	{
-		super("#");
-		addClass("ngbDropdownItem");
-	}
+public class BSNavDropDownItem<J extends BSNavDropDownItem<J>> extends Link<J> {
+    /**
+     * Constructs a new bootstrap drop down link item
+     */
+    public BSNavDropDownItem() {
+        super("#");
+        addClass("ngbDropdownItem");
+    }
 
-	public BSNavDropDownItem(String text)
-	{
-		super(text);
-	}
+    public BSNavDropDownItem(String text) {
+        super(text);
+    }
 
-	/**
-	 * Set the style to active using the "active" class
-	 *
-	 * @param active
-	 *
-	 * @return
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setActive(boolean active)
-	{
-		if (active)
-		{
-			addClass(BSDefaultOptions.Active);
-		}
-		else
-		{
-			removeClass(BSDefaultOptions.Active);
-		}
-		return (J) this;
-	}
+    /**
+     * Set the style to active using the "active" class
+     *
+     * @param active
+     *
+     * @return
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setActive(boolean active) {
+        if (active) {
+            addClass(BSDefaultOptions.Active);
+        } else {
+            removeClass(BSDefaultOptions.Active);
+        }
+        return (J) this;
+    }
 
-	/**
-	 * Set the style to active using the "active" class
-	 *
-	 * @param disabled
-	 *
-	 * @return
-	 */
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setDisabled(boolean disabled)
-	{
-		if (disabled)
-		{
-			addClass(BSDefaultOptions.Disabled);
-		}
-		else
-		{
-			removeClass(BSDefaultOptions.Disabled);
-		}
-		return (J) this;
-	}
+    /**
+     * Set the style to active using the "active" class
+     *
+     * @param disabled
+     *
+     * @return
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setDisabled(boolean disabled) {
+        if (disabled) {
+            addClass(BSDefaultOptions.Disabled);
+        } else {
+            removeClass(BSDefaultOptions.Disabled);
+        }
+        return (J) this;
+    }
 }

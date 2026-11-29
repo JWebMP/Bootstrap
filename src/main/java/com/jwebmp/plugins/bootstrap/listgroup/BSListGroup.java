@@ -25,149 +25,136 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @version 1.0
  * @since 17 Jan 2017
  */
-@ComponentInformation(name = "Bootstrap ListGroup",
-		description = "List groups are a flexible and powerful component for displaying a series of content. List group items can be " +
-		              "modified and extended to support just about any content within. They can also be used as navigation with " +
-		              "the right modifier class.",
-		url = "https://v4-alpha.getbootstrap.com/components/list-group/",
-		wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
+@ComponentInformation(
+        name = "Bootstrap ListGroup",
+        description =
+                "List groups are a flexible and powerful component for displaying a series of content. List group items can be "
+                        + "modified and extended to support just about any content within. They can also be used as navigation with "
+                        + "the right modifier class.",
+        url = "https://v4-alpha.getbootstrap.com/components/list-group/",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
 public class BSListGroup<J extends BSListGroup<J>>
-		extends Div<BSListGroupChildren, BSListGroupAttributes, GlobalFeatures, BSListGroupEvents, J>
-		implements BSCardChildren, IBSListGroup<J>
-{
+        extends Div<BSListGroupChildren, BSListGroupAttributes, GlobalFeatures, BSListGroupEvents, J>
+        implements BSCardChildren, IBSListGroup<J> {
 
+    /**
+     * List group
+     * <p>
+     * List groups are a flexible and powerful component for displaying a series of content. List group items can be modified and extended
+     * to support just about any content within. They can also be
+     * used as navigation with the right modifier class.
+     */
+    public BSListGroup() {
+        setTag("ul");
+        addClass(BSListGroupOptions.List_Group);
+    }
 
-	/**
-	 * List group
-	 * <p>
-	 * List groups are a flexible and powerful component for displaying a series of content. List group items can be modified and extended
-	 * to support just about any content within. They can also be
-	 * used as navigation with the right modifier class.
-	 */
-	public BSListGroup()
-	{
-		setTag("ul");
-		addClass(BSListGroupOptions.List_Group);
-	}
+    /**
+     * The slimmer version
+     *
+     * @return
+     */
+    public IBSListGroup<J> asMe() {
+        return this;
+    }
 
-	/**
-	 * The slimmer version
-	 *
-	 * @return
-	 */
-	public IBSListGroup<J> asMe()
-	{
-		return this;
-	}
+    /**
+     * Adds a new button item to the list group
+     *
+     * @param text
+     *
+     * @return
+     */
+    @Override
+    @NotNull
+    public BSListGroupButtonItem<?> addButtonItem(String text) {
+        BSListGroupButtonItem<?> item = new BSListGroupButtonItem<>();
+        if (text != null) {
+            item.setText(text);
+        }
+        add(item);
+        return item;
+    }
 
-	/**
-	 * Adds a new button item to the list group
-	 *
-	 * @param text
-	 *
-	 * @return
-	 */
-	@Override
-	@NotNull
-	public BSListGroupButtonItem<?> addButtonItem(String text)
-	{
-		BSListGroupButtonItem<?> item = new BSListGroupButtonItem<>();
-		if (text != null)
-		{
-			item.setText(text);
-		}
-		add(item);
-		return item;
-	}
+    /**
+     * Adds a new button item to the list group
+     *
+     * @param text
+     *
+     * @return
+     */
+    @Override
+    @NotNull
+    public BSListGroupButtonItem<?> addButtonItem(ListItemChildren icon, String text) {
+        BSListGroupButtonItem<?> item = new BSListGroupButtonItem<>();
+        item.add(icon);
+        item.setRenderTextBeforeChildren(false);
+        if (text != null) {
+            item.setText(HTML_TAB + text);
+        }
+        add(item);
+        return item;
+    }
 
-	/**
-	 * Adds a new button item to the list group
-	 *
-	 * @param text
-	 *
-	 * @return
-	 */
-	@Override
-	@NotNull
-	public BSListGroupButtonItem<?> addButtonItem(ListItemChildren icon, String text)
-	{
-		BSListGroupButtonItem<?> item = new BSListGroupButtonItem<>();
-		item.add(icon);
-		item.setRenderTextBeforeChildren(false);
-		if (text != null)
-		{
-			item.setText(HTML_TAB + text);
-		}
-		add(item);
-		return item;
-	}
+    /**
+     * Adds a new link item to the list group
+     *
+     * @param text
+     *
+     * @return
+     */
+    @Override
+    @NotNull
+    public BSListGroupLinkItem<?> addLinkItem(String text) {
+        BSListGroupLinkItem<?> item = new BSListGroupLinkItem<>(text);
+        if (text != null) {
+            item.setText(text);
+        }
+        add(item);
+        return item;
+    }
 
-	/**
-	 * Adds a new link item to the list group
-	 *
-	 * @param text
-	 *
-	 * @return
-	 */
-	@Override
-	@NotNull
-	public BSListGroupLinkItem<?> addLinkItem(String text)
-	{
-		BSListGroupLinkItem<?> item = new BSListGroupLinkItem<>(text);
-		if (text != null)
-		{
-			item.setText(text);
-		}
-		add(item);
-		return item;
-	}
+    /**
+     * Adds a new listem item to the list group
+     *
+     * @param text
+     *
+     * @return
+     */
+    @Override
+    @NotNull
+    public BSListGroupListItem<?> addListItem(String text) {
+        BSListGroupListItem<?> item = new BSListGroupListItem<>();
+        if (text != null) {
+            item.setText(text);
+        }
+        add(item);
+        return item;
+    }
 
-	/**
-	 * Adds a new listem item to the list group
-	 *
-	 * @param text
-	 *
-	 * @return
-	 */
-	@Override
-	@NotNull
-	public BSListGroupListItem<?> addListItem(String text)
-	{
-		BSListGroupListItem<?> item = new BSListGroupListItem<>();
-		if (text != null)
-		{
-			item.setText(text);
-		}
-		add(item);
-		return item;
-	}
+    /**
+     * Flush
+     * Add .list-group-flush to remove some borders and rounded corners to render list group items edge-to-edge in a parent container (e
+     * .g.,
+     * cards).
+     *
+     * @return
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setFlush() {
+        addClass(BSListGroupOptions.List_Group_Flush);
+        return (J) this;
+    }
 
-	/**
-	 * Flush
-	 * Add .list-group-flush to remove some borders and rounded corners to render list group items edge-to-edge in a parent container (e
-	 * .g.,
-	 * cards).
-	 *
-	 * @return
-	 */
-	@Override
-	@SuppressWarnings("unchecked")
-	@NotNull
-	public J setFlush()
-	{
-		addClass(BSListGroupOptions.List_Group_Flush);
-		return (J) this;
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
-
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 }

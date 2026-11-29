@@ -14,33 +14,25 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @version 1.0
  * @since 31 Dec 2016
  */
-public enum BSPaginationSizingOptions
-		implements IBSComponentOptions
-{
-	/**
-	 * Sizing
-	 * <p>
-	 * Fancy larger or smaller pagination? Add .pagination-lg or .pagination-sm for additional sizes.
-	 */
-	Pagination_Lg,
-	/**
-	 * Sizing
-	 * <p>
-	 * Fancy larger or smaller pagination? Add .pagination-lg or .pagination-sm for additional sizes.
-	 */
-	Pagination_Sm,
-	;
+public enum BSPaginationSizingOptions implements IBSComponentOptions {
+    /**
+     * Sizing
+     * <p>
+     * Fancy larger or smaller pagination? Add .pagination-lg or .pagination-sm for additional sizes.
+     */
+    Pagination_Lg,
+    /**
+     * Sizing
+     * <p>
+     * Fancy larger or smaller pagination? Add .pagination-lg or .pagination-sm for additional sizes.
+     */
+    Pagination_Sm,
+    ;
 
-	BSPaginationSizingOptions()
-	{
+    BSPaginationSizingOptions() {}
 
-	}
-
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
-	}
-
+    @Override
+    public String toString() {
+        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+    }
 }

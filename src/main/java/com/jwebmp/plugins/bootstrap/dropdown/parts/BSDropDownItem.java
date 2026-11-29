@@ -13,11 +13,8 @@ import java.util.Set;
  */
 @NgImportReference(value = "NgbDropdownItem", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportModule("NgbDropdownItem")
-public class BSDropDownItem<J extends BSDropDownItem<J>>
-        extends DivSimple<J> implements INgComponent<J>
-{
-    public BSDropDownItem()
-    {
+public class BSDropDownItem<J extends BSDropDownItem<J>> extends DivSimple<J> implements INgComponent<J> {
+    public BSDropDownItem() {
         setTag("button");
         addAttribute("ngbDropdownItem", "");
     }

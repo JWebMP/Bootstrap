@@ -17,9 +17,7 @@ import java.util.Optional;
  *
  * @param <J>
  */
-public class DefaultCard<J extends DefaultCard<J>>
-        extends BSCard<J>
-{
+public class DefaultCard<J extends DefaultCard<J>> extends BSCard<J> {
     private BSCardHeader<?> containerHeader;
 
     private BSCardImageTop cardImageTop;
@@ -39,18 +37,16 @@ public class DefaultCard<J extends DefaultCard<J>>
     private Optional<String> cardSubTitle;
     private Optional<LocalDateTime> cardDate;
 
-    public DefaultCard()
-    {
+    public DefaultCard() {
         this(null);
     }
 
-    public DefaultCard(String headerText)
-    {
+    public DefaultCard(String headerText) {
         this(headerText, null, null, null, null);
     }
 
-    public DefaultCard(String headerText, String cardImage, String cardTitle, String cardSubTitle, LocalDateTime cardDate)
-    {
+    public DefaultCard(
+            String headerText, String cardImage, String cardTitle, String cardSubTitle, LocalDateTime cardDate) {
         this.headerText = Optional.ofNullable(headerText);
         this.cardImage = Optional.ofNullable(cardImage);
         this.cardTitle = Optional.ofNullable(cardTitle);
@@ -58,8 +54,7 @@ public class DefaultCard<J extends DefaultCard<J>>
         this.cardDate = Optional.ofNullable(cardDate);
     }
 
-    public DefaultCard(String headerText, String cardImage)
-    {
+    public DefaultCard(String headerText, String cardImage) {
         this(headerText, cardImage, null, null, null);
     }
 
@@ -70,8 +65,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      * @param cardImage
      * @param cardTitle
      */
-    public DefaultCard(String headerText, String cardImage, String cardTitle)
-    {
+    public DefaultCard(String headerText, String cardImage, String cardTitle) {
         this(headerText, cardImage, cardTitle, null, null);
     }
 
@@ -83,21 +77,17 @@ public class DefaultCard<J extends DefaultCard<J>>
      * @param cardTitle
      * @param cardSubTitle
      */
-    public DefaultCard(String headerText, String cardImage, String cardTitle, String cardSubTitle)
-    {
+    public DefaultCard(String headerText, String cardImage, String cardTitle, String cardSubTitle) {
         this(headerText, cardImage, cardTitle, cardSubTitle, null);
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
+    protected void init() {
+        if (!isInitialized()) {
             buildHeader();
             buildCardTitle();
             buildCardLinks();
-            if (contentBlock != null)
-            {
+            if (contentBlock != null) {
                 add(contentBlock);
             }
             buildFooter();
@@ -105,22 +95,17 @@ public class DefaultCard<J extends DefaultCard<J>>
         super.init();
     }
 
-    private void buildHeader()
-    {
-        if (cardImageTop != null)
-        {
+    private void buildHeader() {
+        if (cardImageTop != null) {
             add(cardImageTop);
         }
 
-        if (headerText.isPresent() && containerHeader == null)
-        {
+        if (headerText.isPresent() && containerHeader == null) {
             containerHeader = new BSCardHeader<>();
         }
 
-        if (containerHeader != null)
-        {
-            if (headerText.isPresent())
-            {
+        if (containerHeader != null) {
+            if (headerText.isPresent()) {
                 H1 heading = new H1(headerText.get());
                 containerHeader.add(heading);
             }
@@ -129,74 +114,57 @@ public class DefaultCard<J extends DefaultCard<J>>
     }
 
     @SuppressWarnings("unchecked")
-    private void buildCardTitle()
-    {
-        if (cardImage.isPresent())
-        {
+    private void buildCardTitle() {
+        if (cardImage.isPresent()) {
             cardImageTop = new BSCardImageTop(cardImage.get());
             add(cardImageTop);
         }
 
-        if (cardImageOverlay != null && cardImageOverlay.isPresent())
-        {
+        if (cardImageOverlay != null && cardImageOverlay.isPresent()) {
             add(cardImageOverlay.get());
         }
 
-        if (cardTitle.isPresent() || cardSubTitle.isPresent())
-        {
-            if (contentBlock == null)
-            {
+        if (cardTitle.isPresent() || cardSubTitle.isPresent()) {
+            if (contentBlock == null) {
                 contentBlock = new BSCardBody<>();
             }
-            if (cardTitle.isPresent())
-            {
+            if (cardTitle.isPresent()) {
                 BSCardTitle innerTitle = new BSCardTitle<>();
                 innerTitle.setText(cardTitle.get());
                 contentBlock.add(innerTitle);
             }
 
-            if (cardSubTitle.isPresent())
-            {
+            if (cardSubTitle.isPresent()) {
                 BSCardSubtitle innerSubTitle = new BSCardSubtitle<>();
                 innerSubTitle.setText(cardSubTitle.get());
                 contentBlock.add(innerSubTitle);
             }
         }
 
-        if (contentBlock != null && !contentBlock.getChildren()
-                                                 .isEmpty())
-        {
+        if (contentBlock != null && !contentBlock.getChildren().isEmpty()) {
             add(contentBlock);
         }
     }
 
     @SuppressWarnings("unchecked")
-    private void buildCardLinks()
-    {
-        if (!getCardLinks().isEmpty())
-        {
-            if (contentBlock == null)
-            {
+    private void buildCardLinks() {
+        if (!getCardLinks().isEmpty()) {
+            if (contentBlock == null) {
                 contentBlock = new BSCardBody<>();
                 add(contentBlock);
             }
-            for (BSCardLink link : getCardLinks())
-            {
+            for (BSCardLink link : getCardLinks()) {
                 contentBlock.add(link);
             }
         }
     }
 
-    private void buildFooter()
-    {
-        if (cardDate.isPresent() || getFooterText() != null)
-        {
-            if (footerBlock == null)
-            {
+    private void buildFooter() {
+        if (cardDate.isPresent() || getFooterText() != null) {
+            if (footerBlock == null) {
                 footerBlock = new BSCardFooter<>();
             }
-            if (footerText != null && footerText.isPresent())
-            {
+            if (footerText != null && footerText.isPresent()) {
                 footerBlock.add(footerText.get());
                 add(footerBlock);
                 footerBlock.addClass(BSTypographyOptions.Text_Muted);
@@ -212,10 +180,8 @@ public class DefaultCard<J extends DefaultCard<J>>
      * @return
      */
     @NotNull
-    public List<BSCardLink> getCardLinks()
-    {
-        if (cardLinks == null)
-        {
+    public List<BSCardLink> getCardLinks() {
+        if (cardLinks == null) {
             cardLinks = new ArrayList<>();
         }
         return cardLinks;
@@ -229,8 +195,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setCardLinks(List<BSCardLink> cardLinks)
-    {
+    public J setCardLinks(List<BSCardLink> cardLinks) {
         this.cardLinks = cardLinks;
         return (J) this;
     }
@@ -240,11 +205,8 @@ public class DefaultCard<J extends DefaultCard<J>>
      *
      * @return
      */
-
-    public String getFooterText()
-    {
-        if (footerText == null)
-        {
+    public String getFooterText() {
+        if (footerText == null) {
             return null;
         }
         return footerText.orElse(null);
@@ -258,8 +220,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setFooterText(String footerText)
-    {
+    public J setFooterText(String footerText) {
         this.footerText = Optional.ofNullable(footerText);
         return (J) this;
     }
@@ -268,10 +229,8 @@ public class DefaultCard<J extends DefaultCard<J>>
      * returns the content block
      */
     @NotNull
-    public BSCardBody getCardBody()
-    {
-        if (cardBody == null)
-        {
+    public BSCardBody getCardBody() {
+        if (cardBody == null) {
             cardBody = new BSCardBody<>();
             contentBlock = cardBody;
         }
@@ -283,10 +242,8 @@ public class DefaultCard<J extends DefaultCard<J>>
      *
      * @return
      */
-    public BSCardHeader<?> getContainerHeader()
-    {
-        if (containerHeader == null)
-        {
+    public BSCardHeader<?> getContainerHeader() {
+        if (containerHeader == null) {
             containerHeader = new BSCardHeader<>();
         }
         return containerHeader;
@@ -300,8 +257,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setContainerHeader(BSCardHeader containerHeader)
-    {
+    public J setContainerHeader(BSCardHeader containerHeader) {
         this.containerHeader = containerHeader;
         return (J) this;
     }
@@ -311,10 +267,8 @@ public class DefaultCard<J extends DefaultCard<J>>
      *
      * @return
      */
-    public BSCardImageTop getCardImageTop()
-    {
-        if (cardImageTop == null)
-        {
+    public BSCardImageTop getCardImageTop() {
+        if (cardImageTop == null) {
             cardImageTop = new BSCardImageTop<>();
         }
         return cardImageTop;
@@ -328,8 +282,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setCardImageTop(BSCardImageTop cardImageTop)
-    {
+    public J setCardImageTop(BSCardImageTop cardImageTop) {
         this.cardImageTop = cardImageTop;
         return (J) this;
     }
@@ -342,8 +295,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setContentBlock(BSCardBody contentBlock)
-    {
+    public J setContentBlock(BSCardBody contentBlock) {
         this.contentBlock = contentBlock;
         return (J) this;
     }
@@ -354,10 +306,8 @@ public class DefaultCard<J extends DefaultCard<J>>
      * @return
      */
     @NotNull
-    public BSCardFooter getFooterBlock()
-    {
-        if (footerBlock == null)
-        {
+    public BSCardFooter getFooterBlock() {
+        if (footerBlock == null) {
             footerBlock = new BSCardFooter<>();
         }
         return footerBlock;
@@ -371,8 +321,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setFooterBlock(BSCardFooter footerBlock)
-    {
+    public J setFooterBlock(BSCardFooter footerBlock) {
         this.footerBlock = footerBlock;
         return (J) this;
     }
@@ -382,8 +331,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      *
      * @return
      */
-    public String getHeaderText()
-    {
+    public String getHeaderText() {
         return headerText.orElse(null);
     }
 
@@ -395,8 +343,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setHeaderText(String headerText)
-    {
+    public J setHeaderText(String headerText) {
         this.headerText = Optional.ofNullable(headerText);
         return (J) this;
     }
@@ -406,8 +353,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      *
      * @return
      */
-    public Optional<String> getCardImage()
-    {
+    public Optional<String> getCardImage() {
         return cardImage;
     }
 
@@ -419,14 +365,12 @@ public class DefaultCard<J extends DefaultCard<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setCardImage(String cardImage)
-    {
+    public J setCardImage(String cardImage) {
         this.cardImage = Optional.ofNullable(cardImage);
         return (J) this;
     }
 
-    public Optional<BSCardImageOverlay> getCardImageOverlay()
-    {
+    public Optional<BSCardImageOverlay> getCardImageOverlay() {
         return cardImageOverlay;
     }
 
@@ -437,8 +381,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      * @return
      */
     @SuppressWarnings("unchecked")
-    public J setCardImageOverlay(BSCardImageOverlay cardImageOverlay)
-    {
+    public J setCardImageOverlay(BSCardImageOverlay cardImageOverlay) {
         this.cardImageOverlay = Optional.ofNullable(cardImageOverlay);
         return (J) this;
     }
@@ -448,8 +391,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      *
      * @return
      */
-    public Optional<String> getCardTitle()
-    {
+    public Optional<String> getCardTitle() {
         return cardTitle;
     }
 
@@ -461,8 +403,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setCardTitle(String cardTitle)
-    {
+    public J setCardTitle(String cardTitle) {
         this.cardTitle = Optional.ofNullable(cardTitle);
         return (J) this;
     }
@@ -472,8 +413,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      *
      * @return
      */
-    public Optional<String> getCardSubTitle()
-    {
+    public Optional<String> getCardSubTitle() {
         return cardSubTitle;
     }
 
@@ -485,8 +425,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setCardSubTitle(String cardSubTitle)
-    {
+    public J setCardSubTitle(String cardSubTitle) {
         this.cardSubTitle = Optional.ofNullable(cardSubTitle);
         return (J) this;
     }
@@ -496,8 +435,7 @@ public class DefaultCard<J extends DefaultCard<J>>
      *
      * @return
      */
-    public Optional<LocalDateTime> getCardDate()
-    {
+    public Optional<LocalDateTime> getCardDate() {
         return cardDate;
     }
 
@@ -507,21 +445,18 @@ public class DefaultCard<J extends DefaultCard<J>>
      * @return
      */
     @SuppressWarnings("unchecked")
-    public J setCardDate(LocalDateTime cardDate)
-    {
+    public J setCardDate(LocalDateTime cardDate) {
         this.cardDate = Optional.ofNullable(cardDate);
         return (J) this;
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 }

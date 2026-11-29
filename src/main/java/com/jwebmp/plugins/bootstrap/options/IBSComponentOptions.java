@@ -9,22 +9,20 @@ import com.jwebmp.core.base.interfaces.ICssClassName;
  * @since 2016/10/10
  */
 @FunctionalInterface
-public interface IBSComponentOptions
-		extends ICssClassName
-{
+public interface IBSComponentOptions extends ICssClassName {
 
-	/**
-	 * Replaces the text with its HTML class equivalent
-	 *
-	 * @return
-	 */
-	@Override
-	String toString();
+    /**
+     * Replaces the text with its HTML class equivalent
+     *
+     * @return
+     */
+    @Override
+    String toString();
 
-	/**
-	 * Default name method for enumerations
-	 *
-	 * @return
-	 */
-	String name();
+    /**
+     * Default name method for enumerations
+     *
+     * @return
+     */
+    String name();
 }

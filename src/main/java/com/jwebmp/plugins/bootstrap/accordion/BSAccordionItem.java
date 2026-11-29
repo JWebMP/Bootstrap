@@ -11,28 +11,22 @@ import java.util.Set;
 @NgImportReference(value = "NgbAccordionButton", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportModule("NgbAccordionItem")
 @NgImportModule("NgbAccordionButton")
-public class BSAccordionItem<J extends BSAccordionItem<J>> extends DivSimple<J> implements BSAccordionChildren,
-        INgComponent<J>
-{
+public class BSAccordionItem<J extends BSAccordionItem<J>> extends DivSimple<J>
+        implements BSAccordionChildren, INgComponent<J> {
     private boolean active;
     private boolean destroyOnHide;
 
     private BSAccordionPanelHeader<?> header;
     private BSAccordionPanelContent<?> content;
 
-
-    public BSAccordionItem()
-    {
+    public BSAccordionItem() {
         addAttribute("ngbAccordionItem", "");
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
-            if (destroyOnHide)
-            {
+    protected void init() {
+        if (!isInitialized()) {
+            if (destroyOnHide) {
                 addAttribute("[destroyOnHide]", "true");
             }
             add(header);
@@ -41,37 +35,30 @@ public class BSAccordionItem<J extends BSAccordionItem<J>> extends DivSimple<J> 
         super.init();
     }
 
-
-    public boolean isActive()
-    {
+    public boolean isActive() {
         return active;
     }
 
-    public J setActive(boolean active)
-    {
+    public J setActive(boolean active) {
         this.active = active;
         return (J) this;
     }
 
-    public J addHeader(BSAccordionPanelHeader<?> header)
-    {
+    public J addHeader(BSAccordionPanelHeader<?> header) {
         this.header = header;
         return (J) this;
     }
 
-    public J addContent(BSAccordionPanelContent<?> content)
-    {
+    public J addContent(BSAccordionPanelContent<?> content) {
         this.content = content;
         return (J) this;
     }
 
-    public boolean isDestroyOnHide()
-    {
+    public boolean isDestroyOnHide() {
         return destroyOnHide;
     }
 
-    public J setDestroyOnHide(boolean destroyOnHide)
-    {
+    public J setDestroyOnHide(boolean destroyOnHide) {
         this.destroyOnHide = destroyOnHide;
         return (J) this;
     }

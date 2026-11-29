@@ -9,26 +9,22 @@ import com.jwebmp.plugins.bootstrap.options.BSTableOptions;
  *
  * @param <J>
  */
-public class BSTableRow<J extends BSTableRow<J>>
-		extends TableRow<J>
-{
-	/**
-	 * Creates a table row class with the given context
-	 *
-	 * @param tableRowClass
-	 */
-	public BSTableRow(BSTableOptions tableRowClass)
-	{
-		addClass(tableRowClass);
-	}
+public class BSTableRow<J extends BSTableRow<J>> extends TableRow<J> {
+    /**
+     * Creates a table row class with the given context
+     *
+     * @param tableRowClass
+     */
+    public BSTableRow(BSTableOptions tableRowClass) {
+        addClass(tableRowClass);
+    }
 
-	/**
-	 * Creates a table row class with the given context
-	 *
-	 * @param tableRowClass
-	 */
-	public BSTableRow(BSBackgroundOptions tableRowClass)
-	{
-		addClass(tableRowClass);
-	}
+    /**
+     * Creates a table row class with the given context
+     *
+     * @param tableRowClass
+     */
+    public BSTableRow(BSBackgroundOptions tableRowClass) {
+        addClass(tableRowClass);
+    }
 }

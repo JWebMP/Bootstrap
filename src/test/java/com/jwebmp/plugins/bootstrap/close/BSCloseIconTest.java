@@ -22,97 +22,83 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class BSCloseIconTest
+public class BSCloseIconTest {
 
-{
+    public BSCloseIconTest() {}
 
-	public BSCloseIconTest()
-	{
-	}
+    @Test
+    public void test() {
+        BSCloseIcon icon = new BSCloseIcon<>();
+        icon.setID("icon");
+        icon.getCloseIcon().setID("closeIcon");
+        System.out.println(icon.toString(true));
+        Assertions.assertEquals(
+                "<button aria-label=\"Close\" class=\"close\" id=\"icon\" type=\"button\">\n"
+                        + "	<span aria-hidden=\"true\" "
+                        + "id=\"closeIcon\">&times;</span>\n"
+                        + "</button>",
+                icon.toString(true));
+    }
 
-	@Test
-	public void test()
-	{
-		BSCloseIcon icon = new BSCloseIcon<>();
-		icon.setID("icon");
-		icon.getCloseIcon()
-		    .setID("closeIcon");
-		System.out.println(icon.toString(true));
-		Assertions.assertEquals(
-				"<button aria-label=\"Close\" class=\"close\" id=\"icon\" type=\"button\">\n" +
-				"	<span aria-hidden=\"true\" " +
-				"id=\"closeIcon\">&times;</span>\n" +
-				"</button>",
-				icon.toString(true));
-	}
+    @Test
+    public void testSetAriaLabel() {
+        BSCloseIcon icon = new BSCloseIcon<>();
+        icon.setID("icon");
+        icon.getCloseIcon().setID("closeIcon");
+        icon.setAriaLabel("aria label");
+        System.out.println(icon.toString(true));
+        Assertions.assertEquals(
+                "<button aria-label=\"aria label\" class=\"close\" id=\"icon\" type=\"button\">\n"
+                        + "	<span aria-hidden=\"true\" "
+                        + "id=\"closeIcon\">&times;</span>\n"
+                        + "</button>",
+                icon.toString(true));
+    }
 
-	@Test
-	public void testSetAriaLabel()
-	{
-		BSCloseIcon icon = new BSCloseIcon<>();
-		icon.setID("icon");
-		icon.getCloseIcon()
-		    .setID("closeIcon");
-		icon.setAriaLabel("aria label");
-		System.out.println(icon.toString(true));
-		Assertions.assertEquals(
-				"<button aria-label=\"aria label\" class=\"close\" id=\"icon\" type=\"button\">\n" +
-				"	<span aria-hidden=\"true\" " +
-				"id=\"closeIcon\">&times;</span>\n" +
-				"</button>",
-				icon.toString(true));
-	}
+    @Test
+    public void testGetCloseIcon() {
+        BSCloseIcon icon = new BSCloseIcon<>();
+        icon.setID("icon");
+        icon.getCloseIcon().setID("closeIcon");
+        icon.setAriaLabel("aria label");
+        System.out.println(icon.toString(true));
+        Assertions.assertEquals(
+                "<button aria-label=\"aria label\" class=\"close\" id=\"icon\" type=\"button\">\n"
+                        + "	<span aria-hidden=\"true\" "
+                        + "id=\"closeIcon\">&times;</span>\n"
+                        + "</button>",
+                icon.toString(true));
+    }
 
-	@Test
-	public void testGetCloseIcon()
-	{
-		BSCloseIcon icon = new BSCloseIcon<>();
-		icon.setID("icon");
-		icon.getCloseIcon()
-		    .setID("closeIcon");
-		icon.setAriaLabel("aria label");
-		System.out.println(icon.toString(true));
-		Assertions.assertEquals(
-				"<button aria-label=\"aria label\" class=\"close\" id=\"icon\" type=\"button\">\n" +
-				"	<span aria-hidden=\"true\" " +
-				"id=\"closeIcon\">&times;</span>\n" +
-				"</button>",
-				icon.toString(true));
-	}
+    @Test
+    public void testGetCloseIconText() {
+        BSCloseIcon icon = new BSCloseIcon<>();
+        icon.setID("icon");
+        icon.getCloseIcon().setID("closeIcon");
+        icon.setAriaLabel("aria label");
+        icon.setCloseIconText("newText");
+        System.out.println(icon.toString(true));
+        Assertions.assertEquals(
+                "<button aria-label=\"aria label\" class=\"close\" id=\"icon\" type=\"button\">\n"
+                        + "	<span aria-hidden=\"true\" "
+                        + "id=\"closeIcon\">newText</span>\n"
+                        + "</button>",
+                icon.toString(true));
+    }
 
-	@Test
-	public void testGetCloseIconText()
-	{
-		BSCloseIcon icon = new BSCloseIcon<>();
-		icon.setID("icon");
-		icon.getCloseIcon()
-		    .setID("closeIcon");
-		icon.setAriaLabel("aria label");
-		icon.setCloseIconText("newText");
-		System.out.println(icon.toString(true));
-		Assertions.assertEquals(
-				"<button aria-label=\"aria label\" class=\"close\" id=\"icon\" type=\"button\">\n" +
-				"	<span aria-hidden=\"true\" " +
-				"id=\"closeIcon\">newText</span>\n" +
-				"</button>",
-				icon.toString(true));
-	}
-
-	@Test
-	public void testJSON()
-	{
-		BSCloseIcon icon = new BSCloseIcon<>();
-		icon.setID("icon");
-		icon.getCloseIcon()
-		    .setID("closeIcon");
-		icon.setAriaLabel("aria label");
-		icon.setCloseIconText("newText");
-		System.out.println(icon.toString());
-		Assertions.assertEquals(
-				"<button aria-label=\"aria label\" class=\"close\" id=\"icon\" type=\"button\">\n" +
-				"	<span aria-hidden=\"true\" " +
-				"id=\"closeIcon\">newText</span>\n" +
-				"</button>",
-				icon.toString(true));
-	}
+    @Test
+    public void testJSON() {
+        BSCloseIcon icon = new BSCloseIcon<>();
+        icon.setID("icon");
+        icon.getCloseIcon().setID("closeIcon");
+        icon.setAriaLabel("aria label");
+        icon.setCloseIconText("newText");
+        System.out.println(icon.toString());
+        Assertions.assertEquals(
+                "<button aria-label=\"aria label\" class=\"close\" id=\"icon\" type=\"button\">\n"
+                        + "	<span aria-hidden=\"true\" "
+                        + "id=\"closeIcon\">newText</span>\n"
+                        + "</button>",
+                icon.toString(true));
+    }
 }

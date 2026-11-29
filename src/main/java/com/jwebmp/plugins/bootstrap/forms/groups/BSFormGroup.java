@@ -44,8 +44,7 @@ import static com.jwebmp.plugins.bootstrap.options.BSTypographyOptions.Text_Mute
 @Log
 public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
         extends Div<GlobalChildren, BSFormGroupAttributes, GlobalFeatures, GlobalEvents, J>
-        implements BSFormChildren, IBSFormGroup<J, I>, FormChildren, BSRowChildren
-{
+        implements BSFormChildren, IBSFormGroup<J, I>, FormChildren, BSRowChildren {
     /**
      * The label
      */
@@ -72,8 +71,7 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
     /**
      * Constructs a new BS Form Group
      */
-    public BSFormGroup()
-    {
+    public BSFormGroup() {
         addClass(BSFormGroupOptions.Form_Group);
     }
 
@@ -82,12 +80,9 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
      *
      * @return
      */
-
     @NotNull
-    public AngularFormMessages<?> getMessages()
-    {
-        if (messages == null)
-        {
+    public AngularFormMessages<?> getMessages() {
+        if (messages == null) {
             messages = new AngularFormMessages<>(getInput());
         }
 
@@ -102,41 +97,33 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
      * @param messages
      * @return
      */
-
     @SuppressWarnings("unchecked")
     @NotNull
-    protected J setMessages(AngularFormMessages<?> messages)
-    {
+    protected J setMessages(AngularFormMessages<?> messages) {
         this.messages = messages;
         return (J) this;
     }
-
 
     /**
      * The slimmer neater version
      *
      * @return
      */
-    public IBSFormGroup<J, I> asMe()
-    {
+    public IBSFormGroup<J, I> asMe() {
         return this;
     }
 
     @Override
     @NotNull
-    public BSFormLabel<?> addLabel(String text)
-    {
-        if (label != null)
-        {
+    public BSFormLabel<?> addLabel(String text) {
+        if (label != null) {
             remove(label);
         }
-        if (label == null)
-        {
+        if (label == null) {
             label = new BSFormLabel<>();
         }
         label.setText(text);
-        if (addLabel)
-        {
+        if (addLabel) {
             add(label);
         }
         return label;
@@ -144,15 +131,12 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
 
     @Override
     @NotNull
-    public BSFormLabel<?> addLabel(BSFormLabel<?> text)
-    {
-        if (label != null)
-        {
+    public BSFormLabel<?> addLabel(BSFormLabel<?> text) {
+        if (label != null) {
             remove(label);
         }
         label = text;
-        if (addLabel)
-        {
+        if (addLabel) {
             add(label);
         }
         return label;
@@ -160,33 +144,25 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
 
     @Override
     @NotNull
-    public I setInput(@NotNull I inputComponent)
-    {
-        if (input != null)
-        {
+    public I setInput(@NotNull I inputComponent) {
+        if (input != null) {
             remove(input);
         }
-        if (addInput)
-        {
+        if (addInput) {
             add(inputComponent);
         }
         input = inputComponent;
 
-        if (addInput)
-        {
-            if (inputComponent != null)
-            {
-                if (!(inputComponent instanceof InputFileType))
-                {
+        if (addInput) {
+            if (inputComponent != null) {
+                if (!(inputComponent instanceof InputFileType)) {
                     inputComponent.addClass(BSFormGroupOptions.Form_Control);
                 }
             }
         }
 
-        if (label != null)
-        {
-            if (inputComponent != null)
-            {
+        if (label != null) {
+            if (inputComponent != null) {
                 inputComponent.addAttribute(GlobalAttributes.Aria_Describedby, label.getID());
                 label.setForInputComponent(inputComponent);
             }
@@ -206,15 +182,11 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public J addSuccessFeedback(String feedback, boolean inline)
-    {
+    public J addSuccessFeedback(String feedback, boolean inline) {
         IComponentHierarchyBase<GlobalChildren, ?> component;
-        if (inline)
-        {
+        if (inline) {
             component = new Span<>();
-        }
-        else
-        {
+        } else {
             component = new Div<>();
         }
         component.add(new Paragraph<>(feedback).setTextOnly(true));
@@ -229,10 +201,8 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
      * @return
      */
     @Override
-    public BSForm<?> getForm()
-    {
-        if (form == null)
-        {
+    public BSForm<?> getForm() {
+        if (form == null) {
             form = new BSForm<>(GUIDGenerator.generateGuid(), null);
         }
         return form;
@@ -247,14 +217,12 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setForm(BSForm<?> form)
-    {
+    public J setForm(BSForm<?> form) {
         this.form = form;
         return (J) this;
     }
 
-    public I getInputRaw()
-    {
+    public I getInputRaw() {
         return input;
     }
 
@@ -266,10 +234,8 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public I getInput()
-    {
-        if (input == null)
-        {
+    public I getInput() {
+        if (input == null) {
             input = (I) new InputCheckBoxType<>();
         }
         return input;
@@ -284,8 +250,7 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public J addHelpText(String text)
-    {
+    public J addHelpText(String text) {
         SmallText<?> smallText = new SmallText<>(text);
         smallText.addClass(Form_Text);
         smallText.addClass(Text_Muted);
@@ -302,34 +267,29 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
     @Override
     @NotNull
     @SuppressWarnings("unchecked")
-    public J addHelpText(IComponentHierarchyBase<?, ?> text)
-    {
+    public J addHelpText(IComponentHierarchyBase<?, ?> text) {
         text.addClass(Form_Text);
         text.addClass(Text_Muted);
         add(text);
         return (J) this;
     }
 
-
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addMessage(@NotNull InputErrorValidations forError, String message, boolean inline)
-    {
-        getMessages().addMessage(forError, message)
-                     .addClass("invalid-feedback");
-		/*getMessages().addMessage(forError, message, inline)
-		             .addClass("invalid-feedback");*/
+    public J addMessage(@NotNull InputErrorValidations forError, String message, boolean inline) {
+        getMessages().addMessage(forError, message).addClass("invalid-feedback");
+        /*getMessages().addMessage(forError, message, inline)
+        .addClass("invalid-feedback");*/
         return (J) this;
     }
 
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addMessage(@NotNull InputErrorValidations forError, String message)
-    {
+    public J addMessage(@NotNull InputErrorValidations forError, String message) {
         getMessages().addMessage(forError, message);
-        //getMessages().addMessage(forError, message, false);
+        // getMessages().addMessage(forError, message, false);
         return (J) this;
     }
 
@@ -339,8 +299,7 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
      * @return
      */
     @Override
-    public CompassPoints getMessagePlacement()
-    {
+    public CompassPoints getMessagePlacement() {
         return messagePlacement;
     }
 
@@ -353,8 +312,7 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setMessagePlacement(@NotNull CompassPoints messagePlacement)
-    {
+    public J setMessagePlacement(@NotNull CompassPoints messagePlacement) {
         this.messagePlacement = messagePlacement;
         return (J) this;
     }
@@ -367,10 +325,8 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setSize(BSFormGroupSizes size)
-    {
-        if (input == null)
-        {
+    public J setSize(BSFormGroupSizes size) {
+        if (input == null) {
             throw new UnsupportedOperationException("Unable to set the size of an input that doesn't exist...");
         }
         addClass(size);
@@ -387,18 +343,13 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setReadOnly(boolean readOnly)
-    {
-        if (getInput() == null)
-        {
+    public J setReadOnly(boolean readOnly) {
+        if (getInput() == null) {
             throw new UnsupportedOperationException("Can't set read only on a non-existent input.....");
         }
-        if (readOnly)
-        {
+        if (readOnly) {
             getInput().addAttribute(BSFormGroupAttributes.ReadOnly.toString(), StaticStrings.STRING_EMPTY);
-        }
-        else
-        {
+        } else {
             getInput().removeAttribute(BSFormGroupAttributes.ReadOnly.toString());
         }
         return (J) this;
@@ -415,20 +366,15 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setPlainText(boolean asPlainText)
-    {
-        if (getInput() == null)
-        {
+    public J setPlainText(boolean asPlainText) {
+        if (getInput() == null) {
             throw new UnsupportedOperationException("Can't set plain text on a non-existent input.....");
         }
 
-        if (asPlainText)
-        {
+        if (asPlainText) {
             getInput().removeClass(BSFormGroupOptions.Form_Control);
             getInput().addClass(BSFormGroupOptions.Form_Control_PlainText);
-        }
-        else
-        {
+        } else {
             getInput().addClass(BSFormGroupOptions.Form_Control);
             getInput().removeClass(BSFormGroupOptions.Form_Control_PlainText);
         }
@@ -452,33 +398,25 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
     @Override
     @SuppressWarnings("unchecked")
     @NotNull
-    public J asHorizontalLayout(BSColumnOptions labelSpan, BSColumnOptions inputSpan)
-    {
-        if (getInput() == null)
-        {
+    public J asHorizontalLayout(BSColumnOptions labelSpan, BSColumnOptions inputSpan) {
+        if (getInput() == null) {
             throw new UnsupportedOperationException("Can't set as horizontal layout until at least the input is set");
         }
-        if (getLabel() == null)
-        {
-            BSFormGroup.log.warning("Label span set where no label exists. Make sure to add the label before setting as horizontal layout or it may " + "appear funny.");
-        }
-        else
-        {
+        if (getLabel() == null) {
+            BSFormGroup.log.warning(
+                    "Label span set where no label exists. Make sure to add the label before setting as horizontal layout or it may "
+                            + "appear funny.");
+        } else {
             getLabel().addClass(labelSpan);
             getLabel().addClass(BSComponentFormOptions.Col_Form_Label);
         }
-        getInput().getClasses()
-                  .forEach(a ->
-                           {
-                               if (a.contains("form-control-lg"))
-                               {
-                                   getLabel().addClass("col-form-label-lg");
-                               }
-                               else if (a.contains("form-control-sm"))
-                               {
-                                   getLabel().addClass("col-form-label-sm");
-                               }
-                           });
+        getInput().getClasses().forEach(a -> {
+            if (a.contains("form-control-lg")) {
+                getLabel().addClass("col-form-label-lg");
+            } else if (a.contains("form-control-sm")) {
+                getLabel().addClass("col-form-label-sm");
+            }
+        });
         addClass(Row);
         getInput().addClass(inputSpan);
 
@@ -491,11 +429,8 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
      * @return
      */
     @Override
-
-    public BSFormLabel<?> getLabel()
-    {
-        if (label == null)
-        {
+    public BSFormLabel<?> getLabel() {
+        if (label == null) {
             label = new BSFormLabel<>();
             //	label.addClass("custom-control-label");
             label.setForInputComponent(getInput());
@@ -503,40 +438,33 @@ public class BSFormGroup<J extends BSFormGroup<J, I>, I extends Input<?, ?>>
         return label;
     }
 
-    public boolean isAddInput()
-    {
+    public boolean isAddInput() {
         return addInput;
     }
 
     @SuppressWarnings("unchecked")
-    public J setAddInput(boolean addInput)
-    {
+    public J setAddInput(boolean addInput) {
         this.addInput = addInput;
         return (J) this;
     }
 
-    public boolean isAddLabel()
-    {
+    public boolean isAddLabel() {
         return addLabel;
     }
 
     @SuppressWarnings("unchecked")
-    public J setAddLabel(boolean addLabel)
-    {
+    public J setAddLabel(boolean addLabel) {
         this.addLabel = addLabel;
         return (J) this;
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 }
-

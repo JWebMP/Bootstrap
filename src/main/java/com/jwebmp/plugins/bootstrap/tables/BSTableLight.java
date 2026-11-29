@@ -7,14 +7,11 @@ import com.jwebmp.plugins.bootstrap.options.BSTableOptions;
  *
  * @param <J>
  */
-public class BSTableLight<J extends BSTableLight<J>>
-		extends BSTable<J>
-{
-	/**
-	 * A dark themed table
-	 */
-	public BSTableLight()
-	{
-		addClass(BSTableOptions.Table_Light);
-	}
+public class BSTableLight<J extends BSTableLight<J>> extends BSTable<J> {
+    /**
+     * A dark themed table
+     */
+    public BSTableLight() {
+        addClass(BSTableOptions.Table_Light);
+    }
 }

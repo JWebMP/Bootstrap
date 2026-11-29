@@ -22,42 +22,35 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class BSButtonGroupTest
-{
+public class BSButtonGroupTest {
 
-	public BSButtonGroupTest()
-	{
-	}
+    public BSButtonGroupTest() {}
 
-	@Test
-	public void testSetAriaLabel()
-	{
-		BSButtonGroup group = new BSButtonGroup<>();
-		group.setAriaLabel("Aria Aria ");
+    @Test
+    public void testSetAriaLabel() {
+        BSButtonGroup group = new BSButtonGroup<>();
+        group.setAriaLabel("Aria Aria ");
 
-		System.out.println(group.toString(true));
-	}
+        System.out.println(group.toString(true));
+    }
 
-	@Test
-	public void testSetSize()
-	{
-		BSButtonGroup group = new BSButtonGroup<>();
-		group.setSize(BSButtonGroupSizeOptions.Btn_Group_Lg);
+    @Test
+    public void testSetSize() {
+        BSButtonGroup group = new BSButtonGroup<>();
+        group.setSize(BSButtonGroupSizeOptions.Btn_Group_Lg);
 
-		System.out.println(group.toString(true));
-	}
+        System.out.println(group.toString(true));
+    }
 
-	@Test
-	public void testStuff()
-	{
-		BSButtonGroup group = new BSButtonGroup<>();
-		System.out.println(group.toString(true));
-	}
+    @Test
+    public void testStuff() {
+        BSButtonGroup group = new BSButtonGroup<>();
+        System.out.println(group.toString(true));
+    }
 
-	@Test
-	public void testVertical()
-	{
-		BSButtonGroup group = new BSButtonGroupVertical<>();
-		System.out.println(group.toString(true));
-	}
+    @Test
+    public void testVertical() {
+        BSButtonGroup group = new BSButtonGroupVertical<>();
+        System.out.println(group.toString(true));
+    }
 }

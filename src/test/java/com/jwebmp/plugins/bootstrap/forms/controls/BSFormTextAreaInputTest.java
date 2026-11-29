@@ -19,12 +19,10 @@ package com.jwebmp.plugins.bootstrap.forms.controls;
 
 import org.junit.jupiter.api.Test;
 
-public class BSFormTextAreaInputTest
+public class BSFormTextAreaInputTest {
 
-{
-	@Test
-	public void testHtml()
-	{
-		System.out.println(new BSFormTextAreaInput<>().toString(0));
-	}
+    @Test
+    public void testHtml() {
+        System.out.println(new BSFormTextAreaInput<>().toString(0));
+    }
 }

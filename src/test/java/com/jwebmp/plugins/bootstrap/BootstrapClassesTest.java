@@ -26,28 +26,23 @@ import org.junit.jupiter.api.Test;
 /**
  * @author ged_m
  */
-public class BootstrapClassesTest
-{
+public class BootstrapClassesTest {
 
-	public BootstrapClassesTest()
-	{
-	}
+    public BootstrapClassesTest() {}
 
-	@Test
-	public void testClassAddition()
-	{
-		Div d = new Div<>();
-		d.addClass(BSDefaultOptions.Active);
-		System.out.println(d.toString(0));
-		
-		BSForm<?> form = new BSForm<>("outer form",new FormDataServiceProvider());
-		BSFormInputGroup<?, ?> group = new BSFormInputGroup<>();
-		
-		group.add(new Form<>().setID("inner form"));
-		
-		form.add(group);
-		
-		System.out.println(form.toString(0));
-	}
+    @Test
+    public void testClassAddition() {
+        Div d = new Div<>();
+        d.addClass(BSDefaultOptions.Active);
+        System.out.println(d.toString(0));
 
+        BSForm<?> form = new BSForm<>("outer form", new FormDataServiceProvider());
+        BSFormInputGroup<?, ?> group = new BSFormInputGroup<>();
+
+        group.add(new Form<>().setID("inner form"));
+
+        form.add(group);
+
+        System.out.println(form.toString(0));
+    }
 }

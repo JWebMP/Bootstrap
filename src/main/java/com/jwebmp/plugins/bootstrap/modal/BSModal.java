@@ -31,18 +31,16 @@ import java.util.List;
  * @version 1.0
  * @since 9 Nov 2016
  */
-@ComponentInformation(name = "Bootstrap Modals",
-                      description = "Modal\n" +
-                              "Use Bootstrap’s JavaScript modal plugin to add dialogs to your site for lightboxes, user " +
-                              "notifications, or completely custom content.",
-                      url = "https://ng-bootstrap.github.io/#/components/modal/examples",
-                      wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
-
+@ComponentInformation(
+        name = "Bootstrap Modals",
+        description =
+                "Modal\n" + "Use Bootstrap’s JavaScript modal plugin to add dialogs to your site for lightboxes, user "
+                        + "notifications, or completely custom content.",
+        url = "https://ng-bootstrap.github.io/#/components/modal/examples",
+        wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
 @NgImportReference(value = "NgbModal", reference = "@ng-bootstrap/ng-bootstrap", onParent = true)
 @NgImportReference(value = "ModalDismissReasons", reference = "@ng-bootstrap/ng-bootstrap")
-
 @NgConstructorParameter(value = "public modalService: NgbModal", onParent = true)
-
 @NgField("closeResult? : string;")
 @NgMethod("""
         private getDismissReason(reason: any): string {
@@ -57,20 +55,16 @@ import java.util.List;
 @NgMethod("")
 public class BSModal<J extends BSModal<J>>
         extends Div<BSModalChildren, BSModalAttributes, BSModalFeatures, BSModalEvents, J>
-        implements BSNavBarChildren, IBSModal<J>, BodyChildren, FormChildren, ListItemChildren, INgComponent<J>
-{
+        implements BSNavBarChildren, IBSModal<J>, BodyChildren, FormChildren, ListItemChildren, INgComponent<J> {
 
     @Override
-    public List<String> methods()
-    {
+    public List<String> methods() {
         List<String> list = INgComponent.super.methods();
-        if (list == null)
-        {
+        if (list == null) {
             list = new ArrayList<>();
         }
-        list.add("openModal(content : any) {\n" +
-                         "\tthis.modalService.open(content, " + renderOptions() + ");\n" +
-                         "}\n");
+        list.add("openModal(content : any) {\n" + "\tthis.modalService.open(content, " + renderOptions() + ");\n"
+                + "}\n");
 
         return list;
     }
@@ -101,8 +95,7 @@ public class BSModal<J extends BSModal<J>>
      * notification to completely custom content and feature a handful of
      * helpful subcomponents, sizes, and more.
      */
-    public BSModal()
-    {
+    public BSModal() {
         setTag("ng-template");
     }
 
@@ -111,135 +104,105 @@ public class BSModal<J extends BSModal<J>>
      *
      * @return
      */
-
-    public BSModalBody<?> getModalBody()
-    {
-        if (modalContent == null)
-        {
+    public BSModalBody<?> getModalBody() {
+        if (modalContent == null) {
             modalContent = new BSModalBody<>();
         }
         return modalContent;
     }
 
-    public BSModalHeader<?> getModalHeader()
-    {
-        if (modalHeader == null)
-        {
+    public BSModalHeader<?> getModalHeader() {
+        if (modalHeader == null) {
             modalHeader = new BSModalHeader<>();
         }
         return modalHeader;
     }
 
-    public void setModalHeader(BSModalHeader<?> modalHeader)
-    {
+    public void setModalHeader(BSModalHeader<?> modalHeader) {
         this.modalHeader = modalHeader;
     }
 
-    public void setModalBody(BSModalBody<?> modalContent)
-    {
+    public void setModalBody(BSModalBody<?> modalContent) {
         this.modalContent = modalContent;
     }
 
-    public BSModalFooter<?> getModalFooter()
-    {
-        if (modalFooter == null)
-        {
+    public BSModalFooter<?> getModalFooter() {
+        if (modalFooter == null) {
             modalFooter = new BSModalFooter<>();
         }
         return modalFooter;
     }
 
-    public void setModalFooter(BSModalFooter<?> modalFooter)
-    {
+    public void setModalFooter(BSModalFooter<?> modalFooter) {
         this.modalFooter = modalFooter;
     }
 
-    public String getTemplateName()
-    {
+    public String getTemplateName() {
         return "content";
     }
 
-
-    public <T extends IComponentHierarchyBase<?, ?>> T setCloseButton(T component)
-    {
-        component.asAttributeBase()
-                 .addAttribute("(click)", "modal.close('Save click')");
+    public <T extends IComponentHierarchyBase<?, ?>> T setCloseButton(T component) {
+        component.asAttributeBase().addAttribute("(click)", "modal.close('Save click')");
         return component;
     }
 
-    public String renderOptions()
-    {
+    public String renderOptions() {
         String options = "{";
-        if (!backdrop)
-        {
+        if (!backdrop) {
             options += "backdrop:false,";
         }
-        if (backdropStatic)
-        {
+        if (backdropStatic) {
             options += "backdrop:'static',";
         }
-        if (centered)
-        {
+        if (centered) {
             options += "centered:true,";
         }
-        if (keyboard)
-        {
+        if (keyboard) {
             options += "keyboard:true,";
-        }
-        else
-        {
+        } else {
             options += "keyboard:false,";
         }
-        if (size != null)
-        {
+        if (size != null) {
             options += "size:'" + size + "',";
         }
-        if (options.endsWith(","))
-        {
+        if (options.endsWith(",")) {
             options = options.substring(0, options.length() - 1);
         }
         options += "}";
         return options;
     }
 
-    public <T extends IComponentHierarchyBase<?, ?>> T setOpenButton(T component)
-    {
-        component.asAttributeBase()
-                 .addAttribute("(click)", "this.modalService.open('" + getTemplateName() + "'," + renderOptions() + ")");
+    public <T extends IComponentHierarchyBase<?, ?>> T setOpenButton(T component) {
+        component
+                .asAttributeBase()
+                .addAttribute("(click)", "this.modalService.open('" + getTemplateName() + "'," + renderOptions() + ")");
         return component;
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
+    protected void init() {
+        if (!isInitialized()) {
             addAttribute("#" + getTemplateName(), "");
             addAttribute("let-modal", "");
 
-            if (modalHeader != null)
-            {
+            if (modalHeader != null) {
                 add(modalHeader);
             }
-            if (modalContent != null)
-            {
+            if (modalContent != null) {
                 add(modalContent);
             }
-            if (modalFooter != null)
-            {
+            if (modalFooter != null) {
                 add(modalFooter);
             }
         }
         super.init();
     }
 
-    public boolean isBackdropStatic()
-    {
+    public boolean isBackdropStatic() {
         return backdropStatic;
     }
 
-    public J setBackdropStatic(boolean backdropStatic)
-    {
+    public J setBackdropStatic(boolean backdropStatic) {
         this.backdropStatic = backdropStatic;
         return (J) this;
     }
@@ -249,73 +212,60 @@ public class BSModal<J extends BSModal<J>>
      *
      * @return
      */
-    public IBSModal<?> asMe()
-    {
+    public IBSModal<?> asMe() {
         return this;
     }
 
-    public boolean isBackdrop()
-    {
+    public boolean isBackdrop() {
         return backdrop;
     }
 
-    public J setBackdrop(boolean backdrop)
-    {
+    public J setBackdrop(boolean backdrop) {
         this.backdrop = backdrop;
         return (J) this;
     }
 
-    public boolean isCentered()
-    {
+    public boolean isCentered() {
         return centered;
     }
 
-    public J setCentered(boolean centered)
-    {
+    public J setCentered(boolean centered) {
         this.centered = centered;
         return (J) this;
     }
 
-    public boolean isFullScreen()
-    {
+    public boolean isFullScreen() {
         return fullScreen;
     }
 
-    public J setFullScreen(boolean fullScreen)
-    {
+    public J setFullScreen(boolean fullScreen) {
         this.fullScreen = fullScreen;
         return (J) this;
     }
 
-    public BSSizes getFullScreenBelow()
-    {
+    public BSSizes getFullScreenBelow() {
         return fullScreenBelow;
     }
 
-    public J setFullScreenBelow(BSSizes fullScreenBelow)
-    {
+    public J setFullScreenBelow(BSSizes fullScreenBelow) {
         this.fullScreenBelow = fullScreenBelow;
         return (J) this;
     }
 
-    public boolean isKeyboard()
-    {
+    public boolean isKeyboard() {
         return keyboard;
     }
 
-    public J setKeyboard(boolean keyboard)
-    {
+    public J setKeyboard(boolean keyboard) {
         this.keyboard = keyboard;
         return (J) this;
     }
 
-    public BSSizes getSize()
-    {
+    public BSSizes getSize() {
         return size;
     }
 
-    public J setSize(BSSizes size)
-    {
+    public J setSize(BSSizes size) {
         this.size = size;
         return (J) this;
     }

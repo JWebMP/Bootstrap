@@ -2,13 +2,11 @@ package com.jwebmp.plugins.bootstrap.badge.styles;
 
 import org.junit.jupiter.api.Test;
 
-class BSBadgePrimaryTest
-{
+class BSBadgePrimaryTest {
 
-	@Test
-	public void testMe()
-	{
-		BSBadgePrimary badge = new BSBadgePrimary<>();
-		System.out.println(badge.toString(0));
-	}
+    @Test
+    public void testMe() {
+        BSBadgePrimary badge = new BSBadgePrimary<>();
+        System.out.println(badge.toString(0));
+    }
 }

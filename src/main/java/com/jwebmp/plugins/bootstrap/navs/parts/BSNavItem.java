@@ -16,10 +16,8 @@ import java.util.Set;
  */
 @NgImportReference(value = "NgbNavItem", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportModule("NgbNavItem")
-public class BSNavItem<J extends BSNavItem<J>>
-        extends ListItem<J>
-        implements BSNavsChildren, BSNavBarChildren, INgComponent<J>
-{
+public class BSNavItem<J extends BSNavItem<J>> extends ListItem<J>
+        implements BSNavsChildren, BSNavBarChildren, INgComponent<J> {
     private String tabId;
     private BSNavLink<?> linkItem;
     private BSNavContent<?> content;
@@ -27,14 +25,12 @@ public class BSNavItem<J extends BSNavItem<J>>
     /**
      * Constructs a list item with a link item inside
      */
-    public BSNavItem(Integer tabId)
-    {
+    public BSNavItem(Integer tabId) {
         this.tabId = String.valueOf(tabId);
     }
 
     @Override
-    protected void init()
-    {
+    protected void init() {
         addAttribute("[ngbNavItem]", tabId);
         add(linkItem);
         add(content);
@@ -48,8 +44,7 @@ public class BSNavItem<J extends BSNavItem<J>>
      * @return
      */
     @SuppressWarnings("unchecked")
-    public J setLinkItem(BSNavLink<?> linkItem)
-    {
+    public J setLinkItem(BSNavLink<?> linkItem) {
         this.linkItem = linkItem;
         return (J) this;
     }
@@ -60,42 +55,35 @@ public class BSNavItem<J extends BSNavItem<J>>
      * @return
      */
     @NotNull
-    public BSNavLink<?> getLinkItem()
-    {
+    public BSNavLink<?> getLinkItem() {
         return linkItem;
     }
 
-    public String getTabId()
-    {
+    public String getTabId() {
         return tabId;
     }
 
-    public J setTabId(String tabId)
-    {
+    public J setTabId(String tabId) {
         this.tabId = tabId;
         return (J) this;
     }
 
-    public BSNavContent<?> getContent()
-    {
+    public BSNavContent<?> getContent() {
         return content;
     }
 
-    public J setContent(BSNavContent<?> content)
-    {
+    public J setContent(BSNavContent<?> content) {
         this.content = content;
         return (J) this;
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 }

@@ -20,10 +20,7 @@ import jakarta.validation.constraints.NotNull;
  * @since 21 Jan 2017
  */
 @NgComponentReference(RouterModuleConfig.class)
-public class BSNavBarBrand<J extends BSNavBarBrand<J>>
-        extends DivSimple<J>
-        implements BSNavBarChildren
-{
+public class BSNavBarBrand<J extends BSNavBarBrand<J>> extends DivSimple<J> implements BSNavBarChildren {
     private String routerLink;
 
     /**
@@ -32,8 +29,7 @@ public class BSNavBarBrand<J extends BSNavBarBrand<J>>
      * The .navbar-brand can be applied to most elements, but an anchor works best as some elements might require utility classes or custom
      * styles.
      */
-    public BSNavBarBrand()
-    {
+    public BSNavBarBrand() {
         addClass(BSNavBarOptions.Brand);
         setTag("a");
         addAttribute("href", "#");
@@ -45,19 +41,16 @@ public class BSNavBarBrand<J extends BSNavBarBrand<J>>
      * @param imageUrl
      * @return
      */
-    public BSNavBarBrandImage<?> addImage(String imageUrl)
-    {
+    public BSNavBarBrandImage<?> addImage(String imageUrl) {
         return addImage(imageUrl, null);
     }
 
-    public String getRouterLink()
-    {
+    public String getRouterLink() {
         return routerLink;
     }
 
     @SuppressWarnings("unchecked")
-    public J setRouterLink(String routerLink)
-    {
+    public J setRouterLink(String routerLink) {
         this.routerLink = routerLink;
         return (J) this;
     }
@@ -69,8 +62,7 @@ public class BSNavBarBrand<J extends BSNavBarBrand<J>>
      * @return
      */
     @NotNull
-    public BSNavBarBrandImage<?> addImage(String imageUrl, String textAfter)
-    {
+    public BSNavBarBrandImage<?> addImage(String imageUrl, String textAfter) {
         Image<?> image = new Image<>(imageUrl);
         BSNavBarBrandImage<?> brandImage = new BSNavBarBrandImage<>(image);
 
@@ -85,20 +77,16 @@ public class BSNavBarBrand<J extends BSNavBarBrand<J>>
     }
 
     @SuppressWarnings("unchecked")
-    public J addText(String text)
-    {
-        if (text != null)
-        {
+    public J addText(String text) {
+        if (text != null) {
             setText(text);
         }
         return (J) this;
     }
 
     @Override
-    protected void init()
-    {
-        if (!Strings.isNullOrEmpty(routerLink))
-        {
+    protected void init() {
+        if (!Strings.isNullOrEmpty(routerLink)) {
             addAttribute("[routerLink]", routerLink);
         }
     }

@@ -8,29 +8,22 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 /**
  * @author GedMarc
  */
-public enum BSToggleAttributes
-		implements AttributeDefinitions
-{
-	Data_Toggle,
-	Data_Target,
-	Visibility;
+public enum BSToggleAttributes implements AttributeDefinitions {
+    Data_Toggle,
+    Data_Target,
+    Visibility;
 
-	private boolean isKeyword;
+    private boolean isKeyword;
 
-	BSToggleAttributes()
-	{
-	}
+    BSToggleAttributes() {}
 
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
-	}
+    @Override
+    public String toString() {
+        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+    }
 
-	@Override
-	public boolean isKeyword()
-	{
-		return isKeyword;
-	}
+    @Override
+    public boolean isKeyword() {
+        return isKeyword;
+    }
 }

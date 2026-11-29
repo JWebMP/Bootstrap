@@ -7,8 +7,4 @@ import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
  * @version 1.0
  * @since 07 Aug 2015
  */
-public interface BSProgressBarFeatures
-		extends GlobalFeatures
-{
-
-}
+public interface BSProgressBarFeatures extends GlobalFeatures {}

@@ -22,65 +22,56 @@ import com.jwebmp.plugins.bootstrap.buttons.BSButtonOptions;
 import com.jwebmp.plugins.bootstrap.buttons.BSButtonSizeOptions;
 import org.junit.jupiter.api.Test;
 
-class BSCardBodyTest
+class BSCardBodyTest {
 
-{
+    @Test
+    void addTitle() {
+        BSCardBody<?> body = new BSCardBody<>();
+        body.addTitle(HeaderTypes.H5, "Test Body Title");
 
-	@Test
-	void addTitle()
-	{
-		BSCardBody<?> body = new BSCardBody<>();
-		body.addTitle(HeaderTypes.H5, "Test Body Title");
+        System.out.println(body.toString(0));
+    }
 
-		System.out.println(body.toString(0));
-	}
+    @Test
+    void addSubtitleTitle() {
+        BSCardBody<?> body = new BSCardBody<>();
+        body.addSubtitle(HeaderTypes.H3, "Test Body Sub Title");
+        System.out.println(body.toString(0));
 
-	@Test
-	void addSubtitleTitle()
-	{
-		BSCardBody<?> body = new BSCardBody<>();
-		body.addSubtitle(HeaderTypes.H3, "Test Body Sub Title");
-		System.out.println(body.toString(0));
+        BSCardBody<?> body2 = new BSCardBody<>();
+        body2.addSubtitle("Test Body Sub Title 2");
+        System.out.println(body2.toString(0));
+    }
 
-		BSCardBody<?> body2 = new BSCardBody<>();
-		body2.addSubtitle("Test Body Sub Title 2");
-		System.out.println(body2.toString(0));
-	}
+    @Test
+    void addText() {
+        BSCardBody<?> body = new BSCardBody<>();
+        body.addText("Test Body Text");
+        System.out.println(body.toString(0));
+    }
 
-	@Test
-	void addText()
-	{
-		BSCardBody<?> body = new BSCardBody<>();
-		body.addText("Test Body Text");
-		System.out.println(body.toString(0));
-	}
+    @Test
+    void addButtonLink() {
+        BSCardBody<?> body = new BSCardBody<>();
+        body.addButtonLink("Test Button Link");
+        System.out.println(body.toString(0));
+    }
 
-	@Test
-	void addButtonLink()
-	{
-		BSCardBody<?> body = new BSCardBody<>();
-		body.addButtonLink("Test Button Link");
-		System.out.println(body.toString(0));
-	}
+    @Test
+    void addButtonLink1() {
+        BSCardBody<?> body = new BSCardBody<>();
+        body.addButtonLink("Test Button Link", BSButtonOptions.Btn_Danger, BSButtonSizeOptions.Btn_Block);
+        System.out.println(body.toString(0));
+    }
 
-	@Test
-	void addButtonLink1()
-	{
-		BSCardBody<?> body = new BSCardBody<>();
-		body.addButtonLink("Test Button Link", BSButtonOptions.Btn_Danger, BSButtonSizeOptions.Btn_Block);
-		System.out.println(body.toString(0));
-	}
+    @Test
+    void addBlockQuote() {
+        BSCardBody<?> body = new BSCardBody<>();
+        body.addBlockQuote("Test Button Link", (String) null);
+        System.out.println(body.toString(0));
 
-	@Test
-	void addBlockQuote()
-	{
-		BSCardBody<?> body = new BSCardBody<>();
-		body.addBlockQuote("Test Button Link", (String) null);
-		System.out.println(body.toString(0));
-
-		BSCardBody<?> body2 = new BSCardBody<>();
-		body2.addBlockQuote("Test Button Link", new BSCardBlockQuoteFooter<>().setText("Footer"));
-		System.out.println(body2.toString(0));
-	}
+        BSCardBody<?> body2 = new BSCardBody<>();
+        body2.addBlockQuote("Test Button Link", new BSCardBlockQuoteFooter<>().setText("Footer"));
+        System.out.println(body2.toString(0));
+    }
 }
-

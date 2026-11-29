@@ -23,31 +23,23 @@ import org.junit.jupiter.api.*;
 /**
  * @author GedMarc
  */
-public class BSNavsTest
-{
-	
-	BSNavs nav = new BSNavs<>();
-	
-	public BSNavsTest()
-	{
-	}
-	
-	@Test
-	public void testSomeMethod()
-	{
-		BSNavs nav = new BSNavs<>();
-		nav.setActiveId("active");
-		nav.setHorizontalAlignment(BSAlignmentHorizontalOptions.Align_Center);
-		nav.addTab(new BSNavItem<>(1)
-				.setLinkItem(new BSNavLink<>("One"))
-				.setContent(new BSNavContent<>().add("Stuff that goes into a tab"))
-		);
-		nav.addTab(new BSNavItem<>(2)
-				.setLinkItem(new BSNavLink<>("Two"))
-				.setContent(new BSNavContent<>().add("Stuff that goes into a tab 2"))
-		);
-		System.out.println(nav.toString(true));
-		
-	}
-	
+public class BSNavsTest {
+
+    BSNavs nav = new BSNavs<>();
+
+    public BSNavsTest() {}
+
+    @Test
+    public void testSomeMethod() {
+        BSNavs nav = new BSNavs<>();
+        nav.setActiveId("active");
+        nav.setHorizontalAlignment(BSAlignmentHorizontalOptions.Align_Center);
+        nav.addTab(new BSNavItem<>(1)
+                .setLinkItem(new BSNavLink<>("One"))
+                .setContent(new BSNavContent<>().add("Stuff that goes into a tab")));
+        nav.addTab(new BSNavItem<>(2)
+                .setLinkItem(new BSNavLink<>("Two"))
+                .setContent(new BSNavContent<>().add("Stuff that goes into a tab 2")));
+        System.out.println(nav.toString(true));
+    }
 }

@@ -9,16 +9,11 @@ import com.jwebmp.plugins.bootstrap.modal.BSModalOptions;
  *
  * @param <J>
  */
-public class BSModalTitle<J extends BSModalTitle<J>>
-		extends DivSimple<J>
-{
-	/**
-	 * Constructs a new BS Modal Header
-	 */
-	public BSModalTitle()
-	{
-		addClass(BSModalOptions.Modal_Title);
-	}
-
+public class BSModalTitle<J extends BSModalTitle<J>> extends DivSimple<J> {
+    /**
+     * Constructs a new BS Modal Header
+     */
+    public BSModalTitle() {
+        addClass(BSModalOptions.Modal_Title);
+    }
 }
-

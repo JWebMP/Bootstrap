@@ -6,8 +6,6 @@ import com.jwebmp.plugins.bootstrap.cards.layout.BSCardGroup;
 
 import java.util.Comparator;
 
-public interface IBSCardGroup<J extends BSCardGroup<J>>
-		extends Comparator<J>, Comparable<J>, ICssStructure<J>
-{
-	BSCard<?> addCard();
+public interface IBSCardGroup<J extends BSCardGroup<J>> extends Comparator<J>, Comparable<J>, ICssStructure<J> {
+    BSCard<?> addCard();
 }

@@ -13,23 +13,19 @@ import com.jwebmp.plugins.bootstrap.buttons.BSButtonOptions;
  * @version 1.0
  * @since 01 Jan 2017
  */
-public class BSButtonBlock<J extends BSButtonBlock<J>>
-		extends BSButton<J>
-{
-	/**
-	 * Indicates a successful or positive action
-	 */
-	public BSButtonBlock()
-	{
-		this(null);
-	}
-	
-	/**
-	 * Indicates a successful or positive action
-	 */
-	public BSButtonBlock(String text)
-	{
-		super(text);
-		addClass(BSButtonOptions.Btn_Block);
-	}
+public class BSButtonBlock<J extends BSButtonBlock<J>> extends BSButton<J> {
+    /**
+     * Indicates a successful or positive action
+     */
+    public BSButtonBlock() {
+        this(null);
+    }
+
+    /**
+     * Indicates a successful or positive action
+     */
+    public BSButtonBlock(String text) {
+        super(text);
+        addClass(BSButtonOptions.Btn_Block);
+    }
 }

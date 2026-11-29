@@ -1,6 +1,5 @@
 package com.jwebmp.plugins.bootstrap.carousel.events;
 
-
 import com.jwebmp.core.Component;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -20,50 +19,40 @@ import java.util.logging.Level;
  * @author GedMarc
  */
 @Log
-public abstract class BSCarouselSlideEvent<J extends BSCarouselSlideEvent<J>>
-        extends Event<GlobalFeatures, J>
-        implements GlobalEvents<J>, BSCarouselEvents<J>
-{
+public abstract class BSCarouselSlideEvent<J extends BSCarouselSlideEvent<J>> extends Event<GlobalFeatures, J>
+        implements GlobalEvents<J>, BSCarouselEvents<J> {
     /**
      * Logger for the Component
      */
-
 
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public BSCarouselSlideEvent(Component component)
-    {
+    public BSCarouselSlideEvent(Component component) {
         super(EventTypes.undefined, component);
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onSlide(call, response);
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             BSCarouselSlideEvent.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
      * Sets JQuery and Angular enabled, adds the directive to angular, and the attribute to the component
      */
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
-            getComponent().asAttributeBase()
-                          .addAttribute("slideClassName", getClass().getCanonicalName());
+    protected void preConfigure() {
+        if (!isConfigured()) {
+            getComponent()
+                    .asAttributeBase()
+                    .addAttribute("slideClassName", getClass().getCanonicalName());
         }
 
         super.preConfigure();

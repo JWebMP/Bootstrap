@@ -1,6 +1,5 @@
 package com.jwebmp.plugins.bootstrap.toasts.events;
 
-
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
 import com.jwebmp.core.base.ajax.AjaxResponse;
@@ -22,52 +21,44 @@ import static com.jwebmp.interception.services.StaticStrings.STRING_ANGULAR_EVEN
  * @author GedMarc
  */
 @Log
-public abstract class BSToastShownEvent<J extends BSToastShownEvent<J>>
-        extends Event<GlobalFeatures, J>
-        implements BSAlertEvents<J>
-{
+public abstract class BSToastShownEvent<J extends BSToastShownEvent<J>> extends Event<GlobalFeatures, J>
+        implements BSAlertEvents<J> {
 
     /**
      * Logger for the Component
      */
-
 
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public BSToastShownEvent(IComponentHierarchyBase<?, ?> component)
-    {
+    public BSToastShownEvent(IComponentHierarchyBase<?, ?> component) {
         super(EventTypes.undefined, component);
         setComponent(component);
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onShown(call, response);
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             BSToastShownEvent.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
      * Sets JQuery and Angular enabled, adds the directive to angular, and the attribute to the component
      */
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
-            getComponent().asAttributeBase()
-                          .addAttribute("ng-bs-toast-shown-directive", STRING_ANGULAR_EVENT_START + renderVariables() + STRING_CLOSING_BRACKET_SEMICOLON);
+    protected void preConfigure() {
+        if (!isConfigured()) {
+            getComponent()
+                    .asAttributeBase()
+                    .addAttribute(
+                            "ng-bs-toast-shown-directive",
+                            STRING_ANGULAR_EVENT_START + renderVariables() + STRING_CLOSING_BRACKET_SEMICOLON);
         }
         super.preConfigure();
     }

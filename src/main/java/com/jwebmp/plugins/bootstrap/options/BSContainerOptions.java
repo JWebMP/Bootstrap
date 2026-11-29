@@ -13,30 +13,26 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @version 1.0
  * @since 31 Dec 2016
  */
-public enum BSContainerOptions
-		implements IBSComponentOptions
-{
-	/**
-	 * A default container
-	 */
-	Container,
-	/**
-	 * Container with the width at 100%
-	 */
-	Container_Fluid,
-	/**
-	 * A bs row
-	 */
-	Row,
-	/**
-	 * Removes all gutters from a component
-	 */
-	No_Gutters;
+public enum BSContainerOptions implements IBSComponentOptions {
+    /**
+     * A default container
+     */
+    Container,
+    /**
+     * Container with the width at 100%
+     */
+    Container_Fluid,
+    /**
+     * A bs row
+     */
+    Row,
+    /**
+     * Removes all gutters from a component
+     */
+    No_Gutters;
 
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
-	}
+    @Override
+    public String toString() {
+        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+    }
 }

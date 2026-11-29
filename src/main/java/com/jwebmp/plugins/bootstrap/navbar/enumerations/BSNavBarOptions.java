@@ -14,60 +14,51 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  *
  * @author GedMarc
  */
-public enum BSNavBarOptions
-		implements IBSComponentOptions
-{
-	/**
-	 * Default navbar
-	 */
-	$,
+public enum BSNavBarOptions implements IBSComponentOptions {
+    /**
+     * Default navbar
+     */
+    $,
 
-	/**
-	 * .navbar-brand for your company, product, or project name.
-	 */
-	Brand,
+    /**
+     * .navbar-brand for your company, product, or project name.
+     */
+    Brand,
 
-	/**
-	 * .navbar-nav for a full-height and lightweight navigation (including support for dropdowns).
-	 */
-	Nav,
+    /**
+     * .navbar-nav for a full-height and lightweight navigation (including support for dropdowns).
+     */
+    Nav,
 
-	/**
-	 * .navbar-toggler for use with our collapse plugin and other navigation toggling behaviors.
-	 */
-	Toggler,
-	/**
-	 * .navbar-text for adding vertically centered strings of text.
-	 */
-	Text,
-	/**
-	 * .collapse.navbar-collapse for grouping and hiding navbar contents by a parent breakpoint.
-	 */
-	Collapse$Navbar_Collapse,
-	Navbar_Toggler_Icon,
-	Navbar_Toggler;
+    /**
+     * .navbar-toggler for use with our collapse plugin and other navigation toggling behaviors.
+     */
+    Toggler,
+    /**
+     * .navbar-text for adding vertically centered strings of text.
+     */
+    Text,
+    /**
+     * .collapse.navbar-collapse for grouping and hiding navbar contents by a parent breakpoint.
+     */
+    Collapse$Navbar_Collapse,
+    Navbar_Toggler_Icon,
+    Navbar_Toggler;
 
-	BSNavBarOptions()
-	{
+    BSNavBarOptions() {}
 
-	}
-
-	@Override
-	public String toString()
-	{
-		String output = "";
-		if (this != Collapse$Navbar_Collapse)
-		{
-			output = "navbar";
-			if (this != $)
-			{
-				output += "-";
-			}
-		}
-		output += name().toLowerCase()
-		                .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH)
-		                .replace(StaticStrings.CHAR_DOLLAR, CHAR_SPACE);
-		return output.trim();
-	}
-
+    @Override
+    public String toString() {
+        String output = "";
+        if (this != Collapse$Navbar_Collapse) {
+            output = "navbar";
+            if (this != $) {
+                output += "-";
+            }
+        }
+        output += name().toLowerCase()
+                .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH)
+                .replace(StaticStrings.CHAR_DOLLAR, CHAR_SPACE);
+        return output.trim();
+    }
 }

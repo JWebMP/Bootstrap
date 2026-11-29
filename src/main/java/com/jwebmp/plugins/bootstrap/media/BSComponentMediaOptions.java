@@ -15,44 +15,36 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @version 1.0
  * @since 31 Dec 2016
  */
-public enum BSComponentMediaOptions
-		implements IBSComponentOptions
-{
-	/**
-	 * Denotes this as a bootstrap media object
-	 */
-	Media,
-	/**
-	 * Aligns in the media object to the left
-	 */
-	Media_Left,
-	/**
-	 * Aligns in the media object to the right
-	 */
-	Media_Right,
-	/**
-	 * Aligns in the media object to the heading
-	 */
-	Media_Heading,
-	/**
-	 * Aligns to the media object in the body
-	 */
-	Media_Body,
-	/**
-	 * Marks the object displayed as the media object
-	 */
-	Media_Object;
+public enum BSComponentMediaOptions implements IBSComponentOptions {
+    /**
+     * Denotes this as a bootstrap media object
+     */
+    Media,
+    /**
+     * Aligns in the media object to the left
+     */
+    Media_Left,
+    /**
+     * Aligns in the media object to the right
+     */
+    Media_Right,
+    /**
+     * Aligns in the media object to the heading
+     */
+    Media_Heading,
+    /**
+     * Aligns to the media object in the body
+     */
+    Media_Body,
+    /**
+     * Marks the object displayed as the media object
+     */
+    Media_Object;
 
-	BSComponentMediaOptions()
-	{
+    BSComponentMediaOptions() {}
 
-	}
-
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
-	}
-
+    @Override
+    public String toString() {
+        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+    }
 }

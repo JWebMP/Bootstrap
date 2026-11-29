@@ -12,60 +12,52 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  *
  * @author GedMarc
  */
-public enum BSModalOptions
-		implements IBSComponentOptions
-{
-	/**
-	 * Represents a Modal
-	 */
-	Modal,
-	/**
-	 * The content of the modal
-	 */
-	Modal_Content,
-	/**
-	 * The header of the modal
-	 */
-	Modal_Header,
-	/**
-	 * The body of the modal
-	 */
-	Modal_Body,
-	/**
-	 * The footer of the modal
-	 */
-	Modal_Footer,
-	/**
-	 * The modal title
-	 */
-	Modal_Title,
-	/**
-	 * The modal dialog
-	 */
-	Modal_Dialog,
-	/**
-	 * Modal Xtra large
-	 */
-	Modal_Xl,
-	/**
-	 * Modal large
-	 */
-	Modal_Lg,
-	/**
-	 * Modal small
-	 */
-	Modal_Sm;
+public enum BSModalOptions implements IBSComponentOptions {
+    /**
+     * Represents a Modal
+     */
+    Modal,
+    /**
+     * The content of the modal
+     */
+    Modal_Content,
+    /**
+     * The header of the modal
+     */
+    Modal_Header,
+    /**
+     * The body of the modal
+     */
+    Modal_Body,
+    /**
+     * The footer of the modal
+     */
+    Modal_Footer,
+    /**
+     * The modal title
+     */
+    Modal_Title,
+    /**
+     * The modal dialog
+     */
+    Modal_Dialog,
+    /**
+     * Modal Xtra large
+     */
+    Modal_Xl,
+    /**
+     * Modal large
+     */
+    Modal_Lg,
+    /**
+     * Modal small
+     */
+    Modal_Sm;
 
-	BSModalOptions()
-	{
+    BSModalOptions() {}
 
-	}
-
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
-	}
-
+    @Override
+    public String toString() {
+        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+    }
 }

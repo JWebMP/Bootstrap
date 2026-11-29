@@ -14,43 +14,38 @@ import com.jwebmp.plugins.bootstrap.carousel.options.BSCarouselOptions;
  */
 @SuppressWarnings("unused")
 public class BSCarouselPauseFeature<J extends BSCarouselPauseFeature<J>>
-		extends Feature<GlobalFeatures, BSCarouselOptions, J>
-{
-	/**
-	 * The method name to call
-	 */
-	private static final String methodName = "pause";
+        extends Feature<GlobalFeatures, BSCarouselOptions, J> {
+    /**
+     * The method name to call
+     */
+    private static final String methodName = "pause";
 
-	/**
-	 * Constructs a new Carousel Feature - Cycle
-	 * <p>
-	 *
-	 * @param forComponent
-	 */
-	public BSCarouselPauseFeature(BSCarousel<?> forComponent)
-	{
-		super("BSCarouselPauseFeature");
-		setComponent(forComponent);
-	}
+    /**
+     * Constructs a new Carousel Feature - Cycle
+     * <p>
+     *
+     * @param forComponent
+     */
+    public BSCarouselPauseFeature(BSCarousel<?> forComponent) {
+        super("BSCarouselPauseFeature");
+        setComponent(forComponent);
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
 
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		String requiredString = getComponent().asBase().getJQueryID() + "carousel('";
-		requiredString += BSCarouselPauseFeature.methodName;
-		requiredString += "');" + getNewLine();
-		addQuery(requiredString);
-	}
+    @Override
+    public void assignFunctionsToComponent() {
+        String requiredString = getComponent().asBase().getJQueryID() + "carousel('";
+        requiredString += BSCarouselPauseFeature.methodName;
+        requiredString += "');" + getNewLine();
+        addQuery(requiredString);
+    }
 }

@@ -35,22 +35,22 @@ import static com.jwebmp.plugins.bootstrap.options.BSDisplayOptions.Inline_Block
  * @version 1.0
  * @since 13 Jan 2017
  */
-@ComponentInformation(name = "Bootstrap Dropdown",
-        description = "Dropdowns are toggleable, contextual overlays for displaying lists of links and more. They’re made interactive " +
-                "with" +
-                " the included Bootstrap dropdown JavaScript plugin. They’re toggled by clicking, not by hovering;" +
-                "  this  is an intentional design  decision.",
+@ComponentInformation(
+        name = "Bootstrap Dropdown",
+        description =
+                "Dropdowns are toggleable, contextual overlays for displaying lists of links and more. They’re made interactive "
+                        + "with"
+                        + " the included Bootstrap dropdown JavaScript plugin. They’re toggled by clicking, not by hovering;"
+                        + "  this  is an intentional design  decision.",
         url = "https://ng-bootstrap.github.io/#/components/dropdown/examples",
         wikiUrl = "https://github.com/GedMarc/JWebMP-BootstrapPlugin/wiki")
-
 @NgImportReference(value = "NgbDropdown", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportReference(value = "NgbDropdownToggle", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportModule("NgbDropdown")
 @NgImportModule("NgbDropdownToggle")
 public class BSDropDown<J extends BSDropDown<J>>
         extends Div<GlobalChildren, NoAttributes, GlobalFeatures, BSDropDownEvents, J>
-        implements IBSDropDown<J>, BSNavsChildren, INgComponent<J>
-{
+        implements IBSDropDown<J>, BSNavsChildren, INgComponent<J> {
     private Button<?, ?, ?, ?, ?> dropDownButton;
     private BSDropDownMenu<?> dropDownMenu;
 
@@ -61,8 +61,7 @@ public class BSDropDown<J extends BSDropDown<J>>
     /**
      * Construct a new bootstrap drop down
      */
-    public BSDropDown()
-    {
+    public BSDropDown() {
         addAttribute("ngbDropdown", "");
         addClass(Inline_Block);
         dropDownButton = new BSButton<>();
@@ -72,10 +71,8 @@ public class BSDropDown<J extends BSDropDown<J>>
     }
 
     @SuppressWarnings("unchecked")
-    public J asLink()
-    {
-        if (this.dropDownButton != null)
-        {
+    public J asLink() {
+        if (this.dropDownButton != null) {
             dropDownButton.setTag("a");
             dropDownButton.addAttribute("role", "button");
             dropDownButton.addAttribute("tabindex", "0");
@@ -84,32 +81,26 @@ public class BSDropDown<J extends BSDropDown<J>>
     }
 
     @SuppressWarnings("unchecked")
-    public J addItem(String text)
-    {
+    public J addItem(String text) {
         getDropDownMenu().addItem(text);
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J addItem(IComponentHierarchyBase<?, ?> component)
-    {
+    public J addItem(IComponentHierarchyBase<?, ?> component) {
         getDropDownMenu().add(component);
         return (J) this;
     }
 
     @Override
-    protected void init()
-    {
-        if (placement != null)
-        {
+    protected void init() {
+        if (placement != null) {
             addAttribute("placement", placement.toString());
         }
-        if (bodyContainer)
-        {
+        if (bodyContainer) {
             addAttribute("container", "body");
         }
-        if (dynamic)
-        {
+        if (dynamic) {
             addAttribute("display", "dynamic");
         }
         add(dropDownButton);
@@ -118,67 +109,55 @@ public class BSDropDown<J extends BSDropDown<J>>
     }
 
     @Override
-    public @NotNull J setText(String text)
-    {
-        if (dropDownButton != null)
-        {
+    public @NotNull J setText(String text) {
+        if (dropDownButton != null) {
             dropDownButton.setText(text);
         }
         return (J) this;
     }
 
-    public Button<?, ?, ?, ?, ?> getDropDownButton()
-    {
+    public Button<?, ?, ?, ?, ?> getDropDownButton() {
         return dropDownButton;
     }
 
     @SuppressWarnings("unchecked")
-    public J setDropDownButton(Button<?, ?, ?, ?, ?> dropDownButton)
-    {
+    public J setDropDownButton(Button<?, ?, ?, ?, ?> dropDownButton) {
         this.dropDownButton = dropDownButton;
         return (J) this;
     }
 
-    public BSDropDownMenu<?> getDropDownMenu()
-    {
+    public BSDropDownMenu<?> getDropDownMenu() {
         return dropDownMenu;
     }
 
-    public J setDropDownMenu(BSDropDownMenu<?> dropDownMenu)
-    {
+    public J setDropDownMenu(BSDropDownMenu<?> dropDownMenu) {
         this.dropDownMenu = dropDownMenu;
         return (J) this;
     }
 
-    public BSPlacements getPlacement()
-    {
+    public BSPlacements getPlacement() {
         return placement;
     }
 
-    public J setPlacement(BSPlacements placement)
-    {
+    public J setPlacement(BSPlacements placement) {
         this.placement = placement;
         return (J) this;
     }
 
-    public boolean isBodyContainer()
-    {
+    public boolean isBodyContainer() {
         return bodyContainer;
     }
 
-    public J setBodyContainer(boolean bodyContainer)
-    {
+    public J setBodyContainer(boolean bodyContainer) {
         this.bodyContainer = bodyContainer;
         return (J) this;
     }
 
-    public boolean isDynamic()
-    {
+    public boolean isDynamic() {
         return dynamic;
     }
 
-    public J setDynamic(boolean dynamic)
-    {
+    public J setDynamic(boolean dynamic) {
         this.dynamic = dynamic;
         return (J) this;
     }
@@ -188,8 +167,7 @@ public class BSDropDown<J extends BSDropDown<J>>
      *
      * @return
      */
-    public IBSDropDown asMe()
-    {
+    public IBSDropDown asMe() {
         return (IBSDropDown) this;
     }
 }

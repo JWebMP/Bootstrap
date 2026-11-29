@@ -22,12 +22,7 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class BSDropDownTest
+public class BSDropDownTest {
 
-{
-
-	public BSDropDownTest()
-	{
-	}
-
+    public BSDropDownTest() {}
 }

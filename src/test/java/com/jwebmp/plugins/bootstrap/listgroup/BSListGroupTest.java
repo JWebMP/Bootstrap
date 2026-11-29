@@ -27,40 +27,37 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
 /**
  * @author GedMarc
  */
-public class BSListGroupTest
+public class BSListGroupTest {
 
-{
+    public BSListGroupTest() {}
 
-	public BSListGroupTest()
-	{
-	}
+    @Test
+    public void testSomeMethod() {
+        BSListGroup group = new BSListGroup();
+        group.add(new BSListGroupListItem("List Item").setActive());
 
-	@Test
-	public void testSomeMethod()
-	{
-		BSListGroup group = new BSListGroup();
-		group.add(new BSListGroupListItem("List Item").setActive());
+        System.out.println(group.toString(true));
 
-		System.out.println(group.toString(true));
+        group.add(new BSListGroupLinkItem(STRING_HASH, "link item"));
+        System.out.println(group.toString(true));
 
-		group.add(new BSListGroupLinkItem(STRING_HASH, "link item"));
-		System.out.println(group.toString(true));
+        group.add((BSListGroupButtonItem) new BSListGroupButtonItem().setText("button"));
+        System.out.println(group.toString(true));
 
-		group.add((BSListGroupButtonItem) new BSListGroupButtonItem().setText("button"));
-		System.out.println(group.toString(true));
+        group.add(((BSListGroupButtonItem) new BSListGroupButtonItem().setText("button")).setSuccess());
+        group.add(((BSListGroupButtonItem) new BSListGroupButtonItem().setText("button")).setDanger());
+        group.add(((BSListGroupButtonItem) new BSListGroupButtonItem().setText("button")).setWarning());
+        group.add(((BSListGroupButtonItem) new BSListGroupButtonItem().setText("button")).setInfo());
+        System.out.println(group.toString(true));
 
-		group.add(((BSListGroupButtonItem) new BSListGroupButtonItem().setText("button")).setSuccess());
-		group.add(((BSListGroupButtonItem) new BSListGroupButtonItem().setText("button")).setDanger());
-		group.add(((BSListGroupButtonItem) new BSListGroupButtonItem().setText("button")).setWarning());
-		group.add(((BSListGroupButtonItem) new BSListGroupButtonItem().setText("button")).setInfo());
-		System.out.println(group.toString(true));
-
-		group.add(((BSListGroupLinkItem) new BSListGroupLinkItem(StaticStrings.STRING_HASH, "").setText("button")).setSuccess());
-		group.add(((BSListGroupLinkItem) new BSListGroupLinkItem(StaticStrings.STRING_HASH, "").setText("button")).setDanger());
-		group.add(((BSListGroupLinkItem) new BSListGroupLinkItem(StaticStrings.STRING_HASH, "").setText("button")).setWarning());
-		group.add(((BSListGroupLinkItem) new BSListGroupLinkItem(StaticStrings.STRING_HASH, "").setText("button")).setInfo());
-		System.out.println(group.toString(true));
-
-	}
-
+        group.add(((BSListGroupLinkItem) new BSListGroupLinkItem(StaticStrings.STRING_HASH, "").setText("button"))
+                .setSuccess());
+        group.add(((BSListGroupLinkItem) new BSListGroupLinkItem(StaticStrings.STRING_HASH, "").setText("button"))
+                .setDanger());
+        group.add(((BSListGroupLinkItem) new BSListGroupLinkItem(StaticStrings.STRING_HASH, "").setText("button"))
+                .setWarning());
+        group.add(((BSListGroupLinkItem) new BSListGroupLinkItem(StaticStrings.STRING_HASH, "").setText("button"))
+                .setInfo());
+        System.out.println(group.toString(true));
+    }
 }

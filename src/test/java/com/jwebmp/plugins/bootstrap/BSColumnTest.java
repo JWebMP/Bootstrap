@@ -23,21 +23,15 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class BSColumnTest
+public class BSColumnTest {
 
-{
+    public BSColumnTest() {}
 
-	public BSColumnTest()
-	{
-	}
-
-	@Test
-	public void testNewInstance()
-	{
-		BSColumn column = BSColumn.newInstance();
-		column.setID("id");
-		System.out.println(column.toString(true));
-		Assertions.assertEquals("<div class=\"col\" id=\"id\"></div>", column.toString(true));
-	}
-
+    @Test
+    public void testNewInstance() {
+        BSColumn column = BSColumn.newInstance();
+        column.setID("id");
+        System.out.println(column.toString(true));
+        Assertions.assertEquals("<div class=\"col\" id=\"id\"></div>", column.toString(true));
+    }
 }

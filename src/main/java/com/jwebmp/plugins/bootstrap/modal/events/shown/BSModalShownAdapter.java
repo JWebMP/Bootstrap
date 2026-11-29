@@ -1,6 +1,5 @@
 package com.jwebmp.plugins.bootstrap.modal.events.shown;
 
-
 import com.jwebmp.core.Component;
 import com.jwebmp.core.Event;
 import com.jwebmp.core.base.ajax.AjaxCall;
@@ -21,52 +20,43 @@ import static com.jwebmp.interception.services.StaticStrings.STRING_ANGULAR_EVEN
  * @author GedMarc
  */
 @Log
-public abstract class BSModalShownAdapter<J extends BSModalShownAdapter<J>>
-        extends Event<GlobalFeatures, J>
-{
+public abstract class BSModalShownAdapter<J extends BSModalShownAdapter<J>> extends Event<GlobalFeatures, J> {
 
     /**
      * Logger for the Component
      */
-
 
     /**
      * Performs a click
      *
      * @param component The component this click is going to be acting on
      */
-    public BSModalShownAdapter(Component component)
-    {
+    public BSModalShownAdapter(Component component) {
         super(EventTypes.contextmenu, component);
-
     }
 
     @Override
-    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        try
-        {
+    public Uni<Void> fireEvent(AjaxCall<?> call, AjaxResponse<?> response) {
+        try {
             onModalShown(call, response);
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             BSModalShownAdapter.log.log(Level.SEVERE, "Error In Firing Event", e);
         }
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
 
     /**
      * Sets JQuery and Angular enabled, adds the directive to angular, and the attribute to the component
      */
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
+    protected void preConfigure() {
+        if (!isConfigured()) {
 
-            getComponent().asAttributeBase()
-                          .addAttribute("ng-shown-bootstrap-modal", STRING_ANGULAR_EVENT_START + renderVariables() + STRING_CLOSING_BRACKET_SEMICOLON);
+            getComponent()
+                    .asAttributeBase()
+                    .addAttribute(
+                            "ng-shown-bootstrap-modal",
+                            STRING_ANGULAR_EVENT_START + renderVariables() + STRING_CLOSING_BRACKET_SEMICOLON);
         }
         super.preConfigure();
     }

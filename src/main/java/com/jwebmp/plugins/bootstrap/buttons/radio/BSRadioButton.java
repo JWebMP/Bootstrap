@@ -27,9 +27,7 @@ import static com.jwebmp.plugins.bootstrap.toggle.BSToggleAttributes.*;
  *
  * @param <J>
  */
-public class BSRadioButton<J extends BSRadioButton<J>>
-        extends DivSimple<J>
-{
+public class BSRadioButton<J extends BSRadioButton<J>> extends DivSimple<J> {
     /**
      * The label component
      */
@@ -57,8 +55,7 @@ public class BSRadioButton<J extends BSRadioButton<J>>
      * &lt;pgt;
      * Note that pre-checked buttons require you to manually add the .active class to the input’s &lt;labelgt;.
      */
-    public BSRadioButton(String groupName)
-    {
+    public BSRadioButton(String groupName) {
         addClass(BSButtonOptions.Btn_Group);
         addClass(BSButtonOptions.Btn_Group_Toggle);
         addAttribute(Data_Toggle.toString(), "buttons");
@@ -68,12 +65,9 @@ public class BSRadioButton<J extends BSRadioButton<J>>
     }
 
     @Override
-    protected void preConfigure()
-    {
-        if (!isConfigured())
-        {
-            if (label != null)
-            {
+    protected void preConfigure() {
+        if (!isConfigured()) {
+            if (label != null) {
                 add(label);
                 label.add(input);
             }
@@ -90,14 +84,10 @@ public class BSRadioButton<J extends BSRadioButton<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setActive(boolean active)
-    {
-        if (active)
-        {
+    public J setActive(boolean active) {
+        if (active) {
             addClass(BSDefaultOptions.Active);
-        }
-        else
-        {
+        } else {
             removeClass(BSDefaultOptions.Active);
         }
         return (J) this;
@@ -109,8 +99,7 @@ public class BSRadioButton<J extends BSRadioButton<J>>
      * @return
      */
     @NotNull
-    public Label<?> getLabel()
-    {
+    public Label<?> getLabel() {
         return label;
     }
 
@@ -122,8 +111,7 @@ public class BSRadioButton<J extends BSRadioButton<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setLabel(@NotNull Label<?> label)
-    {
+    public J setLabel(@NotNull Label<?> label) {
         this.label = label;
         label.addClass(BSButtonOptions.Btn);
         return (J) this;
@@ -135,8 +123,7 @@ public class BSRadioButton<J extends BSRadioButton<J>>
      * @return
      */
     @NotNull
-    public InputRadioType<?> getInput()
-    {
+    public InputRadioType<?> getInput() {
         return input;
     }
 
@@ -148,22 +135,19 @@ public class BSRadioButton<J extends BSRadioButton<J>>
      */
     @SuppressWarnings("unchecked")
     @NotNull
-    public J setInput(@NotNull InputRadioType<?> input)
-    {
+    public J setInput(@NotNull InputRadioType<?> input) {
         this.input = input;
         input.addAttribute(AutoComplete, "off");
         input.addAttribute("[formControl]", "radio");
         return (J) this;
     }
 
-
     /**
      * Getter for property 'labelText'.
      *
      * @return Value for property 'labelText'.
      */
-    public String getLabelText()
-    {
+    public String getLabelText() {
         return labelText;
     }
 
@@ -173,28 +157,24 @@ public class BSRadioButton<J extends BSRadioButton<J>>
      * @param labelText Value to set for property 'labelText'.
      */
     @SuppressWarnings("unchecked")
-    public J setLabelText(String labelText)
-    {
+    public J setLabelText(String labelText) {
         this.labelText = labelText;
         return (J) this;
     }
 
     @Override
-    protected void init()
-    {
+    protected void init() {
         getInput().addAttribute("[value]", getInput().getValue());
         super.init();
     }
 
     @Override
-    public boolean equals(Object o)
-    {
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 }
