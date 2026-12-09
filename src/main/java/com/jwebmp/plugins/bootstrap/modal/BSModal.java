@@ -111,6 +111,11 @@ public class BSModal<J extends BSModal<J>>
         return modalContent;
     }
 
+    /**
+     * Returns the modal header property: the modal content.
+     *
+     * @return the current modal header value, or {@code null} if it has not been set
+     */
     public BSModalHeader<?> getModalHeader() {
         if (modalHeader == null) {
             modalHeader = new BSModalHeader<>();
@@ -144,6 +149,11 @@ public class BSModal<J extends BSModal<J>>
         return (J) this;
     }
 
+    /**
+     * Returns the modal footer property: the modal content.
+     *
+     * @return the current modal footer value, or {@code null} if it has not been set
+     */
     public BSModalFooter<?> getModalFooter() {
         if (modalFooter == null) {
             modalFooter = new BSModalFooter<>();

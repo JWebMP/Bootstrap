@@ -104,7 +104,7 @@ class BSNavBarTest {
         BSNavBar<?> navBar = new BSNavBar<>();
         navBar.setCollapseWhen(BSSizes.Large).addPositioning(BSNavBarPositioning.Fixed_Top).setColourTheme(BSNavBarColourSchemes.Navbar_Dark);
         String html = navBar.toString(0);
-        assertRootHasClass(html, "navbar", "navbar-expand-lg", "navbar-fixed-top", "navbar-dark");
+        assertRootHasClass(html, "navbar", "navbar-expand-lg", "fixed-top", "navbar-dark");
         assertRootLacksClass(html, "navbar-expand-md", "navbar-light");
     }
 

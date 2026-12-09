@@ -16,11 +16,11 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    MarginLeft_Auto("ml-auto"),
+    MarginLeft_Auto("ms-auto"),
     /**
      * Separates from the right automatically
      */
-    MarginRight_Auto("mr-auto"),
+    MarginRight_Auto("me-auto"),
     /**
      * Separates from the right automatically
      */
@@ -37,44 +37,44 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    MarginLeft_Xs_Auto("ml-xs-auto"),
+    MarginLeft_Xs_Auto("ms-xs-auto"),
     /**
      * Separates from the left automatically
      */
-    MarginLeft_Sm_Auto("ml-sm-auto"),
+    MarginLeft_Sm_Auto("ms-sm-auto"),
     /**
      * Separates from the left automatically
      */
-    MarginLeft_Md_Auto("ml-md-auto"),
+    MarginLeft_Md_Auto("ms-md-auto"),
     /**
      * Separates from the left automatically
      */
-    MarginLeft_Lg_Auto("ml-lg-auto"),
+    MarginLeft_Lg_Auto("ms-lg-auto"),
     /**
      * Separates from the left automatically
      */
-    MarginLeft_Xl_Auto("ml-xl-auto"),
+    MarginLeft_Xl_Auto("ms-xl-auto"),
 
     /**
      * Separates from the right automatically
      */
-    MarginRight_Xs_Auto("mr-xs-auto"),
+    MarginRight_Xs_Auto("me-xs-auto"),
     /**
      * Separates from the right automatically
      */
-    MarginRight_Sm_Auto("mr-sm-auto"),
+    MarginRight_Sm_Auto("me-sm-auto"),
     /**
      * Separates from the right automatically
      */
-    MarginRight_Md_Auto("mr-md-auto"),
+    MarginRight_Md_Auto("me-md-auto"),
     /**
      * Separates from the right automatically
      */
-    MarginRight_Lg_Auto("mr-lg-auto"),
+    MarginRight_Lg_Auto("me-lg-auto"),
     /**
      * Separates from the right automatically
      */
-    MarginRight_Xl_Auto("mr-xl-auto"),
+    MarginRight_Xl_Auto("me-xl-auto"),
 
     /**
      * Separates from the Bottom automatically
@@ -145,11 +145,11 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    MarginLeft_0("ml-0"),
+    MarginLeft_0("ms-0"),
     /**
      * Separates from the right automatically
      */
-    MarginRight_0("mr-0"),
+    MarginRight_0("me-0"),
     /**
      * Separates from the Bottom automatically
      */
@@ -162,11 +162,11 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    MarginLeft_1("ml-1"),
+    MarginLeft_1("ms-1"),
     /**
      * Separates from the right automatically
      */
-    MarginRight_1("mr-1"),
+    MarginRight_1("me-1"),
     /**
      * Separates from the Bottom automatically
      */
@@ -179,11 +179,11 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    MarginLeft_2("ml-2"),
+    MarginLeft_2("ms-2"),
     /**
      * Separates from the right automatically
      */
-    MarginRight_2("mr-2"),
+    MarginRight_2("me-2"),
     /**
      * Separates from the Bottom automatically
      */
@@ -196,11 +196,11 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    MarginLeft_3("ml-3"),
+    MarginLeft_3("ms-3"),
     /**
      * Separates from the right automatically
      */
-    MarginRight_3("mr-3"),
+    MarginRight_3("me-3"),
     /**
      * Separates from the Bottom automatically
      */
@@ -213,11 +213,11 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    MarginLeft_4("ml-4"),
+    MarginLeft_4("ms-4"),
     /**
      * Separates from the right automatically
      */
-    MarginRight_4("mr-4"),
+    MarginRight_4("me-4"),
     /**
      * Separates from the Bottom automatically
      */
@@ -230,11 +230,11 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    MarginLeft_5("ml-5"),
+    MarginLeft_5("ms-5"),
     /**
      * Separates from the right automatically
      */
-    MarginRight_5("mr-5"),
+    MarginRight_5("me-5"),
     /**
      * Separates from the Bottom automatically
      */
@@ -247,44 +247,44 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left 1matically
      */
-    MarginLeft_Xs_1("ml-xs-1"),
+    MarginLeft_Xs_1("ms-xs-1"),
     /**
      * Separates from the left 1matically
      */
-    MarginLeft_Sm_1("ml-sm-1"),
+    MarginLeft_Sm_1("ms-sm-1"),
     /**
      * Separates from the left 1matically
      */
-    MarginLeft_Md_1("ml-md-1"),
+    MarginLeft_Md_1("ms-md-1"),
     /**
      * Separates from the left 1matically
      */
-    MarginLeft_Lg_1("ml-lg-1"),
+    MarginLeft_Lg_1("ms-lg-1"),
     /**
      * Separates from the left 1matically
      */
-    MarginLeft_Xl_1("ml-xl-1"),
+    MarginLeft_Xl_1("ms-xl-1"),
 
     /**
      * Separates from the right 1matically
      */
-    MarginRight_Xs_1("mr-xs-1"),
+    MarginRight_Xs_1("me-xs-1"),
     /**
      * Separates from the right 1matically
      */
-    MarginRight_Sm_1("mr-sm-1"),
+    MarginRight_Sm_1("me-sm-1"),
     /**
      * Separates from the right 1matically
      */
-    MarginRight_Md_1("mr-md-1"),
+    MarginRight_Md_1("me-md-1"),
     /**
      * Separates from the right 1matically
      */
-    MarginRight_Lg_1("mr-lg-1"),
+    MarginRight_Lg_1("me-lg-1"),
     /**
      * Separates from the right 1matically
      */
-    MarginRight_Xl_1("mr-xl-1"),
+    MarginRight_Xl_1("me-xl-1"),
 
     /**
      * Separates from the Bottom 1matically
@@ -310,44 +310,44 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left 2matically
      */
-    MarginLeft_Xs_2("ml-xs-2"),
+    MarginLeft_Xs_2("ms-xs-2"),
     /**
      * Separates from the left 2matically
      */
-    MarginLeft_Sm_2("ml-sm-2"),
+    MarginLeft_Sm_2("ms-sm-2"),
     /**
      * Separates from the left 2matically
      */
-    MarginLeft_Md_2("ml-md-2"),
+    MarginLeft_Md_2("ms-md-2"),
     /**
      * Separates from the left 2matically
      */
-    MarginLeft_Lg_2("ml-lg-2"),
+    MarginLeft_Lg_2("ms-lg-2"),
     /**
      * Separates from the left 2matically
      */
-    MarginLeft_Xl_2("ml-xl-2"),
+    MarginLeft_Xl_2("ms-xl-2"),
 
     /**
      * Separates from the right 2matically
      */
-    MarginRight_Xs_2("mr-xs-2"),
+    MarginRight_Xs_2("me-xs-2"),
     /**
      * Separates from the right 2matically
      */
-    MarginRight_Sm_2("mr-sm-2"),
+    MarginRight_Sm_2("me-sm-2"),
     /**
      * Separates from the right 2matically
      */
-    MarginRight_Md_2("mr-md-2"),
+    MarginRight_Md_2("me-md-2"),
     /**
      * Separates from the right 2matically
      */
-    MarginRight_Lg_2("mr-lg-2"),
+    MarginRight_Lg_2("me-lg-2"),
     /**
      * Separates from the right 2matically
      */
-    MarginRight_Xl_2("mr-xl-2"),
+    MarginRight_Xl_2("me-xl-2"),
 
     /**
      * Separates from the Bottom 2matically
@@ -373,44 +373,44 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left 3matically
      */
-    MarginLeft_Xs_3("ml-xs-3"),
+    MarginLeft_Xs_3("ms-xs-3"),
     /**
      * Separates from the left 3matically
      */
-    MarginLeft_Sm_3("ml-sm-3"),
+    MarginLeft_Sm_3("ms-sm-3"),
     /**
      * Separates from the left 3matically
      */
-    MarginLeft_Md_3("ml-md-3"),
+    MarginLeft_Md_3("ms-md-3"),
     /**
      * Separates from the left 3matically
      */
-    MarginLeft_Lg_3("ml-lg-3"),
+    MarginLeft_Lg_3("ms-lg-3"),
     /**
      * Separates from the left 3matically
      */
-    MarginLeft_Xl_3("ml-xl-3"),
+    MarginLeft_Xl_3("ms-xl-3"),
 
     /**
      * Separates from the right 3matically
      */
-    MarginRight_Xs_3("mr-xs-3"),
+    MarginRight_Xs_3("me-xs-3"),
     /**
      * Separates from the right 3matically
      */
-    MarginRight_Sm_3("mr-sm-3"),
+    MarginRight_Sm_3("me-sm-3"),
     /**
      * Separates from the right 3matically
      */
-    MarginRight_Md_3("mr-md-3"),
+    MarginRight_Md_3("me-md-3"),
     /**
      * Separates from the right 3matically
      */
-    MarginRight_Lg_3("mr-lg-3"),
+    MarginRight_Lg_3("me-lg-3"),
     /**
      * Separates from the right 3matically
      */
-    MarginRight_Xl_3("mr-xl-3"),
+    MarginRight_Xl_3("me-xl-3"),
 
     /**
      * Separates from the Bottom 3matically
@@ -436,44 +436,44 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left 4matically
      */
-    MarginLeft_Xs_4("ml-xs-4"),
+    MarginLeft_Xs_4("ms-xs-4"),
     /**
      * Separates from the left 4matically
      */
-    MarginLeft_Sm_4("ml-sm-4"),
+    MarginLeft_Sm_4("ms-sm-4"),
     /**
      * Separates from the left 4matically
      */
-    MarginLeft_Md_4("ml-md-4"),
+    MarginLeft_Md_4("ms-md-4"),
     /**
      * Separates from the left 4matically
      */
-    MarginLeft_Lg_4("ml-lg-4"),
+    MarginLeft_Lg_4("ms-lg-4"),
     /**
      * Separates from the left 4matically
      */
-    MarginLeft_Xl_4("ml-xl-4"),
+    MarginLeft_Xl_4("ms-xl-4"),
 
     /**
      * Separates from the right 4matically
      */
-    MarginRight_Xs_4("mr-xs-4"),
+    MarginRight_Xs_4("me-xs-4"),
     /**
      * Separates from the right 4matically
      */
-    MarginRight_Sm_4("mr-sm-4"),
+    MarginRight_Sm_4("me-sm-4"),
     /**
      * Separates from the right 4matically
      */
-    MarginRight_Md_4("mr-md-4"),
+    MarginRight_Md_4("me-md-4"),
     /**
      * Separates from the right 4matically
      */
-    MarginRight_Lg_4("mr-lg-4"),
+    MarginRight_Lg_4("me-lg-4"),
     /**
      * Separates from the right 4matically
      */
-    MarginRight_Xl_4("mr-xl-4"),
+    MarginRight_Xl_4("me-xl-4"),
 
     /**
      * Separates from the Bottom 4matically
@@ -499,44 +499,44 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left 5matically
      */
-    MarginLeft_Xs_5("ml-xs-5"),
+    MarginLeft_Xs_5("ms-xs-5"),
     /**
      * Separates from the left 5matically
      */
-    MarginLeft_Sm_5("ml-sm-5"),
+    MarginLeft_Sm_5("ms-sm-5"),
     /**
      * Separates from the left 5matically
      */
-    MarginLeft_Md_5("ml-md-5"),
+    MarginLeft_Md_5("ms-md-5"),
     /**
      * Separates from the left 5matically
      */
-    MarginLeft_Lg_5("ml-lg-5"),
+    MarginLeft_Lg_5("ms-lg-5"),
     /**
      * Separates from the left 5matically
      */
-    MarginLeft_Xl_5("ml-xl-5"),
+    MarginLeft_Xl_5("ms-xl-5"),
 
     /**
      * Separates from the right 5matically
      */
-    MarginRight_Xs_5("mr-xs-5"),
+    MarginRight_Xs_5("me-xs-5"),
     /**
      * Separates from the right 5matically
      */
-    MarginRight_Sm_5("mr-sm-5"),
+    MarginRight_Sm_5("me-sm-5"),
     /**
      * Separates from the right 5matically
      */
-    MarginRight_Md_5("mr-md-5"),
+    MarginRight_Md_5("me-md-5"),
     /**
      * Separates from the right 5matically
      */
-    MarginRight_Lg_5("mr-lg-5"),
+    MarginRight_Lg_5("me-lg-5"),
     /**
      * Separates from the right 5matically
      */
-    MarginRight_Xl_5("mr-xl-5"),
+    MarginRight_Xl_5("me-xl-5"),
 
     /**
      * Separates from the Bottom 5matically

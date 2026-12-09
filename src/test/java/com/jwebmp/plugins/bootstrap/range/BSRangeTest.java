@@ -17,14 +17,14 @@ class BSRangeTest {
         String html = range.toString(0);
 
         assertTrue(html.startsWith("<input"), html);
-        assertRootHasClass(html, "custom-range");
+        assertRootHasClass(html, "form-range");
         assertContains(html, "max=\"5\"", "min=\"0\"", "step=\"0.1\"", "type=\"range\"");
     }
 
     @Test
     void testDefaultRangeHasNoBounds() {
         String html = new BSRange<>().toString(0);
-        assertRootHasClass(html, "custom-range");
+        assertRootHasClass(html, "form-range");
         assertContains(html, "type=\"range\"");
         assertNotContains(html, "max=", "min=", "step=");
     }

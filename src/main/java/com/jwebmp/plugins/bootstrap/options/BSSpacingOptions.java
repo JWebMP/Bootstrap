@@ -105,44 +105,44 @@ public enum BSSpacingOptions implements IBSComponentOptions {
     /**
      * Sets the margin to the spacer
      */
-    Margin_Left_1("ml-1"),
+    Margin_Left_1("ms-1"),
     /**
      * Sets the margin to the spacer
      */
-    Margin_Left_2("ml-2"),
+    Margin_Left_2("ms-2"),
     /**
      * Sets the margin to the spacer
      */
-    Margin_Left_3("ml-3"),
+    Margin_Left_3("ms-3"),
     /**
      * Sets the margin to the spacer
      */
-    Margin_Left_4("ml-4"),
+    Margin_Left_4("ms-4"),
     /**
      * Sets the margin to the spacer
      */
-    Margin_Left_5("ml-5"),
+    Margin_Left_5("ms-5"),
 
     /**
      * Sets the margin to the spacer
      */
-    Margin_Right_1("mr-1"),
+    Margin_Right_1("me-1"),
     /**
      * Sets the margin to the spacer
      */
-    Margin_Right_2("mr-2"),
+    Margin_Right_2("me-2"),
     /**
      * Sets the margin to the spacer
      */
-    Margin_Right_3("mr-3"),
+    Margin_Right_3("me-3"),
     /**
      * Sets the margin to the spacer
      */
-    Margin_Right_4("mr-4"),
+    Margin_Right_4("me-4"),
     /**
      * Sets the margin to the spacer
      */
-    Margin_Right_5("mr-5"),
+    Margin_Right_5("me-5"),
 
     /**
      * Sets the margin to the spacer
@@ -229,44 +229,44 @@ public enum BSSpacingOptions implements IBSComponentOptions {
     /**
      * Sets the padding to the spacer
      */
-    Padding_Left_1("pl-1"),
+    Padding_Left_1("ps-1"),
     /**
      * Sets the padding to the spacer
      */
-    Padding_Left_2("pl-2"),
+    Padding_Left_2("ps-2"),
     /**
      * Sets the padding to the spacer
      */
-    Padding_Left_3("pl-3"),
+    Padding_Left_3("ps-3"),
     /**
      * Sets the padding to the spacer
      */
-    Padding_Left_4("pl-4"),
+    Padding_Left_4("ps-4"),
     /**
      * Sets the padding to the spacer
      */
-    Padding_Left_5("pl-5"),
+    Padding_Left_5("ps-5"),
 
     /**
      * Sets the padding to the spacer
      */
-    Padding_Right_1("pr-1"),
+    Padding_Right_1("pe-1"),
     /**
      * Sets the padding to the spacer
      */
-    Padding_Right_2("pr-2"),
+    Padding_Right_2("pe-2"),
     /**
      * Sets the padding to the spacer
      */
-    Padding_Right_3("pr-3"),
+    Padding_Right_3("pe-3"),
     /**
      * Sets the padding to the spacer
      */
-    Padding_Right_4("pr-4"),
+    Padding_Right_4("pe-4"),
     /**
      * Sets the padding to the spacer
      */
-    Padding_Right_5("pr-5"),
+    Padding_Right_5("pe-5"),
 
     /**
      * Sets the padding to the spacer

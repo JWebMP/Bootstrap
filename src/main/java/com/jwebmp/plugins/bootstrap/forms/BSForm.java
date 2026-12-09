@@ -231,12 +231,12 @@ public class BSForm<J extends BSForm<J>> extends AngularForm<J> implements IBSFo
         group.setForm(this);
         group.getInput().setMultiple(multiple);
         if (styled) {
-            addClass("custom-select");
+            addClass("form-select");
             if (largeOrSmall != null) {
                 if (largeOrSmall) {
-                    addClass("custom-select-lg");
+                    addClass("form-select-lg");
                 } else {
-                    addClass("custom-select-sm");
+                    addClass("form-select-sm");
                 }
             }
         }
@@ -378,12 +378,12 @@ public class BSForm<J extends BSForm<J>> extends AngularForm<J> implements IBSFo
         group.setForm(this);
         group.getInput().setMultiple(multiple);
         if (styled) {
-            addClass("custom-select");
+            addClass("form-select");
             if (largeOrSmall != null) {
                 if (largeOrSmall) {
-                    addClass("custom-select-lg");
+                    addClass("form-select-lg");
                 } else {
-                    addClass("custom-select-sm");
+                    addClass("form-select-sm");
                 }
             }
         }

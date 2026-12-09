@@ -167,10 +167,20 @@ public class BSProgressBar<J extends BSProgressBar<J>>
         return percent;
     }
 
+    /**
+     * Returns the striped property: whether or not the progress bar is striped.
+     *
+     * @return the current striped value, or {@code null} if it has not been set
+     */
     public Boolean getStriped() {
         return striped;
     }
 
+    /**
+     * Returns the animated property: if animated.
+     *
+     * @return the current animated value, or {@code null} if it has not been set
+     */
     public Boolean getAnimated() {
         return animated;
     }

@@ -39,7 +39,7 @@ class BSCheckBoxGroupTest {
         themeSelection.getLabel().setText("Test Custom Switch");
         String html = themeSelection.toString(0);
 
-        assertRootHasClass(html, "custom-control", "custom-switch", "col-md-12", "ml-1");
+        assertRootHasClass(html, "custom-control", "custom-switch", "col-md-12", "ms-1");
         assertContains(html, "type=\"checkbox\"", "Test Custom Switch</label>");
         assertRootLacksClass(html, "custom-checkbox");
     }

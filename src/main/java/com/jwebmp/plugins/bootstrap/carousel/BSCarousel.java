@@ -139,6 +139,11 @@ public abstract class BSCarousel<J extends BSCarousel<J>>
         return (J) this;
     }
 
+    /**
+     * Returns the carousel slides property: the actual carousel slides displaying div.
+     *
+     * @return the current carousel slides value, or {@code null} if it has not been set
+     */
     public List<BSCarouselSlide<?>> getCarouselSlides() {
         if (carouselSlides == null) {
             carouselSlides = new ArrayList<>();
@@ -146,6 +151,12 @@ public abstract class BSCarousel<J extends BSCarousel<J>>
         return carouselSlides;
     }
 
+    /**
+     * Sets the carousel slides property: the actual carousel slides displaying div.
+     *
+     * @param carouselSlides the actual carousel slides displaying div
+     * @return this component for fluent chaining
+     */
     @SuppressWarnings("unchecked")
     public J setCarouselSlides(List<BSCarouselSlide<?>> carouselSlides) {
         this.carouselSlides = carouselSlides;

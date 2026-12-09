@@ -3,9 +3,9 @@ package com.jwebmp.plugins.bootstrap.select;
 import com.jwebmp.core.base.interfaces.ICssClassName;
 
 public enum BSSelectSizes implements ICssClassName {
-    Small("custom-select-sm"),
-    Normal("custom-select"),
-    Large("custom-select-lg");
+    Small("form-select-sm"),
+    Normal("form-select"),
+    Large("form-select-lg");
 
     private String className;
 

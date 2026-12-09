@@ -41,7 +41,7 @@ public enum BSNavBarPositioning implements IBSComponentOptions {
     @JsonValue
     @Override
     public String toString() {
-        return "navbar-"
-                + name().toLowerCase().replace(STRING_DOLLAR, STRING_SPACE).replace(CHAR_UNDERSCORE, CHAR_DASH);
+        // Bootstrap 5 positioning utilities are .fixed-top, .fixed-bottom and .sticky-top (no navbar- prefix)
+        return name().toLowerCase().replace(STRING_DOLLAR, STRING_SPACE).replace(CHAR_UNDERSCORE, CHAR_DASH);
     }
 }

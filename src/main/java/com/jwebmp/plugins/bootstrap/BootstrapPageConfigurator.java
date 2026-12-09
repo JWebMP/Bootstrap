@@ -22,7 +22,7 @@ import jakarta.validation.constraints.NotNull;
                 "Bootstrap is the most popular HTML, CSS, and JS framework for developing responsive, mobile first projects "
                         + "on the web",
         pluginUniqueName = "bootstrap",
-        pluginVersion = "5.3.8",
+        pluginVersion = "5.3.9",
         pluginCategories = "bootstrap, ui, web ui, framework",
         pluginSubtitle = "Bootstrap makes front-end web development faster and easier.",
         pluginSourceUrl = "https://getbootstrap.com/",
@@ -37,8 +37,8 @@ import jakarta.validation.constraints.NotNull;
         pluginModuleName = "com.jwebmp.plugins.bootstrap",
         pluginStatus = PluginStatus.Released)
 @TsDependency(value = "@ng-bootstrap/ng-bootstrap", version = "^21.0.0")
-@TsDependency(value = "@popperjs/core", version = "*")
-@TsDependency(value = "bootstrap", version = "^5.3.8")
+@TsDependency(value = "@popperjs/core", version = "^2.11.8")
+@TsDependency(value = "bootstrap", version = "^5.3.9")
 @TsDependency(value = "@angular/localize", version = "^22.0.0")
 
 /*@TsDependency(value = "ng-bootstrap-datetime-angular-13", version = "^0.1.33")

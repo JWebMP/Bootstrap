@@ -16,11 +16,11 @@ public enum BSPaddingOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    PaddingLeft_Auto("pl-auto"),
+    PaddingLeft_Auto("ps-auto"),
     /**
      * Separates from the right automatically
      */
-    PaddingRight_Auto("pr-auto"),
+    PaddingRight_Auto("pe-auto"),
     /**
      * Separates from the right automatically
      */
@@ -37,44 +37,44 @@ public enum BSPaddingOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    PaddingLeft_Xs_Auto("pl-xs-auto"),
+    PaddingLeft_Xs_Auto("ps-xs-auto"),
     /**
      * Separates from the left automatically
      */
-    PaddingLeft_Sm_Auto("pl-sm-auto"),
+    PaddingLeft_Sm_Auto("ps-sm-auto"),
     /**
      * Separates from the left automatically
      */
-    PaddingLeft_Md_Auto("pl-md-auto"),
+    PaddingLeft_Md_Auto("ps-md-auto"),
     /**
      * Separates from the left automatically
      */
-    PaddingLeft_Lg_Auto("pl-lg-auto"),
+    PaddingLeft_Lg_Auto("ps-lg-auto"),
     /**
      * Separates from the left automatically
      */
-    PaddingLeft_Xl_Auto("pl-xl-auto"),
+    PaddingLeft_Xl_Auto("ps-xl-auto"),
 
     /**
      * Separates from the right automatically
      */
-    PaddingRight_Xs_Auto("pr-xs-auto"),
+    PaddingRight_Xs_Auto("pe-xs-auto"),
     /**
      * Separates from the right automatically
      */
-    PaddingRight_Sm_Auto("pr-sm-auto"),
+    PaddingRight_Sm_Auto("pe-sm-auto"),
     /**
      * Separates from the right automatically
      */
-    PaddingRight_Md_Auto("pr-md-auto"),
+    PaddingRight_Md_Auto("pe-md-auto"),
     /**
      * Separates from the right automatically
      */
-    PaddingRight_Lg_Auto("pr-lg-auto"),
+    PaddingRight_Lg_Auto("pe-lg-auto"),
     /**
      * Separates from the right automatically
      */
-    PaddingRight_Xl_Auto("pr-xl-auto"),
+    PaddingRight_Xl_Auto("pe-xl-auto"),
 
     /**
      * Separates from the Bottom automatically
@@ -121,19 +121,19 @@ public enum BSPaddingOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    PaddingLeft_0("pl-0"),
+    PaddingLeft_0("ps-0"),
     /**
      * Separates from the left automatically
      */
-    PaddingLeft_1("pl-1"),
+    PaddingLeft_1("ps-1"),
     /**
      * Separates from the right automatically
      */
-    PaddingRight_1("pr-1"),
+    PaddingRight_1("pe-1"),
     /**
      * Separates from the right automatically
      */
-    PaddingRight_0("pr-0"),
+    PaddingRight_0("pe-0"),
     /**
      * Separates from the Bottom automatically
      */
@@ -155,11 +155,11 @@ public enum BSPaddingOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    PaddingLeft_2("pl-2"),
+    PaddingLeft_2("ps-2"),
     /**
      * Separates from the right automatically
      */
-    PaddingRight_2("pr-2"),
+    PaddingRight_2("pe-2"),
     /**
      * Separates from the Bottom automatically
      */
@@ -172,11 +172,11 @@ public enum BSPaddingOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    PaddingLeft_3("pl-3"),
+    PaddingLeft_3("ps-3"),
     /**
      * Separates from the right automatically
      */
-    PaddingRight_3("pr-3"),
+    PaddingRight_3("pe-3"),
     /**
      * Separates from the Bottom automatically
      */
@@ -189,11 +189,11 @@ public enum BSPaddingOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    PaddingLeft_4("pl-4"),
+    PaddingLeft_4("ps-4"),
     /**
      * Separates from the right automatically
      */
-    PaddingRight_4("pr-4"),
+    PaddingRight_4("pe-4"),
     /**
      * Separates from the Bottom automatically
      */
@@ -206,11 +206,11 @@ public enum BSPaddingOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    PaddingLeft_5("pl-5"),
+    PaddingLeft_5("ps-5"),
     /**
      * Separates from the right automatically
      */
-    PaddingRight_5("pr-5"),
+    PaddingRight_5("pe-5"),
     /**
      * Separates from the Bottom automatically
      */
@@ -223,44 +223,44 @@ public enum BSPaddingOptions implements IBSComponentOptions {
     /**
      * Separates from the left 1matically
      */
-    PaddingLeft_Xs_1("pl-xs-1"),
+    PaddingLeft_Xs_1("ps-xs-1"),
     /**
      * Separates from the left 1matically
      */
-    PaddingLeft_Sm_1("pl-sm-1"),
+    PaddingLeft_Sm_1("ps-sm-1"),
     /**
      * Separates from the left 1matically
      */
-    PaddingLeft_Md_1("pl-md-1"),
+    PaddingLeft_Md_1("ps-md-1"),
     /**
      * Separates from the left 1matically
      */
-    PaddingLeft_Lg_1("pl-lg-1"),
+    PaddingLeft_Lg_1("ps-lg-1"),
     /**
      * Separates from the left 1matically
      */
-    PaddingLeft_Xl_1("pl-xl-1"),
+    PaddingLeft_Xl_1("ps-xl-1"),
 
     /**
      * Separates from the right 1matically
      */
-    PaddingRight_Xs_1("pr-xs-1"),
+    PaddingRight_Xs_1("pe-xs-1"),
     /**
      * Separates from the right 1matically
      */
-    PaddingRight_Sm_1("pr-sm-1"),
+    PaddingRight_Sm_1("pe-sm-1"),
     /**
      * Separates from the right 1matically
      */
-    PaddingRight_Md_1("pr-md-1"),
+    PaddingRight_Md_1("pe-md-1"),
     /**
      * Separates from the right 1matically
      */
-    PaddingRight_Lg_1("pr-lg-1"),
+    PaddingRight_Lg_1("pe-lg-1"),
     /**
      * Separates from the right 1matically
      */
-    PaddingRight_Xl_1("pr-xl-1"),
+    PaddingRight_Xl_1("pe-xl-1"),
 
     /**
      * Separates from the Bottom 1matically
@@ -286,44 +286,44 @@ public enum BSPaddingOptions implements IBSComponentOptions {
     /**
      * Separates from the left 2matically
      */
-    PaddingLeft_Xs_2("pl-xs-2"),
+    PaddingLeft_Xs_2("ps-xs-2"),
     /**
      * Separates from the left 2matically
      */
-    PaddingLeft_Sm_2("pl-sm-2"),
+    PaddingLeft_Sm_2("ps-sm-2"),
     /**
      * Separates from the left 2matically
      */
-    PaddingLeft_Md_2("pl-md-2"),
+    PaddingLeft_Md_2("ps-md-2"),
     /**
      * Separates from the left 2matically
      */
-    PaddingLeft_Lg_2("pl-lg-2"),
+    PaddingLeft_Lg_2("ps-lg-2"),
     /**
      * Separates from the left 2matically
      */
-    PaddingLeft_Xl_2("pl-xl-2"),
+    PaddingLeft_Xl_2("ps-xl-2"),
 
     /**
      * Separates from the right 2matically
      */
-    PaddingRight_Xs_2("pr-xs-2"),
+    PaddingRight_Xs_2("pe-xs-2"),
     /**
      * Separates from the right 2matically
      */
-    PaddingRight_Sm_2("pr-sm-2"),
+    PaddingRight_Sm_2("pe-sm-2"),
     /**
      * Separates from the right 2matically
      */
-    PaddingRight_Md_2("pr-md-2"),
+    PaddingRight_Md_2("pe-md-2"),
     /**
      * Separates from the right 2matically
      */
-    PaddingRight_Lg_2("pr-lg-2"),
+    PaddingRight_Lg_2("pe-lg-2"),
     /**
      * Separates from the right 2matically
      */
-    PaddingRight_Xl_2("pr-xl-2"),
+    PaddingRight_Xl_2("pe-xl-2"),
 
     /**
      * Separates from the Bottom 2matically
@@ -349,44 +349,44 @@ public enum BSPaddingOptions implements IBSComponentOptions {
     /**
      * Separates from the left 3matically
      */
-    PaddingLeft_Xs_3("pl-xs-3"),
+    PaddingLeft_Xs_3("ps-xs-3"),
     /**
      * Separates from the left 3matically
      */
-    PaddingLeft_Sm_3("pl-sm-3"),
+    PaddingLeft_Sm_3("ps-sm-3"),
     /**
      * Separates from the left 3matically
      */
-    PaddingLeft_Md_3("pl-md-3"),
+    PaddingLeft_Md_3("ps-md-3"),
     /**
      * Separates from the left 3matically
      */
-    PaddingLeft_Lg_3("pl-lg-3"),
+    PaddingLeft_Lg_3("ps-lg-3"),
     /**
      * Separates from the left 3matically
      */
-    PaddingLeft_Xl_3("pl-xl-3"),
+    PaddingLeft_Xl_3("ps-xl-3"),
 
     /**
      * Separates from the right 3matically
      */
-    PaddingRight_Xs_3("pr-xs-3"),
+    PaddingRight_Xs_3("pe-xs-3"),
     /**
      * Separates from the right 3matically
      */
-    PaddingRight_Sm_3("pr-sm-3"),
+    PaddingRight_Sm_3("pe-sm-3"),
     /**
      * Separates from the right 3matically
      */
-    PaddingRight_Md_3("pr-md-3"),
+    PaddingRight_Md_3("pe-md-3"),
     /**
      * Separates from the right 3matically
      */
-    PaddingRight_Lg_3("pr-lg-3"),
+    PaddingRight_Lg_3("pe-lg-3"),
     /**
      * Separates from the right 3matically
      */
-    PaddingRight_Xl_3("pr-xl-3"),
+    PaddingRight_Xl_3("pe-xl-3"),
 
     /**
      * Separates from the Bottom 3matically
@@ -412,44 +412,44 @@ public enum BSPaddingOptions implements IBSComponentOptions {
     /**
      * Separates from the left 4matically
      */
-    PaddingLeft_Xs_4("pl-xs-4"),
+    PaddingLeft_Xs_4("ps-xs-4"),
     /**
      * Separates from the left 4matically
      */
-    PaddingLeft_Sm_4("pl-sm-4"),
+    PaddingLeft_Sm_4("ps-sm-4"),
     /**
      * Separates from the left 4matically
      */
-    PaddingLeft_Md_4("pl-md-4"),
+    PaddingLeft_Md_4("ps-md-4"),
     /**
      * Separates from the left 4matically
      */
-    PaddingLeft_Lg_4("pl-lg-4"),
+    PaddingLeft_Lg_4("ps-lg-4"),
     /**
      * Separates from the left 4matically
      */
-    PaddingLeft_Xl_4("pl-xl-4"),
+    PaddingLeft_Xl_4("ps-xl-4"),
 
     /**
      * Separates from the right 4matically
      */
-    PaddingRight_Xs_4("pr-xs-4"),
+    PaddingRight_Xs_4("pe-xs-4"),
     /**
      * Separates from the right 4matically
      */
-    PaddingRight_Sm_4("pr-sm-4"),
+    PaddingRight_Sm_4("pe-sm-4"),
     /**
      * Separates from the right 4matically
      */
-    PaddingRight_Md_4("pr-md-4"),
+    PaddingRight_Md_4("pe-md-4"),
     /**
      * Separates from the right 4matically
      */
-    PaddingRight_Lg_4("pr-lg-4"),
+    PaddingRight_Lg_4("pe-lg-4"),
     /**
      * Separates from the right 4matically
      */
-    PaddingRight_Xl_4("pr-xl-4"),
+    PaddingRight_Xl_4("pe-xl-4"),
 
     /**
      * Separates from the Bottom 4matically
@@ -475,44 +475,44 @@ public enum BSPaddingOptions implements IBSComponentOptions {
     /**
      * Separates from the left 5matically
      */
-    PaddingLeft_Xs_5("pl-xs-5"),
+    PaddingLeft_Xs_5("ps-xs-5"),
     /**
      * Separates from the left 5matically
      */
-    PaddingLeft_Sm_5("pl-sm-5"),
+    PaddingLeft_Sm_5("ps-sm-5"),
     /**
      * Separates from the left 5matically
      */
-    PaddingLeft_Md_5("pl-md-5"),
+    PaddingLeft_Md_5("ps-md-5"),
     /**
      * Separates from the left 5matically
      */
-    PaddingLeft_Lg_5("pl-lg-5"),
+    PaddingLeft_Lg_5("ps-lg-5"),
     /**
      * Separates from the left 5matically
      */
-    PaddingLeft_Xl_5("pl-xl-5"),
+    PaddingLeft_Xl_5("ps-xl-5"),
 
     /**
      * Separates from the right 5matically
      */
-    PaddingRight_Xs_5("pr-xs-5"),
+    PaddingRight_Xs_5("pe-xs-5"),
     /**
      * Separates from the right 5matically
      */
-    PaddingRight_Sm_5("pr-sm-5"),
+    PaddingRight_Sm_5("pe-sm-5"),
     /**
      * Separates from the right 5matically
      */
-    PaddingRight_Md_5("pr-md-5"),
+    PaddingRight_Md_5("pe-md-5"),
     /**
      * Separates from the right 5matically
      */
-    PaddingRight_Lg_5("pr-lg-5"),
+    PaddingRight_Lg_5("pe-lg-5"),
     /**
      * Separates from the right 5matically
      */
-    PaddingRight_Xl_5("pr-xl-5"),
+    PaddingRight_Xl_5("pe-xl-5"),
 
     /**
      * Separates from the Bottom 5matically

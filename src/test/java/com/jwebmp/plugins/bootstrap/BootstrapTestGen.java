@@ -5,8 +5,7 @@ import com.jwebmp.core.base.angular.client.services.interfaces.INgApp;
 import com.jwebmp.core.base.angular.services.compiler.TypeScriptCompiler;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
-import java.util.concurrent.TimeUnit;
+import static org.junit.jupiter.api.Assertions.*;
 
 import static com.jwebmp.core.base.angular.client.services.interfaces.AnnotationUtils.getTsFilename;
 import static com.jwebmp.core.base.angular.client.services.interfaces.IComponent.getClassDirectory;
@@ -14,17 +13,17 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.IComponent
 public class BootstrapTestGen {
 
     @Test
-    public void testAppSearch() throws IOException, InterruptedException {
+    public void testAppSearch() {
         IGuiceContext.instance().inject();
-        for (INgApp<?> app : TypeScriptCompiler.getAllApps()) {
-            TypeScriptCompiler compiler = new TypeScriptCompiler(app);
+        var apps = TypeScriptCompiler.getAllApps();
 
-            System.out.println("Generating @NgApp (" + getTsFilename(app.getClass()) + ") " + "in folder "
-                    + getClassDirectory(app.getClass()));
-            System.out.println("================");
-            //	compiler.renderAppTS(app);
-            System.out.println("================");
+        assertFalse(apps.isEmpty(), "the Bootstrap test application must be discovered as an @NgApp");
+        assertTrue(apps.stream().anyMatch(app -> app instanceof BootstrapApp), "BootstrapApp not discovered: " + apps);
+        for (INgApp<?> app : apps) {
+            String filename = getTsFilename(app.getClass());
+            assertNotNull(filename);
+            assertFalse(filename.isBlank(), "empty ts filename for " + app.getClass());
+            assertNotNull(getClassDirectory(app.getClass()));
         }
-        TimeUnit.SECONDS.sleep(2);
     }
 }

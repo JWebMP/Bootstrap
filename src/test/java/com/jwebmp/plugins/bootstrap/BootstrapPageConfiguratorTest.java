@@ -60,9 +60,9 @@ public class BootstrapPageConfiguratorTest {
     @Test
     public void testNpmDependencies() {
         Map<String, String> deps = npmDependencies();
-        assertEquals("^5.3.8", deps.get("bootstrap"));
+        assertEquals("^5.3.9", deps.get("bootstrap"));
         assertEquals("^21.0.0", deps.get("@ng-bootstrap/ng-bootstrap"));
-        assertEquals("*", deps.get("@popperjs/core"));
+        assertEquals("^2.11.8", deps.get("@popperjs/core"));
         assertEquals("^22.0.0", deps.get("@angular/localize"));
         assertEquals(4, deps.size(), "no unexpected npm dependency is contributed: " + deps);
     }
@@ -106,7 +106,7 @@ public class BootstrapPageConfiguratorTest {
         PluginInformation info = BootstrapPageConfigurator.class.getAnnotation(PluginInformation.class);
         assertNotNull(info);
         assertEquals("bootstrap", info.pluginUniqueName());
-        assertEquals("5.3.8", info.pluginVersion());
+        assertEquals("5.3.9", info.pluginVersion());
         assertEquals("com.jwebmp.plugins", info.pluginGroupId());
         assertEquals("bootstrap", info.pluginArtifactId());
         assertEquals("com.jwebmp.plugins.bootstrap", info.pluginModuleName());

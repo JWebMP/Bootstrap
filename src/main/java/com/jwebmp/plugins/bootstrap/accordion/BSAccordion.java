@@ -52,10 +52,21 @@ public class BSAccordion<J extends BSAccordion<J>>
         return (J) this;
     }
 
+    /**
+     * Returns the close others property: if this accordion must only display one at a time.
+     *
+     * @return the current close others value
+     */
     public boolean isCloseOthers() {
         return closeOthers;
     }
 
+    /**
+     * Sets the close others property: if this accordion must only display one at a time.
+     *
+     * @param closeOthers if this accordion must only display one at a time
+     * @return this component for fluent chaining
+     */
     @SuppressWarnings("unchecked")
     public J setCloseOthers(boolean closeOthers) {
         this.closeOthers = closeOthers;
