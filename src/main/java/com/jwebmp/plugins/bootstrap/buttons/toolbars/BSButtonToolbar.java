@@ -39,14 +39,15 @@ public class BSButtonToolbar<J extends BSButtonToolbar<J>>
     /**
      * Sets the screen reader label for this group
      *
-     * @param label
+     * @param label the accessible label announced by screen readers
      *
-     * @return
+     * @return this toolbar for fluent chaining
      */
     @Override
-    public final BSButtonToolbar setAriaLabel(String label) {
+    @SuppressWarnings("unchecked")
+    public final J setAriaLabel(String label) {
         addAttribute(GlobalAttributes.Aria_Label, label);
-        return this;
+        return (J) this;
     }
 
     /**

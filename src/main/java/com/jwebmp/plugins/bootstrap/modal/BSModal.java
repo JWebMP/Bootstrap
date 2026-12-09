@@ -118,12 +118,30 @@ public class BSModal<J extends BSModal<J>>
         return modalHeader;
     }
 
-    public void setModalHeader(BSModalHeader<?> modalHeader) {
+    /**
+     * Sets the header section rendered at the top of the modal.
+     *
+     * @param modalHeader the header component
+     *
+     * @return this modal for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setModalHeader(BSModalHeader<?> modalHeader) {
         this.modalHeader = modalHeader;
+        return (J) this;
     }
 
-    public void setModalBody(BSModalBody<?> modalContent) {
+    /**
+     * Sets the body section rendered in the middle of the modal.
+     *
+     * @param modalContent the body component
+     *
+     * @return this modal for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setModalBody(BSModalBody<?> modalContent) {
         this.modalContent = modalContent;
+        return (J) this;
     }
 
     public BSModalFooter<?> getModalFooter() {
@@ -133,8 +151,17 @@ public class BSModal<J extends BSModal<J>>
         return modalFooter;
     }
 
-    public void setModalFooter(BSModalFooter<?> modalFooter) {
+    /**
+     * Sets the footer section rendered at the bottom of the modal.
+     *
+     * @param modalFooter the footer component
+     *
+     * @return this modal for fluent chaining
+     */
+    @SuppressWarnings("unchecked")
+    public J setModalFooter(BSModalFooter<?> modalFooter) {
         this.modalFooter = modalFooter;
+        return (J) this;
     }
 
     public String getTemplateName() {

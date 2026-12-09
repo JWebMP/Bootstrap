@@ -76,12 +76,16 @@ public class BSContainer<J extends BSContainer<J>>
     /**
      * Sets the container type on this container
      *
-     * @param type
+     * @param type the container type; any previously applied container class is removed first
+     *
+     * @return this container for fluent chaining
      */
-    public void setContainerType(BSContainerOptions type) {
+    @SuppressWarnings("unchecked")
+    public J setContainerType(BSContainerOptions type) {
         for (BSContainerOptions value : BSContainerOptions.values()) {
             removeClass(value.toString());
         }
         addClass(type.toString());
+        return (J) this;
     }
 }
