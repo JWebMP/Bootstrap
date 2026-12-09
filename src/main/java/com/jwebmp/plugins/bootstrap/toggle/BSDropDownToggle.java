@@ -2,9 +2,7 @@ package com.jwebmp.plugins.bootstrap.toggle;
 
 import com.jwebmp.core.base.html.Div;
 import com.jwebmp.core.base.html.List;
-import com.jwebmp.core.base.html.attributes.ButtonAttributes;
 import com.jwebmp.core.base.html.attributes.GlobalAttributes;
-import com.jwebmp.core.base.html.attributes.LinkAttributes;
 import com.jwebmp.plugins.bootstrap.dropdown.options.BSDropDownOptions;
 import jakarta.validation.constraints.NotNull;
 
@@ -42,12 +40,11 @@ public class BSDropDownToggle<J extends BSDropDownToggle<J>>
     @SuppressWarnings("unused")
     @NotNull
     public BSDropDownToggle(BSDropDownToggleTitleLink<?> titleItem, List<?, ?, ?, ?> contents) {
-        setTag(titleItem.getTag());
+        addClass(BSDropDownOptions.Dropdown);
         setTitle(titleItem);
         setContents(contents);
 
-        addAttribute(GlobalAttributes.Aria_HasPopup, "false");
-        addAttribute(GlobalAttributes.Aria_Expanded, "false");
+        titleItem.addAttribute(GlobalAttributes.Aria_Expanded, "false");
     }
 
     /**
@@ -59,9 +56,11 @@ public class BSDropDownToggle<J extends BSDropDownToggle<J>>
     @SuppressWarnings("unused")
     @NotNull
     public BSDropDownToggle(BSDropDownToggleTitleButton<?> titleItem, List<?, ?, ?, ?> contents) {
-        setTag(titleItem.getTag());
+        addClass(BSDropDownOptions.Dropdown);
         setTitle(titleItem);
         setContents(contents);
+
+        titleItem.addAttribute(GlobalAttributes.Aria_Expanded, "false");
     }
 
     /**
@@ -78,7 +77,7 @@ public class BSDropDownToggle<J extends BSDropDownToggle<J>>
         if (title != null) {
             getChildren().addFirst(this.title);
             if (contents != null) {
-                title.addAttribute(String.valueOf(ButtonAttributes.Data_Target), contents.getID(true));
+                title.addAttribute(BSToggleAttributes.Data_Target.toString(), contents.getID(true));
             }
         }
         return (J) this;
@@ -111,7 +110,7 @@ public class BSDropDownToggle<J extends BSDropDownToggle<J>>
             getChildren().addFirst(this.title);
             // setChildren(new LinkedHashSet<>(tempList));
             if (contents != null) {
-                title.addAttribute(LinkAttributes.Data_Target, contents.getID(true));
+                title.addAttribute(BSToggleAttributes.Data_Target.toString(), contents.getID(true));
             }
         }
         return (J) this;
@@ -141,7 +140,7 @@ public class BSDropDownToggle<J extends BSDropDownToggle<J>>
 
         if (contents != null) {
             contents.addClass(BSDropDownOptions.Dropdown_Menu);
-            title.cast().asAttributeBase().addAttribute(ButtonAttributes.Data_Target.toString(), contents.getID(true));
+            title.cast().asAttributeBase().addAttribute(BSToggleAttributes.Data_Target.toString(), contents.getID(true));
         }
         return (J) this;
     }

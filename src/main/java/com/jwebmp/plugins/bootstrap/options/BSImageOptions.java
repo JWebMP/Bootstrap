@@ -36,6 +36,12 @@ public enum BSImageOptions implements IBSComponentOptions {
 
     @Override
     public String toString() {
-        return name().toLowerCase().replace(CHAR_UNDERSCORE, CHAR_DASH);
+        return switch (this) {
+            // Bootstrap 5 names: rounded, rounded-circle and img-fluid
+            case Img_Rounded -> "rounded";
+            case Img_Circle -> "rounded-circle";
+            case Img_Responsive -> "img-fluid";
+            default -> name().toLowerCase().replace(CHAR_UNDERSCORE, CHAR_DASH);
+        };
     }
 }

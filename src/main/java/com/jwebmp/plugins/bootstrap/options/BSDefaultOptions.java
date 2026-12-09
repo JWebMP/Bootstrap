@@ -177,6 +177,12 @@ public enum BSDefaultOptions implements IBSComponentOptions {
     @JsonValue
     @Override
     public String toString() {
-        return name().toLowerCase().replaceAll("\\$", STRING_SPACE).replace(CHAR_UNDERSCORE, CHAR_DASH);
+        String derived = name().toLowerCase().replaceAll("\\$", STRING_SPACE).replace(CHAR_UNDERSCORE, CHAR_DASH);
+        // the Bootstrap 3 and 4 float helpers are float-start and float-end in Bootstrap 5
+        return switch (derived) {
+            case "float-left", "pull-left" -> "float-start";
+            case "float-right", "pull-right" -> "float-end";
+            default -> derived;
+        };
     }
 }

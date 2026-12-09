@@ -38,7 +38,7 @@ public class BSModalFooter<J extends BSModalFooter<J>> extends DivSimple<J>
     public BSButton<?> addDismissButton() {
         BSButton<?> button = new BSButton<>();
         button.setText("Close");
-        button.addAttribute("data-dismiss", "modal");
+        button.addAttribute("data-bs-dismiss", "modal");
         add(button);
         return button;
     }

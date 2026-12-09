@@ -34,44 +34,44 @@ public class BSBadgeTest {
         assertTrue(html.startsWith("<span"), html);
         assertContains(html, ">13</span>");
         assertRootHasClass(html, "badge");
-        assertRootLacksClass(html, "badge-pill", "badge-success");
+        assertRootLacksClass(html, "rounded-pill", "text-bg-success");
 
         badge.setSuccess(true);
-        assertRootHasClass(badge.toString(true), "badge", "badge-success");
+        assertRootHasClass(badge.toString(true), "badge", "text-bg-success");
     }
 
     @Test
     public void testPillAddsPillClass() {
-        assertRootHasClass(new BSBadge<>("1", true).toString(true), "badge", "badge-pill");
-        assertRootHasClass(new BSBadge<>(true).toString(true), "badge", "badge-pill");
+        assertRootHasClass(new BSBadge<>("1", true).toString(true), "badge", "rounded-pill");
+        assertRootHasClass(new BSBadge<>(true).toString(true), "badge", "rounded-pill");
     }
 
     @Test
     public void testStyleCanBeRemoved() {
         BSBadge<?> badge = new BSBadge<>("13", false);
         badge.setSuccess(true);
-        assertRootHasClass(badge.toString(true), "badge-success");
+        assertRootHasClass(badge.toString(true), "text-bg-success");
         badge.setSuccess(false);
-        assertRootLacksClass(badge.toString(true), "badge-success");
+        assertRootLacksClass(badge.toString(true), "text-bg-success");
         assertRootHasClass(badge.toString(true), "badge");
     }
 
     @Test
     public void testOtherStyles() {
-        assertRootHasClass(new BSBadge<>("x", false).setDanger(true).toString(true), "badge-danger");
-        assertRootHasClass(new BSBadge<>("x", false).setInfo(true).toString(true), "badge-info");
-        assertRootHasClass(new BSBadge<>("x", false).setWarning(true).toString(true), "badge-warning");
-        assertRootHasClass(new BSBadge<>("x", false).setPrimary(true).toString(true), "badge-primary");
-        assertRootHasClass(new BSBadge<>("x", false).setSecondary(true).toString(true), "badge-secondary");
-        assertRootHasClass(new BSBadge<>("x", false).setDark(true).toString(true), "badge-dark");
-        assertRootHasClass(new BSBadge<>("x", false).setLight(true).toString(true), "badge-light");
-        assertRootLacksClass(new BSBadge<>("x", false).setDanger(false).toString(true), "badge-danger");
+        assertRootHasClass(new BSBadge<>("x", false).setDanger(true).toString(true), "text-bg-danger");
+        assertRootHasClass(new BSBadge<>("x", false).setInfo(true).toString(true), "text-bg-info");
+        assertRootHasClass(new BSBadge<>("x", false).setWarning(true).toString(true), "text-bg-warning");
+        assertRootHasClass(new BSBadge<>("x", false).setPrimary(true).toString(true), "text-bg-primary");
+        assertRootHasClass(new BSBadge<>("x", false).setSecondary(true).toString(true), "text-bg-secondary");
+        assertRootHasClass(new BSBadge<>("x", false).setDark(true).toString(true), "text-bg-dark");
+        assertRootHasClass(new BSBadge<>("x", false).setLight(true).toString(true), "text-bg-light");
+        assertRootLacksClass(new BSBadge<>("x", false).setDanger(false).toString(true), "text-bg-danger");
     }
 
     @Test
     public void testConstructorOptions() {
         BSBadge<?> badge = new BSBadge<>("x", true, BSBadgeOptions.Badge_Danger);
-        assertRootHasClass(badge.toString(true), "badge", "badge-pill", "badge-danger");
+        assertRootHasClass(badge.toString(true), "badge", "rounded-pill", "text-bg-danger");
     }
 
     @Test

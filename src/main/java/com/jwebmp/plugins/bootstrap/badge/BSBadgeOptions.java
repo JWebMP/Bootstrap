@@ -61,6 +61,12 @@ public enum BSBadgeOptions implements IBSComponentOptions {
 
     @Override
     public String toString() {
-        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+        return switch (this) {
+            // Bootstrap 5 colours a badge with text-bg-*; the badge-<colour> classes of Bootstrap 4 no longer exist
+            case Badge_Primary, Badge_Secondary, Badge_Info, Badge_Warning, Badge_Success, Badge_Danger, Badge_Light, Badge_Dark ->
+                    "text-bg-" + name().substring("Badge_".length()).toLowerCase();
+            case Badge_Pill -> "rounded-pill";
+            default -> name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+        };
     }
 }

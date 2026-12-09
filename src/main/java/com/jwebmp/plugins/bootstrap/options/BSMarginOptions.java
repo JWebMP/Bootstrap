@@ -37,7 +37,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left automatically
      */
-    MarginLeft_Xs_Auto("ms-xs-auto"),
+    MarginLeft_Xs_Auto("ms-auto"),
     /**
      * Separates from the left automatically
      */
@@ -58,7 +58,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the right automatically
      */
-    MarginRight_Xs_Auto("me-xs-auto"),
+    MarginRight_Xs_Auto("me-auto"),
     /**
      * Separates from the right automatically
      */
@@ -79,7 +79,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the Bottom automatically
      */
-    MarginBottom_Xs_Auto("mb-xs-auto"),
+    MarginBottom_Xs_Auto("mb-auto"),
     /**
      * Separates from the Bottom automatically
      */
@@ -100,7 +100,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the Top automatically
      */
-    MarginTop_Xs_Auto("mt-xs-auto"),
+    MarginTop_Xs_Auto("mt-auto"),
     /**
      * Separates from the Top automatically
      */
@@ -247,7 +247,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left 1matically
      */
-    MarginLeft_Xs_1("ms-xs-1"),
+    MarginLeft_Xs_1("ms-1"),
     /**
      * Separates from the left 1matically
      */
@@ -268,7 +268,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the right 1matically
      */
-    MarginRight_Xs_1("me-xs-1"),
+    MarginRight_Xs_1("me-1"),
     /**
      * Separates from the right 1matically
      */
@@ -289,7 +289,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the Bottom 1matically
      */
-    MarginBottom_Xs_1("mb-xs-1"),
+    MarginBottom_Xs_1("mb-1"),
     /**
      * Separates from the Bottom 1matically
      */
@@ -310,7 +310,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left 2matically
      */
-    MarginLeft_Xs_2("ms-xs-2"),
+    MarginLeft_Xs_2("ms-2"),
     /**
      * Separates from the left 2matically
      */
@@ -331,7 +331,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the right 2matically
      */
-    MarginRight_Xs_2("me-xs-2"),
+    MarginRight_Xs_2("me-2"),
     /**
      * Separates from the right 2matically
      */
@@ -352,7 +352,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the Bottom 2matically
      */
-    MarginBottom_Xs_2("mb-xs-2"),
+    MarginBottom_Xs_2("mb-2"),
     /**
      * Separates from the Bottom 2matically
      */
@@ -373,7 +373,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left 3matically
      */
-    MarginLeft_Xs_3("ms-xs-3"),
+    MarginLeft_Xs_3("ms-3"),
     /**
      * Separates from the left 3matically
      */
@@ -394,7 +394,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the right 3matically
      */
-    MarginRight_Xs_3("me-xs-3"),
+    MarginRight_Xs_3("me-3"),
     /**
      * Separates from the right 3matically
      */
@@ -415,7 +415,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the Bottom 3matically
      */
-    MarginBottom_Xs_3("mb-xs-3"),
+    MarginBottom_Xs_3("mb-3"),
     /**
      * Separates from the Bottom 3matically
      */
@@ -436,7 +436,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left 4matically
      */
-    MarginLeft_Xs_4("ms-xs-4"),
+    MarginLeft_Xs_4("ms-4"),
     /**
      * Separates from the left 4matically
      */
@@ -457,7 +457,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the right 4matically
      */
-    MarginRight_Xs_4("me-xs-4"),
+    MarginRight_Xs_4("me-4"),
     /**
      * Separates from the right 4matically
      */
@@ -478,7 +478,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the Bottom 4matically
      */
-    MarginBottom_Xs_4("mb-xs-4"),
+    MarginBottom_Xs_4("mb-4"),
     /**
      * Separates from the Bottom 4matically
      */
@@ -499,7 +499,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the left 5matically
      */
-    MarginLeft_Xs_5("ms-xs-5"),
+    MarginLeft_Xs_5("ms-5"),
     /**
      * Separates from the left 5matically
      */
@@ -520,7 +520,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the right 5matically
      */
-    MarginRight_Xs_5("me-xs-5"),
+    MarginRight_Xs_5("me-5"),
     /**
      * Separates from the right 5matically
      */
@@ -541,7 +541,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the Bottom 5matically
      */
-    MarginBottom_Xs_5("mb-xs-5"),
+    MarginBottom_Xs_5("mb-5"),
     /**
      * Separates from the Bottom 5matically
      */
@@ -562,7 +562,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the Top 1matically
      */
-    MarginTop_Xs_1("mt-xs-1"),
+    MarginTop_Xs_1("mt-1"),
     /**
      * Separates from the Top 1matically
      */
@@ -583,7 +583,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the Top 2matically
      */
-    MarginTop_Xs_2("mt-xs-2"),
+    MarginTop_Xs_2("mt-2"),
     /**
      * Separates from the Top 2matically
      */
@@ -604,7 +604,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the Top 3matically
      */
-    MarginTop_Xs_3("mt-xs-3"),
+    MarginTop_Xs_3("mt-3"),
     /**
      * Separates from the Top 3matically
      */
@@ -625,7 +625,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the Top 4matically
      */
-    MarginTop_Xs_4("mt-xs-4"),
+    MarginTop_Xs_4("mt-4"),
     /**
      * Separates from the Top 4matically
      */
@@ -646,7 +646,7 @@ public enum BSMarginOptions implements IBSComponentOptions {
     /**
      * Separates from the Top 5matically
      */
-    MarginTop_Xs_5("mt-xs-5"),
+    MarginTop_Xs_5("mt-5"),
     /**
      * Separates from the Top 5matically
      */

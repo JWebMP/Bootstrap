@@ -20,6 +20,7 @@ public enum BSCloseIconOptions implements IBSComponentOptions {
 
     @Override
     public String toString() {
-        return name().toLowerCase();
+        // the close button of Bootstrap 5 is btn-close
+        return "btn-close";
     }
 }

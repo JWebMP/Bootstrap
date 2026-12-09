@@ -23,8 +23,9 @@ public class BSToast<J extends BSToast<J>> extends DivSimple<J> {
         addAttribute("role", "alert");
         addAttribute(GlobalAttributes.Aria_Atomic, "true");
         addAttribute(GlobalAttributes.Aria_Live, "assertive");
+        // the feature is attached while the toast initialises (see init): a feature renders its script as soon as it is added,
+        // so attaching it here would freeze the id and the options as they are during construction
         feature = new BSToastFeature<>(this);
-        addFeature(feature);
     }
 
     /**
@@ -39,6 +40,11 @@ public class BSToast<J extends BSToast<J>> extends DivSimple<J> {
     @Override
     protected void init() {
         if (!isInitialized()) {
+            // the toast initialiser runs first, ahead of any show / hide feature the caller added, with the final id and options
+            java.util.Set<Object> callerFeatures = new java.util.LinkedHashSet<>(getFeatures());
+            getFeatures().clear();
+            addFeature(feature);
+            callerFeatures.forEach(f -> getFeatures().add((com.jwebmp.core.base.html.interfaces.GlobalFeatures) f));
             if (toastHeader != null) {
                 add(toastHeader);
             }
@@ -105,13 +111,13 @@ public class BSToast<J extends BSToast<J>> extends DivSimple<J> {
      */
     @SuppressWarnings("unchecked")
     public J setAutoHide(boolean autoHide) {
-        addAttribute("data-autohide", Boolean.toString(autoHide));
+        addAttribute("data-bs-autohide", Boolean.toString(autoHide));
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
     public J setShowDelay(Integer autoHide) {
-        addAttribute("data-delay", Integer.toString(autoHide));
+        addAttribute("data-bs-delay", Integer.toString(autoHide));
         return (J) this;
     }
 }

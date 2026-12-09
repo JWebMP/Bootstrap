@@ -49,6 +49,11 @@
             <artifactId>testlib</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>com.jwebmp.plugins</groupId>
+            <artifactId>jquery</artifactId>
+            <scope>test</scope>
+        </dependency>
 
     </dependencies>
 

@@ -3,6 +3,7 @@ package com.jwebmp.plugins.bootstrap.close;
 import com.jwebmp.core.base.html.Button;
 import com.jwebmp.core.base.html.Span;
 import com.jwebmp.core.base.html.attributes.ButtonAttributes;
+import com.jwebmp.plugins.bootstrap.buttons.BSButtonAttributes;
 import com.jwebmp.core.base.html.attributes.GlobalAttributes;
 import com.jwebmp.core.base.html.interfaces.GlobalChildren;
 import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
@@ -108,7 +109,7 @@ public class BSCloseIcon<J extends BSCloseIcon<J>>
     @SuppressWarnings("unchecked")
     @NotNull
     public J setDataDismiss(String dismiss) {
-        addAttribute(ButtonAttributes.Data_Dismiss.toString(), dismiss);
+        addAttribute(BSButtonAttributes.Data_Dismiss.toString(), dismiss);
         return (J) this;
     }
 
@@ -121,7 +122,7 @@ public class BSCloseIcon<J extends BSCloseIcon<J>>
     @SuppressWarnings("unchecked")
     @NotNull
     public J setDismissModel() {
-        addAttribute(ButtonAttributes.Data_Dismiss.toString(), "modal");
+        addAttribute(BSButtonAttributes.Data_Dismiss.toString(), "modal");
         return (J) this;
     }
 

@@ -33,6 +33,10 @@ public enum BSContainerOptions implements IBSComponentOptions {
 
     @Override
     public String toString() {
+        // Bootstrap 5 removes the gutters of a row with the g-0 gutter utility
+        if (this == No_Gutters) {
+            return "g-0";
+        }
         return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
     }
 }

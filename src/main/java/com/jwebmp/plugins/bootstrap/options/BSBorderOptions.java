@@ -75,6 +75,8 @@ public enum BSBorderOptions implements IBSComponentOptions {
 
     @Override
     public String toString() {
-        return "border " + name().toLowerCase().replace(CHAR_UNDERSCORE, CHAR_DASH);
+        String derived = name().toLowerCase().replace(CHAR_UNDERSCORE, CHAR_DASH);
+        // Bootstrap 5 names the rounded sides start and end
+        return "border " + derived.replace("rounded-left", "rounded-start").replace("rounded-right", "rounded-end");
     }
 }

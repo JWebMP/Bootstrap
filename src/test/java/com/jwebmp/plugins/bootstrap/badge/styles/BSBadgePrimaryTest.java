@@ -11,7 +11,7 @@ class BSBadgePrimaryTest {
     public void testMe() {
         String html = new BSBadgePrimary<>().toString(0);
         assertTrue(html.startsWith("<span"), html);
-        assertRootHasClass(html, "badge", "badge-primary");
-        assertRootLacksClass(html, "badge-danger", "badge-pill");
+        assertRootHasClass(html, "badge", "text-bg-primary");
+        assertRootLacksClass(html, "text-bg-danger", "rounded-pill");
     }
 }

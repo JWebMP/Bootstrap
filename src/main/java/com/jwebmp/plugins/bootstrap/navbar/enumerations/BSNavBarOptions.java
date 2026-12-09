@@ -50,7 +50,7 @@ public enum BSNavBarOptions implements IBSComponentOptions {
     @Override
     public String toString() {
         String output = "";
-        if (this != Collapse$Navbar_Collapse) {
+        if (this != Collapse$Navbar_Collapse && this != Navbar_Toggler_Icon && this != Navbar_Toggler) {
             output = "navbar";
             if (this != $) {
                 output += "-";

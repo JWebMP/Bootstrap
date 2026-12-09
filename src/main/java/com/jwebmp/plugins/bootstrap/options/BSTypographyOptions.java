@@ -195,6 +195,11 @@ public enum BSTypographyOptions implements IBSComponentOptions {
 
     @Override
     public String toString() {
-        return name().replace('_', '-').toLowerCase();
+        String derived = name().replace('_', '-').toLowerCase();
+        // Bootstrap 5 names alignment by writing direction (start/end) and font utilities fw-* / fst-*
+        return derived.replace("-left", "-start")
+                .replace("-right", "-end")
+                .replace("font-weight-", "fw-")
+                .replace("font-italic", "fst-italic");
     }
 }

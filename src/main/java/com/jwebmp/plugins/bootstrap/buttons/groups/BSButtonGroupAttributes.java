@@ -31,6 +31,7 @@ public enum BSButtonGroupAttributes implements AttributeDefinitions {
     public String toString() {
         return name().toLowerCase()
                 .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH)
-                .replace("$", "");
+                .replace("$", "")
+                .replace("data-", "data-bs-");
     }
 }

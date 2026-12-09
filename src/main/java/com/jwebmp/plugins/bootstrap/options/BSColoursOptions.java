@@ -62,6 +62,11 @@ public enum BSColoursOptions implements IBSComponentOptions {
 
     @Override
     public String toString() {
-        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+        return switch (this) {
+            // Bootstrap 5 renamed the screen reader helpers
+            case Sr_Only -> "visually-hidden";
+            case Sr_Only_Focusable -> "visually-hidden-focusable";
+            default -> name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+        };
     }
 }

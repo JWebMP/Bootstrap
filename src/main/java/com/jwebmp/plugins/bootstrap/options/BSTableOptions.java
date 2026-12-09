@@ -64,6 +64,11 @@ public enum BSTableOptions implements IBSComponentOptions {
 
     @Override
     public String toString() {
-        return name().toLowerCase().replace(CHAR_UNDERSCORE, CHAR_DASH);
+        return switch (this) {
+            // Bootstrap 5 shades a table head with table-light and table-dark
+            case THead_Light -> "table-light";
+            case THead_Dark -> "table-dark";
+            default -> name().toLowerCase().replace(CHAR_UNDERSCORE, CHAR_DASH);
+        };
     }
 }

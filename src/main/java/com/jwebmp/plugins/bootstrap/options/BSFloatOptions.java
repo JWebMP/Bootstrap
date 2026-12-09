@@ -172,6 +172,11 @@ public enum BSFloatOptions implements IBSComponentOptions {
 
     @Override
     public String toString() {
-        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+        // Bootstrap 5 has no xs breakpoint infix and names the sides start and end
+        return name().toLowerCase()
+                .replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH)
+                .replace("-xs-", "-")
+                .replace("-left", "-start")
+                .replace("-right", "-end");
     }
 }

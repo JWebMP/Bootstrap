@@ -3,7 +3,6 @@ package com.jwebmp.plugins.bootstrap.collapse;
 import com.jwebmp.core.base.html.Button;
 import com.jwebmp.core.base.html.Link;
 import com.jwebmp.core.base.html.attributes.GlobalAttributes;
-import com.jwebmp.core.base.html.attributes.LinkAttributes;
 import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.plugins.ComponentInformation;
 import com.jwebmp.plugins.bootstrap.options.BSDefaultOptions;
@@ -48,10 +47,10 @@ public class BSCollapse {
             linkController.addAttribute(
                     GlobalAttributes.Aria_Controls.toString(), display.asBase().getID());
             linkController.addAttribute(
-                    LinkAttributes.Data_Target.toString(), display.asBase().getID(true));
+                    BSToggleAttributes.Data_Target.toString(), display.asBase().getID(true));
         }
 
-        linkController.addAttribute(LinkAttributes.Data_Toggle, Collapse);
+        linkController.addAttribute(BSToggleAttributes.Data_Toggle.toString(), Collapse);
         linkController.addAttribute(GlobalAttributes.Aria_Expanded, Boolean.toString(!hideOnStart));
     }
 

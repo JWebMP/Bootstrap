@@ -34,6 +34,12 @@ public enum BSDropDownOptions implements IBSComponentOptions {
 
     @Override
     public String toString() {
-        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+        return switch (this) {
+            // Bootstrap 5 names the drop directions by writing direction
+            case DropRight -> "dropend";
+            case DropLeft -> "dropstart";
+            case Dropdown_Menu_Right -> "dropdown-menu-end";
+            default -> name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+        };
     }
 }

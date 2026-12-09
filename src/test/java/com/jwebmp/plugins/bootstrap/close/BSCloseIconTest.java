@@ -32,7 +32,7 @@ public class BSCloseIconTest {
         icon.getCloseIcon().setID("closeIcon");
         System.out.println(icon.toString(true));
         Assertions.assertEquals(
-                "<button aria-label=\"Close\" class=\"close\" id=\"icon\" type=\"button\">\n"
+                "<button aria-label=\"Close\" class=\"btn-close\" id=\"icon\" type=\"button\">\n"
                         + "	<span aria-hidden=\"true\" "
                         + "id=\"closeIcon\">&times;</span>\n"
                         + "</button>",
@@ -47,7 +47,7 @@ public class BSCloseIconTest {
         icon.setAriaLabel("aria label");
         System.out.println(icon.toString(true));
         Assertions.assertEquals(
-                "<button aria-label=\"aria label\" class=\"close\" id=\"icon\" type=\"button\">\n"
+                "<button aria-label=\"aria label\" class=\"btn-close\" id=\"icon\" type=\"button\">\n"
                         + "	<span aria-hidden=\"true\" "
                         + "id=\"closeIcon\">&times;</span>\n"
                         + "</button>",
@@ -62,7 +62,7 @@ public class BSCloseIconTest {
         icon.setAriaLabel("aria label");
         System.out.println(icon.toString(true));
         Assertions.assertEquals(
-                "<button aria-label=\"aria label\" class=\"close\" id=\"icon\" type=\"button\">\n"
+                "<button aria-label=\"aria label\" class=\"btn-close\" id=\"icon\" type=\"button\">\n"
                         + "	<span aria-hidden=\"true\" "
                         + "id=\"closeIcon\">&times;</span>\n"
                         + "</button>",
@@ -78,7 +78,7 @@ public class BSCloseIconTest {
         icon.setCloseIconText("newText");
         System.out.println(icon.toString(true));
         Assertions.assertEquals(
-                "<button aria-label=\"aria label\" class=\"close\" id=\"icon\" type=\"button\">\n"
+                "<button aria-label=\"aria label\" class=\"btn-close\" id=\"icon\" type=\"button\">\n"
                         + "	<span aria-hidden=\"true\" "
                         + "id=\"closeIcon\">newText</span>\n"
                         + "</button>",
@@ -94,7 +94,7 @@ public class BSCloseIconTest {
         icon.setCloseIconText("newText");
         System.out.println(icon.toString());
         Assertions.assertEquals(
-                "<button aria-label=\"aria label\" class=\"close\" id=\"icon\" type=\"button\">\n"
+                "<button aria-label=\"aria label\" class=\"btn-close\" id=\"icon\" type=\"button\">\n"
                         + "	<span aria-hidden=\"true\" "
                         + "id=\"closeIcon\">newText</span>\n"
                         + "</button>",

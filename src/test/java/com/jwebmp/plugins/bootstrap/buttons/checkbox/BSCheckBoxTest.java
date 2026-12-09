@@ -14,7 +14,7 @@ class BSCheckBoxTest {
     void preConfigure() {
         String html = new BSCheckBox<>().toString(0);
         assertRootHasClass(html, "btn-group", "btn-group-toggle");
-        assertContains(html, "data-toggle=\"buttons\"", "<label class=\"btn\">", "type=\"checkbox\"");
+        assertContains(html, "data-bs-toggle=\"buttons\"", "<label class=\"btn\">", "type=\"checkbox\"");
         assertEquals(1, count(html, "<input"), html);
     }
 

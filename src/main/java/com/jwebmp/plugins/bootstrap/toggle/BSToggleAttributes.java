@@ -19,7 +19,7 @@ public enum BSToggleAttributes implements AttributeDefinitions {
 
     @Override
     public String toString() {
-        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH);
+        return name().toLowerCase().replace(StaticStrings.CHAR_UNDERSCORE, CHAR_DASH).replace("data-", "data-bs-");
     }
 
     @Override

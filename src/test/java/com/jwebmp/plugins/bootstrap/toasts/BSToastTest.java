@@ -12,14 +12,14 @@ class BSToastTest {
         String html = new BSToast<>().toString(0);
         assertRootHasClass(html, "toast");
         assertContains(html, "role=\"alert\"", "aria-live=\"assertive\"", "aria-atomic=\"true\"");
-        assertNotContains(html, "data-autohide", "data-delay", "toast-header", "toast-body");
+        assertNotContains(html, "data-bs-autohide", "data-bs-delay", "toast-header", "toast-body");
     }
 
     @Test
     void autoHideAndDelay() {
         String html = new BSToast<>().setAutoHide(false).setShowDelay(500).toString(0);
-        assertContains(html, "data-autohide=\"false\"", "data-delay=\"500\"");
-        assertContains(new BSToast<>().setAutoHide(true).toString(0), "data-autohide=\"true\"");
+        assertContains(html, "data-bs-autohide=\"false\"", "data-bs-delay=\"500\"");
+        assertContains(new BSToast<>().setAutoHide(true).toString(0), "data-bs-autohide=\"true\"");
     }
 
     @Test
@@ -50,4 +50,19 @@ class BSToastTest {
         assertEquals("c", info.getClassname());
         assertFalse(info.isAutohide());
     }
+
+    @Test
+    void initialiserTargetsTheFinalIdAndCarriesTheOptionsSetAfterConstruction() {
+        BSToast<?> toast = new BSToast<>();
+        toast.setID("my-toast");
+        toast.getFeature().getOptions().setDelay(1234).setAutohide(false);
+        com.jwebmp.core.Page<?> page = new com.jwebmp.core.Page<>();
+        page.getBody().add(toast);
+        page.toString(true);
+        String script = page.renderJavascript().toString();
+        assertTrue(script.contains("$(\"#my-toast\").toast("), script);
+        assertTrue(script.contains("1234"), script);
+        assertTrue(script.replace(" ", "").contains("\"autohide\":false"), script);
+    }
+
 }
