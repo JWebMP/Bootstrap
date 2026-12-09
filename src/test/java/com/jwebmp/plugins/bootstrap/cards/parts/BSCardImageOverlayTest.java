@@ -20,13 +20,29 @@ package com.jwebmp.plugins.bootstrap.cards.parts;
 import com.jwebmp.plugins.bootstrap.cards.prebuilt.DefaultCardTest;
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 public class BSCardImageOverlayTest {
 
     @Test
     public void testImageOverlay() {
         DefaultCardTest.DefaultCardImpl impl = new DefaultCardTest.DefaultCardImpl();
         impl.setCardImage("image");
-        impl.setCardImageOverlay(new BSCardImageOverlay("Here"));
-        System.out.println(impl.toString(0));
+        impl.setCardImageOverlay(new BSCardImageOverlay<>("Here"));
+        String html = impl.toString(0);
+
+        assertRootHasClass(html, "card");
+        assertContains(html, "<img class=\"card-img-top\" src=\"image\"/>", "<div class=\"card-img-overlay\">", "<span>Here</span>");
+        assertTrue(html.indexOf("card-img-top") < html.indexOf("card-img-overlay"), "overlay follows the image");
+    }
+
+    @Test
+    public void testNoOverlayWhenNotSet() {
+        DefaultCardTest.DefaultCardImpl impl = new DefaultCardTest.DefaultCardImpl();
+        impl.setCardImage("image");
+        String html = impl.toString(0);
+        assertContains(html, "card-img-top");
+        assertNotContains(html, "card-img-overlay");
     }
 }

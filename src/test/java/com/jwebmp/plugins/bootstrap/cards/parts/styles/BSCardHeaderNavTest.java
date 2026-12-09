@@ -20,17 +20,36 @@ package com.jwebmp.plugins.bootstrap.cards.parts.styles;
 import com.jwebmp.plugins.bootstrap.cards.parts.BSCardHeaderNav;
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 class BSCardHeaderNavTest {
+
     @Test
     public void testMe() {
-        BSCardHeaderNav nav = new BSCardHeaderNav<>();
+        BSCardHeaderNav<?> nav = new BSCardHeaderNav<>();
         nav.addItem("Text", true);
-        System.out.println(nav.toString(0));
+        String tabs = nav.toString(0);
+        assertRootHasClass(tabs, "nav", "nav-tabs", "card-header-tabs");
+        assertRootLacksClass(tabs, "nav-pills", "card-header-pills");
+        assertContains(tabs, "<a class=\"nav-link active\" href=\"#\">Text</a>");
 
         nav.asPills();
-        System.out.println(nav.toString(0));
+        String pills = nav.toString(0);
+        assertRootHasClass(pills, "nav", "nav-pills", "card-header-pills");
+        assertRootLacksClass(pills, "nav-tabs", "card-header-tabs");
 
         nav.addItem("Another Item");
-        System.out.println(nav.toString(0));
+        String two = nav.toString(0);
+        assertEquals(2, count(two, "<li class=\"nav-item\">"), two);
+        assertContains(two, "<a class=\"nav-link\" href=\"#\">Another Item</a>");
+        assertEquals(1, count(two, "nav-link active"), "only the first item is active");
+    }
+
+    @Test
+    public void testEmptyNavHasNoItems() {
+        String html = new BSCardHeaderNav<>().toString(0);
+        assertRootHasClass(html, "nav");
+        assertNotContains(html, "nav-item");
     }
 }

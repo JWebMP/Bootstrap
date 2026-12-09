@@ -91,7 +91,7 @@ public class BSProgressBar<J extends BSProgressBar<J>>
             addAttribute("[max]", max + "");
         }
 
-        if (getAttribute("[striped]") == null) {
+        if (getAttribute("[striped]").isEmpty()) {
             if (striped != null) {
                 addAttribute("[striped]", striped + "");
             }
@@ -99,7 +99,7 @@ public class BSProgressBar<J extends BSProgressBar<J>>
         if (height != null) {
             addAttribute("height", height + "");
         }
-        if (getAttribute("[animated]") == null) {
+        if (getAttribute("[animated]").isEmpty()) {
             if (animated != null) {
                 addAttribute("[animated]", animated + "");
             }

@@ -161,13 +161,13 @@ public abstract class BSCarousel<J extends BSCarousel<J>>
             if (getPauseOnHover() != null) {
                 addAttribute("[pauseOnHover]", getPauseOnHover() + "");
             }
-            if (getPauseOnHover() != null) {
+            if (getPauseOnFocus() != null) {
                 addAttribute("[pauseOnFocus]", getPauseOnFocus() + "");
             }
             if (getShowNavigationArrows() != null) {
                 addAttribute("[showNavigationArrows]", getShowNavigationArrows() + "");
             }
-            if (getShowNavigationArrows() != null) {
+            if (getShowNavigationIndicators() != null) {
                 addAttribute("[showNavigationIndicators]", getShowNavigationIndicators() + "");
             }
             for (BSCarouselSlide<?> carouselSlide : getCarouselSlides()) {

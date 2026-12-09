@@ -21,6 +21,9 @@ import com.jwebmp.plugins.bootstrap.cards.parts.BSCardHeader;
 import com.jwebmp.plugins.bootstrap.options.*;
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 /**
  * @author GedMarc
  */
@@ -29,29 +32,54 @@ public class BSCardTest {
     public BSCardTest() {}
 
     @Test
+    public void testPlainCardOnlyHasCardClass() {
+        String html = new BSCard<>().toString(true);
+        assertEquals("<div class=\"card\"></div>", html);
+    }
+
+    @Test
     public void testSomeMethod() {
-        BSCard card = new BSCard<>();
+        BSCard<?> card = new BSCard<>();
         card.add(new BSCardBody<>());
-        card.add(new BSCardHeader("THis is a card header"));
-        System.out.println(card.toString(true));
+        card.add(new BSCardHeader<>("THis is a card header"));
+        String html = card.toString(true);
+
+        assertRootHasClass(html, "card");
+        assertHasClass(html, "card-body", "card-header");
+        assertContains(html, "THis is a card header");
+        assertTrue(html.indexOf("card-body") < html.indexOf("card-header"), "children keep insertion order");
     }
 
     @Test
     public void testSetStyle() {
-        BSCard card = new BSCard<>();
+        BSCard<?> card = new BSCard<>();
         card.addMargin(BSMarginOptions.MarginBottom_3);
         card.addPadding(BSPaddingOptions.PaddingTop_3);
-
         card.addBackground(BSBackgroundOptions.Bg_Primary);
-        System.out.println(card.toString(true));
+        String html = card.toString(true);
+
+        assertRootHasClass(html, "card", "mb-3", "pt-3", "bg-primary");
+        assertRootLacksClass(html, "bg-danger", "text-white");
     }
 
     @Test
     public void testSetBorder() {
-        BSCard card = new BSCard<>();
+        BSCard<?> card = new BSCard<>();
         card.addBorder(BSBorderOptions.Rounded_Bottom);
         card.addBorder(BSBorderOptions.Border_Success);
         card.addForeground(BSColoursOptions.Text_White);
-        System.out.println(card.toString(true));
+        String html = card.toString(true);
+
+        assertRootHasClass(html, "card", "rounded-bottom", "border-success", "text-white");
+        assertRootLacksClass(html, "border-danger", "bg-primary");
+    }
+
+    @Test
+    public void testRemoveClassRemovesStyle() {
+        BSCard<?> card = new BSCard<>();
+        card.addBackground(BSBackgroundOptions.Bg_Primary);
+        card.removeClass(BSBackgroundOptions.Bg_Primary);
+        assertRootLacksClass(card.toString(true), "bg-primary");
+        assertRootHasClass(card.toString(true), "card");
     }
 }

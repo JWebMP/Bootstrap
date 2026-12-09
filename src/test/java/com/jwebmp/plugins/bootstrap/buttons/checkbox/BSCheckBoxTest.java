@@ -5,29 +5,42 @@ import com.jwebmp.plugins.bootstrap.buttons.checkbox.styles.BSCheckBoxDark;
 import com.jwebmp.plugins.bootstrap.buttons.checkbox.styles.BSCheckBoxInfo;
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 class BSCheckBoxTest {
 
     @Test
     void preConfigure() {
-        BSCheckBox box = new BSCheckBox<>();
-        System.out.println(box.toString(0));
+        String html = new BSCheckBox<>().toString(0);
+        assertRootHasClass(html, "btn-group", "btn-group-toggle");
+        assertContains(html, "data-toggle=\"buttons\"", "<label class=\"btn\">", "type=\"checkbox\"");
+        assertEquals(1, count(html, "<input"), html);
     }
 
     @Test
     void testDanger() {
-        BSCheckBox box = new BSCheckBoxDanger<>();
-        System.out.println(box.toString(0));
+        String html = new BSCheckBoxDanger<>().toString(0);
+        assertContains(html, "<label class=\"btn btn-danger\">", "type=\"checkbox\"");
+        assertLacksClass(html, "btn-dark", "btn-info");
     }
 
     @Test
     void testDark() {
-        BSCheckBox box = new BSCheckBoxDark<>();
-        System.out.println(box.toString(0));
+        String html = new BSCheckBoxDark<>().toString(0);
+        assertContains(html, "<label class=\"btn btn-dark\">");
+        assertLacksClass(html, "btn-danger", "btn-info");
     }
 
     @Test
     void testInfo() {
-        BSCheckBox box = new BSCheckBoxInfo<>();
-        System.out.println(box.toString(0));
+        String html = new BSCheckBoxInfo<>().toString(0);
+        assertContains(html, "<label class=\"btn btn-info\">");
+        assertLacksClass(html, "btn-danger", "btn-dark");
+    }
+
+    @Test
+    void plainCheckBoxHasNoColourClass() {
+        assertLacksClass(new BSCheckBox<>().toString(0), "btn-danger", "btn-dark", "btn-info", "btn-primary");
     }
 }

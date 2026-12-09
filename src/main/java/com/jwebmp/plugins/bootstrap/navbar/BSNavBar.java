@@ -200,6 +200,7 @@ public class BSNavBar<J extends BSNavBar<J>>
     @Override
     public BSNavBarHeaderSpan<?, ?> addHeaderText(String text) {
         BSNavBarHeaderSpan<?, ?> span = new BSNavBarHeaderSpan<>();
+        span.setText(text);
         addToCollapsable(span);
         return span;
     }

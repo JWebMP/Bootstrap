@@ -23,26 +23,47 @@ import com.jwebmp.plugins.bootstrap.forms.groups.sets.BSFormInputGroup;
 import com.jwebmp.plugins.bootstrap.options.BSDefaultOptions;
 import org.junit.jupiter.api.Test;
 
-/**
- * @author ged_m
- */
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 public class BootstrapClassesTest {
 
     public BootstrapClassesTest() {}
 
     @Test
     public void testClassAddition() {
-        Div d = new Div<>();
+        Div<?, ?, ?, ?, ?> d = new Div<>();
         d.addClass(BSDefaultOptions.Active);
-        System.out.println(d.toString(0));
+        String html = d.toString(0);
+        assertRootHasClass(html, "active");
+        assertTrue(html.startsWith("<div"), html);
+    }
 
+    @Test
+    public void testClassNotAppliedByDefault() {
+        String html = new Div<>().toString(0);
+        assertRootLacksClass(html, "active");
+        assertFalse(html.contains("class="), html);
+    }
+
+    @Test
+    public void testClassRemoval() {
+        Div<?, ?, ?, ?, ?> d = new Div<>();
+        d.addClass(BSDefaultOptions.Active);
+        d.removeClass(BSDefaultOptions.Active);
+        assertRootLacksClass(d.toString(0), "active");
+    }
+
+    @Test
+    public void testFormWithNestedInputGroupRendersNestedForm() {
         BSForm<?> form = new BSForm<>("outer form", new FormDataServiceProvider());
         BSFormInputGroup<?, ?> group = new BSFormInputGroup<>();
-
         group.add(new Form<>().setID("inner form"));
-
         form.add(group);
 
-        System.out.println(form.toString(0));
+        String html = form.toString(0);
+        assertContains(html, "id=\"outer form\"", "<div class=\"input-group\">", "id=\"inner form\"");
+        assertTrue(html.indexOf("outer form") < html.indexOf("inner form"), "outer form must wrap the inner form");
+        assertEquals(2, count(html, "<form"), html);
     }
 }

@@ -19,6 +19,9 @@ package com.jwebmp.plugins.bootstrap.popovers;
 import com.jwebmp.core.Page;
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 /**
  * @author GedMarc
  */
@@ -28,15 +31,37 @@ public class BSPopOverTest {
 
     @Test
     public void testSomeMethod() {
-        BSPopOver popOver = new BSPopOver<>();
+        BSPopOver<?> popOver = new BSPopOver<>();
+        String html = popOver.toString(true);
+        assertEquals("<div [animation]=\"false\"></div>", html);
+        assertNotNull(popOver.renderJavascript());
 
-        System.out.println(popOver.toString(true));
-        System.out.println(popOver.renderJavascript());
-
-        Page<?> p = new Page();
-        // p.getOptions().setBootstrapEnabled(true);
+        Page<?> p = new Page<>();
         p.getBody().add(popOver);
+        String page = p.toString(true);
+        assertContains(page, "[animation]=\"false\"");
+        assertEquals(1, count(page, "[animation]"), page);
+    }
 
-        System.out.println(p.toString(true));
+    @Test
+    public void testAnimationToggle() {
+        BSPopOver<?> popOver = new BSPopOver<>();
+        popOver.setAnimation(true);
+        assertTrue(popOver.isAnimation());
+        assertContains(popOver.toString(true), "[animation]=\"true\"");
+    }
+
+    @Test
+    public void testTitleAndContentAreAbsentUntilSet() {
+        BSPopOver<?> popOver = new BSPopOver<>();
+        assertNull(popOver.getPopOverTitle());
+        assertNull(popOver.getPopOverContent());
+
+        BSPopOverTitle<?> title = new BSPopOverTitle<>();
+        BSPopOverContent<?> content = new BSPopOverContent<>();
+        assertSame(popOver, popOver.setPopOverTitle(title));
+        popOver.setPopOverContent(content);
+        assertSame(title, popOver.getPopOverTitle());
+        assertSame(content, popOver.getPopOverContent());
     }
 }

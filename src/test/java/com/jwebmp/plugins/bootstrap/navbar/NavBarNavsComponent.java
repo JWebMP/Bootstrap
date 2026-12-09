@@ -15,6 +15,10 @@ public class NavBarNavsComponent extends BSNavBarNavs<NavBarNavsComponent> {
     @Test
     public void testOutput() {
 
-        System.out.println(new NavBarNavsComponent().toString(0));
+        String html = new NavBarNavsComponent().toString(0);
+        com.jwebmp.plugins.bootstrap.Html.assertRootHasClass(html, "navbar-nav");
+        Assertions.assertEquals(3, com.jwebmp.plugins.bootstrap.Html.count(html, "<li class=\"nav-item"), html);
+        com.jwebmp.plugins.bootstrap.Html.assertContains(html, "routerLink=\".\"", "(click)=\"isMenuCollapsed = true\"");
+        Assertions.assertTrue(html.indexOf("Features") < html.indexOf("Examples") && html.indexOf("Examples") < html.indexOf("About"));
     }
 }

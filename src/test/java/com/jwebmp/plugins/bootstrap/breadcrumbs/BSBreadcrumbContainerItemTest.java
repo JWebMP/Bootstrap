@@ -19,6 +19,8 @@ package com.jwebmp.plugins.bootstrap.breadcrumbs;
 import org.junit.jupiter.api.Test;
 
 import static com.guicedee.modules.services.jsonrepresentation.json.StaticStrings.*;
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author GedMarc
@@ -29,17 +31,29 @@ public class BSBreadcrumbContainerItemTest {
 
     @Test
     public void testGetCrumbLink() {
-        BSBreadCrumbItem crumbs = new BSBreadCrumbItem();
-        System.out.println(crumbs.toString(true));
+        String html = new BSBreadCrumbItem<>().toString(true);
+        assertEquals("<li class=\"breadcrumb-item\"></li>", html);
     }
 
     @Test
     public void testSetCrumbLink() {
-        BSBreadCrumbItem crumbs = new BSBreadCrumbItem(new BSBreadCrumbLink(STRING_HASH));
-        System.out.println(crumbs.toString(true));
+        BSBreadCrumbItem<?> crumbs = new BSBreadCrumbItem<>(new BSBreadCrumbLink<>(STRING_HASH));
+        String html = crumbs.toString(true);
+        assertRootHasClass(html, "breadcrumb-item");
+        assertRootLacksClass(html, "active");
+        assertContains(html, "<a href=\"#\">");
 
         crumbs.setActive(true);
+        assertRootHasClass(crumbs.toString(true), "breadcrumb-item", "active");
+    }
 
-        System.out.println(crumbs.toString(true));
+    @Test
+    public void testActiveCanBeRemoved() {
+        BSBreadCrumbItem<?> crumb = new BSBreadCrumbItem<>();
+        crumb.setActive(true);
+        assertRootHasClass(crumb.toString(true), "active");
+        crumb.setActive(false);
+        assertRootLacksClass(crumb.toString(true), "active");
+        assertRootHasClass(crumb.toString(true), "breadcrumb-item");
     }
 }

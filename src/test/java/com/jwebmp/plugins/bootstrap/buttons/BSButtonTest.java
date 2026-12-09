@@ -18,6 +18,9 @@ package com.jwebmp.plugins.bootstrap.buttons;
 
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 /**
  * @author GedMarc
  */
@@ -26,68 +29,86 @@ public class BSButtonTest {
     public BSButtonTest() {}
 
     @Test
-    public void testPreConfigure() {
-        BSButton button = new BSButton<>();
-        button.setTag("a");
+    public void testDefaultRendersBtnButton() {
+        assertEquals("<button class=\"btn\" type=\"button\"></button>", new BSButton<>().toString(true));
+    }
 
-        System.out.println(button.toString(true));
+    @Test
+    public void testPreConfigure() {
+        BSButton<?> button = new BSButton<>();
+        button.setTag("a");
+        String html = button.toString(true);
+        assertTrue(html.startsWith("<a "), html);
+        assertRootHasClass(html, "btn");
+        assertContains(html, "role=\"button\"");
+        assertRootLacksClass(html, "disabled");
+        assertNotContains(html, "aria-disabled");
 
         button = new BSButton<>();
         button.setTag("a");
         button.setDisabled(true);
-
-        System.out.println(button.toString(true));
+        html = button.toString(true);
+        assertRootHasClass(html, "btn", "disabled");
+        assertContains(html, "aria-disabled=\"true\"", " disabled ");
     }
 
     @Test
     public void testSetSize() {
-        BSButton button = new BSButton<>();
+        BSButton<?> button = new BSButton<>();
         button.setSize(BSButtonSizeOptions.Btn_Lg).setDangerOutline(true);
-
-        System.out.println(button.toString(true));
+        String html = button.toString(true);
+        assertRootHasClass(html, "btn-lg", "btn-outline-danger");
+        assertRootLacksClass(html, "btn-sm", "btn-danger");
     }
 
     @Test
     public void testSetPressed() {
-        BSButton button = new BSButton<>();
+        BSButton<?> button = new BSButton<>();
         button.setPressed(true);
+        String html = button.toString(true);
+        assertContains(html, "aria-pressed=\"true\"");
+        assertRootHasClass(html, "active");
 
-        System.out.println(button.toString(true));
         button.setPressed(false);
-
-        System.out.println(button.toString(true));
+        html = button.toString(true);
+        assertContains(html, "aria-pressed=\"false\"");
+        assertRootLacksClass(html, "active");
     }
 
     @Test
     public void testSetDisabled() {
-        BSButton button = new BSButton<>();
+        BSButton<?> button = new BSButton<>();
         button.setDisabled(true);
+        String html = button.toString(true);
+        assertRootHasClass(html, "btn", "disabled");
+        assertContains(html, "aria-disabled=\"true\"");
 
-        System.out.println(button.toString(true));
         button.setDisabled(false);
-
-        System.out.println(button.toString(true));
+        html = button.toString(true);
+        assertRootHasClass(html, "btn");
+        assertRootLacksClass(html, "disabled");
+        assertContains(html, "aria-disabled=\"false\"");
     }
 
     @Test
     public void testSetPrimary() {
-        BSButton button = new BSButton<>();
+        BSButton<?> button = new BSButton<>();
         button.setPrimary(true);
+        assertRootHasClass(button.toString(true), "btn", "btn-primary");
 
-        System.out.println(button.toString(true));
         button.setPrimary(false);
-
-        System.out.println(button.toString(true));
+        assertRootLacksClass(button.toString(true), "btn-primary");
+        assertRootHasClass(button.toString(true), "btn");
     }
 
     @Test
     public void testSetSecondary() {
-        BSButton button = new BSButton<>();
+        BSButton<?> button = new BSButton<>();
         button.setSecondary(true);
+        assertRootHasClass(button.toString(true), "btn", "btn-secondary");
+        assertRootLacksClass(button.toString(true), "btn-primary");
 
-        System.out.println(button.toString(true));
         button.setSecondary(false);
-
-        System.out.println(button.toString(true));
+        assertRootLacksClass(button.toString(true), "btn-secondary");
     }
 }

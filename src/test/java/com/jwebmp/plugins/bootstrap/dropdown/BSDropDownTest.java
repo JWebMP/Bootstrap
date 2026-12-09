@@ -16,8 +16,12 @@
  */
 package com.jwebmp.plugins.bootstrap.dropdown;
 
-import com.jwebmp.plugins.bootstrap.dropdown.parts.BSDropDownMenu;
+import com.jwebmp.core.base.html.Div;
+import com.jwebmp.plugins.bootstrap.BSPlacements;
 import org.junit.jupiter.api.Test;
+
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author GedMarc
@@ -25,4 +29,55 @@ import org.junit.jupiter.api.Test;
 public class BSDropDownTest {
 
     public BSDropDownTest() {}
+
+    @Test
+    public void testDefaultStructure() {
+        String html = new BSDropDown<>().toString(0);
+        assertRootHasClass(html, "d-inline-block");
+        assertContains(html, "ngbDropdown", "ngbDropdownToggle", "ngbDropdownMenu", "<button class=\"btn\"");
+        assertNotContains(html, "placement=", "container=\"body\"", "display=\"dynamic\"");
+    }
+
+    @Test
+    public void testAddItemAppearsInMenu() {
+        BSDropDown<?> dropDown = new BSDropDown<>();
+        dropDown.addItem("Test Item");
+        dropDown.addItem("Second Item");
+        String html = dropDown.toString(0);
+        assertContains(html, "<button ngbDropdownItem>Test Item</button>", "<button ngbDropdownItem>Second Item</button>");
+        assertEquals(2, count(html, "ngbDropdownItem"), html);
+        assertTrue(html.indexOf("ngbDropdownToggle") < html.indexOf("ngbDropdownMenu"), "toggle precedes menu");
+    }
+
+    @Test
+    public void testAddComponentItem() {
+        BSDropDown<?> dropDown = new BSDropDown<>();
+        dropDown.addItem(new Div<>().setText("Custom"));
+        assertContains(dropDown.toString(0), "<div>Custom</div>");
+    }
+
+    @Test
+    public void testMenuIsLabelledByToggleButton() {
+        BSDropDown<?> dropDown = new BSDropDown<>();
+        String html = dropDown.toString(0);
+        assertContains(html, "aria-labelledby=\"" + dropDown.getDropDownButton().getID() + "\"");
+    }
+
+    @Test
+    public void testOptions() {
+        BSDropDown<?> dropDown = new BSDropDown<>();
+        dropDown.setPlacement(BSPlacements.bottom_start).setBodyContainer(true).setDynamic(true);
+        String html = dropDown.toString(0);
+        assertContains(html, "placement=\"bottom-start\"", "container=\"body\"", "display=\"dynamic\"");
+    }
+
+    @Test
+    public void testAsLinkChangesToggleToAnchor() {
+        BSDropDown<?> dropDown = new BSDropDown<>();
+        dropDown.asLink();
+        dropDown.setText("Menu");
+        String html = dropDown.toString(0);
+        assertContains(html, "<a class=\"btn\"", "role=\"button\"", "tabindex=\"0\"", ">Menu</a>");
+        assertNotContains(html, "<button class=\"btn\"");
+    }
 }

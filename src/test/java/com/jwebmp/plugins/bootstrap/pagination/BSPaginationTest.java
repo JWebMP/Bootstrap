@@ -22,6 +22,9 @@ import com.jwebmp.plugins.bootstrap.pagination.options.BSPaginationSizingOptions
 import com.jwebmp.plugins.bootstrap.pagination.parts.BSPaginationLink;
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 /**
  * @author GedMarc
  */
@@ -31,38 +34,59 @@ public class BSPaginationTest {
 
     @Test
     public void testSomeMethod() {
-        BSPagination page = new BSPagination<>();
-        BSPaginationLink link = page.createPageLink("AriaLabel");
-
-        link.add(new Span("&laquo;"));
-
+        BSPagination<?> page = new BSPagination<>();
+        BSPaginationLink<?> link = page.createPageLink("AriaLabel");
+        link.add(new Span<>("&laquo;"));
         link.getListItem().setDisabled();
+        String html = page.toString(true);
 
-        System.out.println(page.toString(true));
+        assertTrue(html.startsWith("<nav"), html);
+        assertContains(html, "<ul class=\"pagination\">", "<li class=\"page-item disabled\"", "aria-label=\"AriaLabel\"", "class=\"page-link\"", "<span>&laquo;</span>");
+        assertEquals(1, count(html, "page-item"), html);
+        assertNotContains(html, "pagination-sm", "pagination-lg", "justify-content");
+    }
+
+    @Test
+    public void testEnabledLinkIsNotDisabled() {
+        BSPagination<?> page = new BSPagination<>();
+        page.createPageLink("Next");
+        String html = page.toString(true);
+        assertContains(html, "<li class=\"page-item\">", "aria-label=\"Next\"");
+        assertNotContains(html, "disabled");
+    }
+
+    @Test
+    public void testEmptyPaginationHasNoList() {
+        assertEquals("<nav></nav>", new BSPagination<>().toString(true));
     }
 
     @Test
     public void testSizes() {
-        BSPagination page = new BSPagination(BSPaginationSizingOptions.Pagination_Sm);
-        BSPaginationLink link = page.createPageLink("AriaLabel");
-
-        link.add(new Span("&laquo;"));
-
-        link.getListItem().setDisabled();
-
-        System.out.println(page.toString(true));
+        BSPagination<?> page = new BSPagination<>(BSPaginationSizingOptions.Pagination_Sm);
+        page.createPageLink("AriaLabel").getListItem().setDisabled();
+        String html = page.toString(true);
+        assertContains(html, "<ul class=\"pagination pagination-sm\">");
+        assertNotContains(html, "pagination-lg");
     }
 
     @Test
     public void testAlignment() {
-        BSPagination page = new BSPagination(
+        BSPagination<?> page = new BSPagination<>(
                 BSPaginationSizingOptions.Pagination_Lg, BSPaginationAlignmentOptions.Justify_Content_Center);
-        BSPaginationLink link = page.createPageLink("AriaLabel");
+        page.createPageLink("AriaLabel");
+        String html = page.toString(true);
+        assertContains(html, "<ul class=\"pagination pagination-lg justify-content-center\">");
+        assertNotContains(html, "pagination-sm");
+    }
 
-        link.add(new Span("&laquo;"));
-
-        link.getListItem().setDisabled();
-
-        System.out.println(page.toString(true));
+    @Test
+    public void testMultipleLinksKeepOrder() {
+        BSPagination<?> page = new BSPagination<>();
+        page.createPageLink("First");
+        page.createPageLink("Second");
+        page.createPageLink("Third");
+        String html = page.toString(true);
+        assertEquals(3, count(html, "class=\"page-item"), html);
+        assertTrue(html.indexOf("First") < html.indexOf("Second") && html.indexOf("Second") < html.indexOf("Third"));
     }
 }

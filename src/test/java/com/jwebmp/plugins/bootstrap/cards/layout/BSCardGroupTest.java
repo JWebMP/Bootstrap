@@ -19,12 +19,22 @@ package com.jwebmp.plugins.bootstrap.cards.layout;
 
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 class BSCardGroupTest {
 
     @Test
     void addCard() {
-        BSCardGroup group = new BSCardGroup<>();
+        BSCardGroup<?> group = new BSCardGroup<>();
         group.addCard();
-        System.out.println(group.toString(0));
+        String html = group.toString(0);
+        assertRootHasClass(html, "card-group");
+        assertEquals(1, count(html, "<div class=\"card\">"), html);
+    }
+
+    @Test
+    void emptyGroupHasNoCards() {
+        assertEquals("<div class=\"card-group\"></div>", new BSCardGroup<>().toString(0));
     }
 }

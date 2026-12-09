@@ -22,6 +22,7 @@ import com.jwebmp.plugins.bootstrap.containers.BSRow;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
 import static com.jwebmp.plugins.bootstrap.options.BSContainerOptions.*;
 
 /**
@@ -33,21 +34,50 @@ public class BSContainerTest {
 
     @Test
     public void testNewInstance() {
-        BSContainer.newInstance(Container);
+        BSContainer<?> plain = BSContainer.newInstance(Container);
+        Assertions.assertEquals("<div class=\"container\"></div>", plain.toString(0));
+
+        BSContainer<?> fluid = BSContainer.newInstance(Container_Fluid);
+        Assertions.assertEquals("<div class=\"container-fluid\"></div>", fluid.toString(0));
     }
 
     @Test
     public void testContainer() {
-        BSContainer b = new BSContainer<>();
+        BSContainer<?> b = new BSContainer<>();
         b.setID("id");
-        System.out.println(b.toString(true));
         Assertions.assertEquals("<div class=\"container-fluid\" id=\"id\"></div>", b.toString(true));
-
         b.setContainerType(Container);
-        System.out.println(b.toString(true));
         Assertions.assertEquals("<div class=\"container\" id=\"id\"></div>", b.toString(true));
 
         b.add(BSRow.newInstance().add(BSColumn.newInstance()));
-        System.out.println(b.toString(0));
+        String html = b.toString(0);
+        assertRootHasClass(html, "container");
+        assertHasClass(html, "row", "col");
+        Assertions.assertTrue(html.indexOf("container") < html.indexOf("row"));
+        Assertions.assertTrue(html.indexOf("row") < html.indexOf("col"));
+    }
+
+    @Test
+    public void testSetContainerTypeSwapsBackAndForthWithoutAccumulating() {
+        BSContainer<?> b = new BSContainer<>();
+        b.setContainerType(Container);
+        assertRootHasClass(b.toString(0), "container");
+        assertRootLacksClass(b.toString(0), "container-fluid");
+
+        b.setContainerType(Container_Fluid);
+        assertRootHasClass(b.toString(0), "container-fluid");
+        assertRootLacksClass(b.toString(0), "container");
+        Assertions.assertEquals(1, rootClasses(b.toString(0)).size(), "exactly one container class remains");
+    }
+
+    @Test
+    public void testAddRowAppliesCustomClasses() {
+        BSContainer<?> b = new BSContainer<>();
+        var row = b.addRow("justify-content-center", "mt-2");
+        assertRootHasClass(row.toString(0), "row", "justify-content-center", "mt-2");
+
+        var plainRow = b.addRow();
+        assertRootHasClass(plainRow.toString(0), "row");
+        assertRootLacksClass(plainRow.toString(0), "justify-content-center");
     }
 }

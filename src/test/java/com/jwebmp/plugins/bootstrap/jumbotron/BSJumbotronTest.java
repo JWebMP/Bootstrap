@@ -18,6 +18,9 @@ package com.jwebmp.plugins.bootstrap.jumbotron;
 
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 /**
  * @author GedMarc
  */
@@ -27,8 +30,27 @@ public class BSJumbotronTest {
 
     @Test
     public void testSomeMethod() {
-        BSJumbotron jumbo = new BSJumbotron(BSJumbotronOptions.Jumbotron);
+        String html = new BSJumbotron<>(BSJumbotronOptions.Jumbotron).toString(true);
+        assertEquals("<div class=\"jumbotron\"></div>", html);
+    }
 
-        System.out.println(jumbo.toString(true));
+    @Test
+    public void testDefaultConstructorStillCarriesJumbotronClass() {
+        assertEquals("<div class=\"jumbotron\"></div>", new BSJumbotron<>().toString(true));
+    }
+
+    @Test
+    public void testExtraOptionsAreAdded() {
+        String html = new BSJumbotron<>(BSJumbotronOptions.Jumbotron, BSJumbotronOptions.Jumbotron_fluid)
+                .toString(true);
+        assertRootHasClass(html, "jumbotron", "jumbotron-fluid");
+    }
+
+    @Test
+    public void testTextConstructor() {
+        String html = new BSJumbotron<>("Hello").toString(true);
+        assertRootHasClass(html, "jumbotron");
+        assertContains(html, "Hello");
+        assertRootLacksClass(html, "jumbotron-fluid");
     }
 }

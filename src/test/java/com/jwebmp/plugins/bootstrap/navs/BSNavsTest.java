@@ -20,26 +20,69 @@ import com.jwebmp.plugins.bootstrap.navs.parts.*;
 import com.jwebmp.plugins.bootstrap.options.*;
 import org.junit.jupiter.api.*;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 /**
  * @author GedMarc
  */
 public class BSNavsTest {
 
-    BSNavs nav = new BSNavs<>();
-
     public BSNavsTest() {}
+
+    private static BSNavItem<?> item(int id, String link, String content) {
+        return new BSNavItem<>(id).setLinkItem(new BSNavLink<>(link)).setContent(new BSNavContent<>().add(content));
+    }
 
     @Test
     public void testSomeMethod() {
-        BSNavs nav = new BSNavs<>();
+        BSNavs<?> nav = new BSNavs<>();
         nav.setActiveId("active");
         nav.setHorizontalAlignment(BSAlignmentHorizontalOptions.Align_Center);
-        nav.addTab(new BSNavItem<>(1)
-                .setLinkItem(new BSNavLink<>("One"))
-                .setContent(new BSNavContent<>().add("Stuff that goes into a tab")));
-        nav.addTab(new BSNavItem<>(2)
-                .setLinkItem(new BSNavLink<>("Two"))
-                .setContent(new BSNavContent<>().add("Stuff that goes into a tab 2")));
-        System.out.println(nav.toString(true));
+        nav.addTab(item(1, "One", "Stuff that goes into a tab"));
+        nav.addTab(item(2, "Two", "Stuff that goes into a tab 2"));
+        String html = nav.toString(true);
+
+        assertTrue(html.startsWith("<ul"), html);
+        assertContains(html, "ngbNav", "[(activeId)]=\"active\"", "[orientation]=\"'horizontal'\"", "[animation]=\"false\"", "[destroyOnHide]=\"false\"");
+        assertRootHasClass(html, "nav-tabs", "justify-content-center");
+        assertContains(html, "[ngbNavItem]=\"1\"", "[ngbNavItem]=\"2\"", "<a ngbNavLink>One</a>", "<a ngbNavLink>Two</a>", "ngbNavContent");
+        assertEquals(2, count(html, "<li [ngbNavItem]"), html);
+        assertTrue(html.indexOf("Stuff that goes into a tab</p>") < html.indexOf("Stuff that goes into a tab 2"), "tabs keep insertion order");
+    }
+
+    @Test
+    public void testEmptyNavHasNoItemsAndNoActiveId() {
+        String html = new BSNavs<>().toString(true);
+        assertRootHasClass(html, "nav-tabs");
+        assertContains(html, "ngbNav");
+        assertNotContains(html, "ngbNavItem", "activeId", "justify-content-center");
+    }
+
+    @Test
+    public void testAnimationAndDestroyOnHide() {
+        BSNavs<?> nav = new BSNavs<>();
+        nav.setAnimation(true).setDestroyOnHide(true);
+        assertTrue(nav.isAnimation());
+        assertTrue(nav.isDestroyOnHide());
+        assertContains(nav.toString(true), "[animation]=\"true\"", "[destroyOnHide]=\"true\"");
+    }
+
+    @Test
+    public void testPillsReplaceTabs() {
+        BSNavs<?> nav = new BSNavs<>();
+        nav.setPills(true);
+        String html = nav.toString(true);
+        assertTrue(nav.isPills());
+        assertRootHasClass(html, "nav-pills");
+        assertRootLacksClass(html, "nav-tabs");
+    }
+
+    @Test
+    public void testVertical() {
+        BSNavs<?> nav = new BSNavs<>();
+        nav.setVertical(true);
+        assertTrue(nav.isVertical());
+        assertContains(nav.toString(true), "[orientation]=\"'vertical'\"");
     }
 }

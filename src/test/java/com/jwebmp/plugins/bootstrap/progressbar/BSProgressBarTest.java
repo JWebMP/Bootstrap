@@ -23,8 +23,11 @@
  */
 package com.jwebmp.plugins.bootstrap.progressbar;
 
-import com.jwebmp.plugins.bootstrap.options.BSBackgroundOptions;
+import com.jwebmp.plugins.bootstrap.BSColourTypes;
 import org.junit.jupiter.api.Test;
+
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author GedMarc
@@ -32,4 +35,49 @@ import org.junit.jupiter.api.Test;
 public class BSProgressBarTest {
 
     public BSProgressBarTest() {}
+
+    @Test
+    public void testDefaultRendersNgbProgressbar() {
+        String html = new BSProgressBar<>().toString(0);
+        assertTrue(html.startsWith("<ngb-progressbar"), html);
+        assertContains(html, "[striped]=\"false\"");
+        assertNotContains(html, "[value]", "[max]", "type=", "[animated]");
+    }
+
+    @Test
+    public void testValueMaxTypeAndShowValue() {
+        BSProgressBar<?> bar = new BSProgressBar<>();
+        bar.setPercentage(40).setMax(200).setType(BSColourTypes.Success).setShowValue(true);
+        String html = bar.toString(0);
+        assertContains(html, "[value]=\"40.0\"", "[max]=\"200\"", "type=\"success\"", "[showValue]=\"true\"");
+        assertEquals(40.0, bar.getPercent());
+    }
+
+    @Test
+    public void testStripedConstructorAndSetter() {
+        assertContains(new BSProgressBar<>(true).toString(0), "[striped]=\"true\"");
+        assertContains(new BSProgressBar<>(false).toString(0), "[striped]=\"false\"");
+
+        BSProgressBar<?> bar = new BSProgressBar<>();
+        bar.setStriped(true);
+        assertTrue(bar.isStriped());
+        assertContains(bar.toString(0), "[striped]=\"true\"");
+    }
+
+    @Test
+    public void testAnimatedOnlyRenderedWhenSet() {
+        assertNotContains(new BSProgressBar<>().toString(0), "[animated]");
+
+        BSProgressBar<?> bar = new BSProgressBar<>();
+        bar.setAnimated(true);
+        assertContains(bar.toString(0), "[animated]=\"true\"");
+    }
+
+    @Test
+    public void testTextTypeAndHeight() {
+        BSProgressBar<?> bar = new BSProgressBar<>();
+        bar.setTextType(BSColourTypes.Danger);
+        assertContains(bar.toString(0), "textType=\"danger\"");
+        assertNotContains(new BSProgressBar<>().toString(0), "textType");
+    }
 }

@@ -79,7 +79,9 @@ public class BSCardBody<J extends BSCardBody<J>>
      */
     @Override
     public BSCardSubtitle<?> addSubtitle(HeaderTypes type, String title) {
-        return new BSCardSubtitle<>(type, title);
+        BSCardSubtitle<?> subtitle = new BSCardSubtitle<>(type, title);
+        add(subtitle);
+        return subtitle;
     }
 
     /**

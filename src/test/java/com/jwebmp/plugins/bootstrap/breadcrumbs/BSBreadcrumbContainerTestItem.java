@@ -25,6 +25,9 @@ package com.jwebmp.plugins.bootstrap.breadcrumbs;
 
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 /**
  * @author GedMarc
  */
@@ -34,16 +37,36 @@ public class BSBreadcrumbContainerTestItem {
 
     @Test
     public void testPreConfigure() {
-        BSBreadcrumbContainer crumbs = new BSBreadcrumbContainer<>();
-        BSBreadCrumbItem crumb = new BSBreadCrumbItem();
+        BSBreadcrumbContainer<?> crumbs = new BSBreadcrumbContainer<>();
+        BSBreadCrumbItem<?> crumb = new BSBreadCrumbItem<>();
 
         crumbs.add(crumb);
+        String container = crumbs.toString(true);
+        assertTrue(container.startsWith("<ol"), container);
+        assertRootHasClass(container, "breadcrumb");
+        assertEquals(1, count(container, "breadcrumb-item"), container);
 
-        System.out.println(crumbs.toString(true));
-
-        BSBreadCrumb crumby = new BSBreadCrumb<>();
+        BSBreadCrumb<?> crumby = new BSBreadCrumb<>();
         crumby.addBreadCrumb(crumb);
+        String nav = crumby.toString(0);
+        assertContains(nav, "<nav", "aria-label=\"breadcrumbs\"", "<ol class=\"breadcrumb\">", "breadcrumb-item");
+    }
 
-        System.out.println(crumby.toString(0));
+    @Test
+    public void testEmptyBreadcrumbHasNoItems() {
+        String nav = new BSBreadCrumb<>().toString(0);
+        assertContains(nav, "<ol class=\"breadcrumb\">");
+        assertNotContains(nav, "breadcrumb-item");
+    }
+
+    @Test
+    public void testAddBreadCrumbItemWithTextAndActive() {
+        BSBreadCrumb<?> crumby = new BSBreadCrumb<>();
+        crumby.addBreadCrumbItem("Home", false, "/home");
+        crumby.addBreadCrumbItem("Current", true, "/current");
+        String nav = crumby.toString(0);
+        assertEquals(2, count(nav, "breadcrumb-item"), nav);
+        assertContains(nav, "Home", "Current", "href=\"/home\"", "href=\"/current\"");
+        assertEquals(1, count(nav, "breadcrumb-item active"), nav);
     }
 }

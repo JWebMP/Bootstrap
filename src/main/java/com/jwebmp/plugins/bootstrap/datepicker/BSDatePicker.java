@@ -12,7 +12,7 @@ import java.util.Set;
 @NgImportReference(value = "NgbDatepicker", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportReference(value = "NgbInputDatepicker", reference = "@ng-bootstrap/ng-bootstrap")
 @NgImportModule("NgbDatepicker")
-@NgImportModule("DgbInputDatepicker")
+@NgImportModule("NgbInputDatepicker")
 public class BSDatePicker<J extends BSDatePicker<J>> extends InputTextType<J> implements INgComponent<J> {
     private IComponentHierarchyBase<?, ?> toggle;
 

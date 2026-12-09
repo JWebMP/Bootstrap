@@ -138,6 +138,7 @@ public class BSFormInputGroup<J extends BSFormInputGroup<J, I>, I extends Input<
                 || BSDropDown.class.isAssignableFrom(component.getClass()))) {
             component.addClass(Input_Group_Text);
         }
+        add(component);
         return (J) this;
     }
 

@@ -19,12 +19,32 @@ package com.jwebmp.plugins.bootstrap.cards.layout;
 
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 class BSCardDeckTest {
 
     @Test
     void asMe() {
         BSCardDeck<?> deck = new BSCardDeck<>();
         deck.addCard();
-        System.out.println(deck.toString(0));
+        String html = deck.toString(0);
+        assertRootHasClass(html, "card-deck");
+        assertEquals(1, count(html, "<div class=\"card\">"), html);
+    }
+
+    @Test
+    void emptyDeckHasNoCards() {
+        String html = new BSCardDeck<>().toString(0);
+        assertEquals("<div class=\"card-deck\"></div>", html);
+    }
+
+    @Test
+    void eachAddCardAddsOneCard() {
+        BSCardDeck<?> deck = new BSCardDeck<>();
+        deck.addCard();
+        deck.addCard();
+        deck.addCard();
+        assertEquals(3, count(deck.toString(0), "class=\"card\""));
     }
 }

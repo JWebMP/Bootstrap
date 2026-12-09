@@ -19,15 +19,36 @@ package com.jwebmp.plugins.bootstrap.alerts;
 
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 class BSAlertsHeadingTest {
+
+    private static final String MESSAGE =
+            "Aww yeah, you successfully read this important alert message. This example text is going to run a bit"
+                    + " longer so that you can see how spacing within an alert works with this kind of content.";
+
     @Test
     public void testBSAlertHeading() {
-        BSAlerts alert = new BSAlertsTest();
-        alert.add(
-                "Aww yeah, you successfully read this important alert message. This example text is going to run a bit longer so that you "
-                        + "can" + " " + "see " + "how" + " " + "spacing " + "within" + " " + "an" + " " + "alert" + " "
-                        + "works" + " " + "with" + " " + "this" + " " + "kind" + " " + "of" + " " + "content" + ".");
+        BSAlerts<?> alert = new BSAlertsTest();
+        alert.add(MESSAGE);
 
-        System.out.println(alert.toString(0));
+        String html = alert.toString(0);
+        assertContains(
+                html,
+                "<div *ngFor=\"let alert of data?.out\">",
+                "<ngb-alert",
+                "[type]=\"alert.type\"",
+                "[dismissible]=\"false\"",
+                "{{alert.message}}",
+                "<p>" + MESSAGE + "</p>");
+    }
+
+    @Test
+    public void testEmptyAlertsHasNoParagraph() {
+        BSAlerts<?> alert = new BSAlertsTest();
+        String html = alert.toString(0);
+        assertContains(html, "*ngFor", "<ngb-alert");
+        assertNotContains(html, "<p>");
     }
 }

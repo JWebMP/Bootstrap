@@ -17,10 +17,10 @@
 package com.jwebmp.plugins.bootstrap.accordion;
 
 import com.jwebmp.core.base.html.Button;
-import com.jwebmp.core.base.html.interfaces.GlobalChildren;
-import com.jwebmp.core.base.html.interfaces.GlobalFeatures;
-import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Test;
+
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author GedMarc
@@ -31,7 +31,7 @@ public class BSAccordionTest {
 
     @Test
     public void testHtml() {
-        BSAccordion accordion = new BSAccordion<>();
+        BSAccordion<?> accordion = new BSAccordion<>();
         accordion.setID("test");
 
         accordion.addPanel(
@@ -40,6 +40,41 @@ public class BSAccordionTest {
                 new BSAccordionPanelContent<>().add("Content 1"),
                 true);
 
-        System.out.println(accordion.toString(true));
+        String html = accordion.toString(true);
+        assertContains(
+                html,
+                "<div id=\"test\" ngbAccordion>",
+                "<div ngbAccordionItem>",
+                "<h2 ngbAccordionItem>",
+                "<button ngbAccordionButton type=\"button\">Title 1</button>",
+                "<div ngbAccordionCollapse>",
+                "<div ngbAccordionBody>",
+                "<ng-template>",
+                "<p>Content 1</p>");
+        assertTrue(html.indexOf("Title 1") < html.indexOf("Content 1"), "header precedes content");
+    }
+
+    @Test
+    public void testEmptyAccordionHasNoItems() {
+        BSAccordion<?> accordion = new BSAccordion<>();
+        accordion.setID("empty");
+        assertEquals("<div id=\"empty\" ngbAccordion></div>", accordion.toString(true));
+    }
+
+    @Test
+    public void testEachPanelAddsOneItem() {
+        BSAccordion<?> accordion = new BSAccordion<>();
+        accordion.setID("multi");
+        for (int i = 1; i <= 3; i++) {
+            accordion.addPanel(
+                    "static-" + i,
+                    new BSAccordionPanelHeader<>().addTitle(new Button<>("Title " + i)),
+                    new BSAccordionPanelContent<>().add("Content " + i),
+                    i == 1);
+        }
+        String html = accordion.toString(true);
+        assertEquals(3, count(html, "<div ngbAccordionItem>"), html);
+        assertEquals(3, count(html, "ngbAccordionBody"), html);
+        assertContains(html, "Title 1", "Title 2", "Title 3", "Content 3");
     }
 }

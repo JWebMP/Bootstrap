@@ -19,6 +19,9 @@ package com.jwebmp.plugins.bootstrap.buttons.groups;
 import com.jwebmp.plugins.bootstrap.buttons.groups.options.BSButtonGroupSizeOptions;
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 /**
  * @author GedMarc
  */
@@ -28,29 +31,34 @@ public class BSButtonGroupTest {
 
     @Test
     public void testSetAriaLabel() {
-        BSButtonGroup group = new BSButtonGroup<>();
+        BSButtonGroup<?> group = new BSButtonGroup<>();
         group.setAriaLabel("Aria Aria ");
-
-        System.out.println(group.toString(true));
+        String html = group.toString(true);
+        assertContains(html, "aria-label=\"Aria Aria \"", "role=\"group\"");
+        assertRootHasClass(html, "btn-group");
     }
 
     @Test
     public void testSetSize() {
-        BSButtonGroup group = new BSButtonGroup<>();
+        BSButtonGroup<?> group = new BSButtonGroup<>();
         group.setSize(BSButtonGroupSizeOptions.Btn_Group_Lg);
-
-        System.out.println(group.toString(true));
+        assertRootHasClass(group.toString(true), "btn-group", "btn-group-lg");
     }
 
     @Test
     public void testStuff() {
-        BSButtonGroup group = new BSButtonGroup<>();
-        System.out.println(group.toString(true));
+        String html = new BSButtonGroup<>().toString(true);
+        assertRootHasClass(html, "btn-group");
+        assertRootLacksClass(html, "btn-group-lg", "btn-group-vertical");
+        assertContains(html, "role=\"group\"");
+        assertNotContains(html, "aria-label");
     }
 
     @Test
     public void testVertical() {
-        BSButtonGroup group = new BSButtonGroupVertical<>();
-        System.out.println(group.toString(true));
+        String html = new BSButtonGroupVertical<>().toString(true);
+        assertRootHasClass(html, "btn-group-vertical");
+        assertRootLacksClass(html, "btn-group");
+        assertContains(html, "role=\"group\"");
     }
 }

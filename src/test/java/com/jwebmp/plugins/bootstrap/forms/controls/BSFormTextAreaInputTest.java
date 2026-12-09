@@ -19,10 +19,23 @@ package com.jwebmp.plugins.bootstrap.forms.controls;
 
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 public class BSFormTextAreaInputTest {
 
     @Test
     public void testHtml() {
-        System.out.println(new BSFormTextAreaInput<>().toString(0));
+        String html = new BSFormTextAreaInput<>().toString(0);
+        assertTrue(html.startsWith("<textarea"), html);
+        assertTrue(html.endsWith("</textarea>"), html);
+        assertRootHasClass(html, "form-control");
+        assertContains(html, "rows=\"3\"");
+        assertEquals(1, count(html, "<textarea"), html);
+    }
+
+    @Test
+    public void testHasNoValidationClasses() {
+        assertRootLacksClass(new BSFormTextAreaInput<>().toString(0), "is-invalid", "is-valid");
     }
 }

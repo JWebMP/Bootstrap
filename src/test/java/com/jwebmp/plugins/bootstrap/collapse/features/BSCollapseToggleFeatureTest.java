@@ -20,11 +20,28 @@ package com.jwebmp.plugins.bootstrap.collapse.features;
 import com.jwebmp.core.base.html.Div;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 class BSCollapseToggleFeatureTest {
 
     @Test
     void assignFunctionsToComponent() {
-        BSCollapseToggleFeature feature = new BSCollapseToggleFeature(new Div());
-        System.out.println(feature.renderJavascript());
+        Div<?, ?, ?, ?, ?> target = new Div<>();
+        target.setID("collapseMe");
+        String js = new BSCollapseToggleFeature(target).renderJavascript().toString();
+        assertEquals("$(\"#collapseMe\").collapse('toggle');", js.trim());
+    }
+
+    @Test
+    void featureTargetsOnlyItsOwnComponent() {
+        Div<?, ?, ?, ?, ?> first = new Div<>();
+        first.setID("first");
+        Div<?, ?, ?, ?, ?> second = new Div<>();
+        second.setID("second");
+
+        String js = new BSCollapseToggleFeature(first).renderJavascript().toString();
+        assertTrue(js.contains("#first"), js);
+        assertFalse(js.contains("#second"), js);
+        assertTrue(js.contains(".collapse('toggle')"), js);
     }
 }

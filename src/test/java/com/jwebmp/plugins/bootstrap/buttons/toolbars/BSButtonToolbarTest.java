@@ -20,6 +20,9 @@ import com.jwebmp.plugins.bootstrap.buttons.groups.BSButtonGroup;
 import com.jwebmp.plugins.bootstrap.buttons.styles.BSButtonSuccess;
 import org.junit.jupiter.api.Test;
 
+import static com.jwebmp.plugins.bootstrap.Html.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 /**
  * @author GedMarc
  */
@@ -29,18 +32,33 @@ public class BSButtonToolbarTest {
 
     @Test
     public void testToolbar() {
-        BSButtonToolbar bbt = new BSButtonToolbar<>();
+        BSButtonToolbar<?> bbt = new BSButtonToolbar<>();
         bbt.setID("toolbar");
-        System.out.println(bbt.toString(true));
+        assertEquals("<div class=\"btn-toolbar\" id=\"toolbar\" role=\"toolbar\"></div>", bbt.toString(true));
 
+        @SuppressWarnings("rawtypes")
         BSButtonGroup group = new BSButtonGroup<>();
         group.setID("group");
         bbt.add(group);
-        System.out.println(bbt.toString(true));
+        String html = bbt.toString(true);
+        assertRootHasClass(html, "btn-toolbar");
+        assertContains(html, "id=\"group\"", "role=\"group\"");
+        assertTrue(html.indexOf("id=\"toolbar\"") < html.indexOf("id=\"group\""), html);
 
-        BSButtonSuccess bbs = new BSButtonSuccess<>();
+        BSButtonSuccess<?> bbs = new BSButtonSuccess<>();
         bbs.setID("button");
+        @SuppressWarnings("unchecked")
+        var added = group.add(bbs);
+        html = bbt.toString(true);
+        assertContains(html, "id=\"button\"");
+        assertEquals(1, count(html, "btn-success"), html);
+    }
 
-        System.out.println(bbt.toString(true));
+    @Test
+    public void testSuccessButtonIsNotAddedUntilAttached() {
+        BSButtonToolbar<?> bbt = new BSButtonToolbar<>();
+        BSButtonSuccess<?> bbs = new BSButtonSuccess<>();
+        bbs.setID("detached");
+        assertNotContains(bbt.toString(true), "detached", "btn-success");
     }
 }
